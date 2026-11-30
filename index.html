@@ -5263,5 +5263,251 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarExit
   setTimeout(ponerBotones, 1500);
 })();
 </script>
+<style id="bq-css">
+/* ===== Buscador de pantalla completa (celular) ===== */
+.bq{position:fixed;inset:0;z-index:400;display:none;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--f-body)}
+.bq.on{display:flex;animation:bqIn .18s ease-out}
+@keyframes bqIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.bq-abierto{overflow:hidden}
+body.bq-abierto .cofre-fab,body.bq-abierto .m8-regalo,body.bq-abierto .bottom-nav,body.sheet-abierta .cofre-fab,body.sheet-abierta .m8-regalo{display:none!important}
+.bq-top{padding:calc(10px + env(safe-area-inset-top)) 14px 8px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:relative;z-index:2}
+.bq-fila{display:flex;align-items:center;gap:8px}
+.bq-volver{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:transparent;color:var(--ink);font-size:1.35rem;display:grid;place-items:center;cursor:pointer}
+.bq-volver:active{background:var(--bg-2)}
+.bq-campo{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);box-shadow:0 6px 18px -12px rgba(0,0,0,.45);transition:border-color .15s,box-shadow .15s}
+.bq-campo:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bq-campo svg{flex:none;width:19px;height:19px;color:var(--ink-3)}
+.bq-campo input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:600 16px/1.2 var(--f-body);padding:0;-webkit-appearance:none;appearance:none}
+.bq-campo input::-webkit-search-cancel-button{display:none}
+.bq-campo input::placeholder{color:var(--ink-4);font-weight:500}
+.bq-x,.bq-mic{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;font-size:1.05rem}
+.bq-x[hidden]{display:none}
+.bq-x{background:var(--bg-2);width:26px;height:26px;border-radius:50%;font-size:.8rem;font-weight:800}
+.bq-mic.rec{color:#fff;background:#E5484D;animation:bqPulso 1s infinite}
+@keyframes bqPulso{50%{box-shadow:0 0 0 6px rgba(229,72,77,.25)}}
+.bq-filtros{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 2px;margin:0 -14px;padding-left:14px;padding-right:14px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.bq-filtros::-webkit-scrollbar{display:none}
+.bq-f{flex:none;height:34px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-2);font:700 .82rem var(--f-body);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.bq-f i{font-style:normal;font-size:.72rem;font-weight:800;color:var(--ink-4)}
+.bq-f.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bq-f.on i{color:inherit;opacity:.7}
+.bq-cuerpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 14px calc(96px + env(safe-area-inset-bottom))}
+.bq-sec{margin-top:16px}
+.bq-sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px;font:800 .72rem var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.bq-sec-h button{border:0;background:none;color:var(--accent);font:700 .78rem var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;padding:4px}
+.bq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bq-chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .86rem var(--f-body);cursor:pointer;max-width:100%}
+.bq-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bq-chip.rec{padding-right:4px}
+.bq-chip.rec b{font-weight:600}
+.bq-chip .bq-borrar{width:26px;height:26px;border-radius:8px;border:0;background:transparent;color:var(--ink-4);font-size:.75rem;cursor:pointer}
+.bq-tem{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bq-tem button{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font-family:var(--f-body)}
+.bq-tem button::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%)}
+.bq-tem .em{position:relative;flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:1.25rem;background:color-mix(in srgb,var(--tc) 20%,transparent)}
+.bq-tem .tx{position:relative;min-width:0}
+.bq-tem b{display:block;font-size:.88rem;line-height:1.15}
+.bq-tem small{color:var(--ink-3);font-size:.74rem;font-weight:600}
+.bq-pronto{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+.bq-pronto::-webkit-scrollbar{display:none}
+.bq-pc{flex:none;width:124px;color:inherit;text-decoration:none}
+.bq-pc .ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.bq-pc img{width:100%;height:100%;object-fit:cover;display:block}
+.bq-pc .cd{position:absolute;left:6px;bottom:6px;right:6px;text-align:center;font:800 .66rem var(--f-body);padding:4px 6px;border-radius:8px;background:rgba(14,20,32,.82);color:#fff;backdrop-filter:blur(4px)}
+.bq-pc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:.78rem;line-height:1.25}
+.bq-cuenta{margin:12px 2px 6px;font:700 .8rem var(--f-body);color:var(--ink-3)}
+.bq-cuenta b{color:var(--ink)}
+.bq-lista{display:grid;gap:2px}
+.bq-it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;margin:0 -8px;border-radius:14px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.bq-it:active,.bq-it.sel{background:var(--bg-2)}
+.bq-it .ph{position:relative;width:56px;height:70px;border-radius:10px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.bq-it .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bq-it .ph .pl{position:absolute;inset:auto 0 0;font:800 .55rem var(--f-body);text-align:center;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);padding:8px 0 3px;letter-spacing:.04em}
+.bq-it .nm{font:700 .92rem/1.25 var(--f-body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bq-it .nm mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.bq-it .ex{display:block;margin-top:3px;font-size:.76rem;line-height:1.3;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bq-it .ex mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink);border-radius:3px}
+.bq-it .mt{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px;font:600 .74rem var(--f-body);color:var(--ink-3)}
+.bq-it .tg{font:800 .62rem var(--f-body);letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--tc,#64748B) 16%,transparent);color:var(--tc,#64748B)}
+.bq-it .tg.nv{background:var(--accent);color:#fff;--tc:#fff}
+.bq-it .tg.ef{background:color-mix(in srgb,#E5484D 14%,transparent);color:#E5484D}
+.bq-it .pr{text-align:right;white-space:nowrap}
+.bq-it .pr b{display:block;font:800 .95rem var(--f-body)}
+.bq-it .pr s{display:block;font-size:.72rem;color:var(--ink-4)}
+.bq-it .pr .gr{color:var(--green)}
+.bq-it .pr .of{display:inline-block;margin-top:2px;font:800 .66rem var(--f-body);color:#fff;background:#E5484D;border-radius:6px;padding:1px 5px}
+.bq-vacio{text-align:center;padding:34px 10px 10px}
+.bq-vacio .ic{font-size:2.6rem}
+.bq-vacio h3{margin:8px 0 4px;font:800 1.1rem var(--f-display)}
+.bq-vacio p{margin:0 auto 14px;max-width:300px;color:var(--ink-3);font-size:.9rem;line-height:1.45}
+.bq-quiso{display:inline-flex;gap:6px;align-items:center;margin-bottom:16px;padding:9px 14px;border-radius:12px;border:1.5px dashed var(--accent);background:transparent;color:var(--ink);font:600 .9rem var(--f-body);cursor:pointer}
+.bq-quiso b{color:var(--accent)}
+.bq-pie{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,transparent);display:none}
+.bq-pie.on{display:block}
+.bq-ver{width:100%;height:50px;border:0;border-radius:14px;background:var(--cta-bg,var(--accent));color:var(--cta-fg,#fff);font:800 1rem var(--f-body);cursor:pointer;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+/* disparadores en la página */
+.bq-pill{display:none}
+@media (max-width:640px){
+  .bq-pill{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink-4);font:600 .95rem var(--f-body);text-align:left;cursor:pointer;box-shadow:0 6px 18px -14px rgba(0,0,0,.5)}
+  .bq-pill svg{width:18px;height:18px;flex:none;color:var(--ink-3)}
+  .bq-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bq-pill.lleno{color:var(--ink);border-color:var(--accent)}
+  .bq-barra{display:flex;gap:8px;align-items:center}
+  .bq-barra .filter-sheet-btn{flex:none;width:auto!important;min-height:46px!important;height:46px;padding:0 13px!important;margin:0!important;border-radius:14px!important}
+  .bq-barra .filter-sheet-btn .bq-txt-largo{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bq.on{animation:none}}
+</style>
+<div class="bq" id="bq" role="dialog" aria-modal="true" aria-label="Buscar materiales" aria-hidden="true">
+  <div class="bq-top">
+    <div class="bq-fila">
+      <button class="bq-volver" type="button" data-bq="cerrar" aria-label="Cerrar el buscador">←</button>
+      <label class="bq-campo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="bq-in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar materiales…" aria-label="Buscar materiales" aria-controls="bq-cuerpo">
+        <button class="bq-x" type="button" data-bq="limpiar" aria-label="Borrar la búsqueda" hidden>✕</button>
+        <button class="bq-mic" type="button" data-bq="voz" aria-label="Buscar por voz">🎙️</button>
+      </label>
+    </div>
+    <div class="bq-filtros" id="bq-filtros" role="group" aria-label="Filtrar resultados"></div>
+  </div>
+  <div class="bq-cuerpo" id="bq-cuerpo" aria-live="polite"></div>
+  <div class="bq-pie" id="bq-pie"><button class="bq-ver" type="button" data-bq="catalogo">Ver resultados en el catálogo</button></div>
+</div>
+<script id="bq-js">
+(function () {
+  const $1 = (s, r) => (r || document).querySelector(s);
+  const ov = $1("#bq"), inp = $1("#bq-in"), cuerpo = $1("#bq-cuerpo"), fil = $1("#bq-filtros"), pie = $1("#bq-pie");
+  if (!ov) return;
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const REC = "bq-recientes";
+  const recientes = () => { try { return JSON.parse(localStorage.getItem(REC)) || []; } catch (_) { return []; } };
+  const guardarRec = (q) => { q = q.trim(); if (q.length < 2) return; try { localStorage.setItem(REC, JSON.stringify([q, ...recientes().filter((x) => _fold(x) !== _fold(q))].slice(0, 6))); } catch (_) {} };
+  const prods = () => ((typeof _data !== "undefined" && _data && _data.productos) || []).filter((p) => p.activo);
+  const esInter = (p) => !!(p.tipo === "juego" || p.demoUrl || p.mostrarEnInteractivos || /plataforma|interactiv/i.test(p.nombre || ""));
+  const FILTROS = [
+    ["todo", "Todo", () => true],
+    ["cuad", "📓 Cuadernillos", (p) => !esInter(p) && p.acceso !== "gratis"],
+    ["inter", "🎮 Interactivos", esInter],
+    ["gratis", "🎁 Gratis", (p) => p.acceso === "gratis"],
+    ["c1", "1.º ciclo", (p) => p.nivelGrupo === "1ciclo" || p.nivelGrupo === "multinivel"],
+    ["c2", "2.º ciclo", (p) => p.nivelGrupo === "2ciclo" || p.nivelGrupo === "multinivel"],
+  ];
+  let f = "todo", tem = null, sel = -1, ultimos = [], ultimaQ = "";
+  const TS = (p) => (typeof TEMATICA_STYLE !== "undefined" && (TEMATICA_STYLE[p.tematica] || TEMATICA_STYLE._def)) || { e: "🏷️", n: "Material", c: "#64748B" };
+  const img = (p, w) => { try { return imgOpt(p.imagen, w); } catch (_) { return p.imagen || ""; } };
+  const imgFall = (p) => { try { return _imgAbs(p.imagen); } catch (_) { return p.imagen || ""; } };
+  const dias = (p) => { try { return typeof window.cofreDiasEfe === "function" ? window.cofreDiasEfe(p) : null; } catch (_) { return null; } };
+  const nivelTxt = (p) => ({ "1ciclo": "1.º ciclo", "2ciclo": "2.º ciclo", multinivel: "Todos los ciclos" }[p.nivelGrupo] || "");
+  const nuevo = (p) => (p.etiqueta || "").toLowerCase() === "nuevo";
+
+  // resalta las palabras buscadas sin importar tildes ni mayúsculas
+  function resaltar(txt, q) {
+    const toks = _fold(q).split(/\s+/).filter((t) => t.length >= 2); if (!toks.length) return esc(txt);
+    let fold = "", map = []; for (let i = 0; i < txt.length; i++) { const c = _fold(txt[i]); for (let k = 0; k < c.length; k++) { fold += c[k]; map.push(i); } }
+    const marcas = new Array(txt.length).fill(false);
+    toks.forEach((t) => { let i = fold.indexOf(t); while (i >= 0) { for (let k = i; k < i + t.length; k++) marcas[map[k]] = true; i = fold.indexOf(t, i + t.length); } });
+    let out = "", on = false; for (let i = 0; i < txt.length; i++) { if (marcas[i] && !on) { out += "<mark>"; on = true; } if (!marcas[i] && on) { out += "</mark>"; on = false; } out += esc(txt[i]); } if (on) out += "</mark>"; return out; }
+  // orden: coincidencia en el nombre primero, después lo más nuevo
+  function puntaje(p, q) { const n = _fold(p.nombre), toks = _fold(q).split(/\s+/).filter(Boolean); let s = 0;
+    toks.forEach((t) => { if (n.startsWith(t)) s += 8; else if (new RegExp("\\b" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(n)) s += 6; else if (n.includes(t)) s += 4; });
+    const d = dias(p); if (d !== null && d >= 0 && d <= 30) s += 2; return s + (p._pub || 0) / 1000; }
+  function filtrar(q) { const fn = (FILTROS.find((x) => x[0] === f) || FILTROS[0])[2];
+    let L = prods().filter(fn); if (tem) L = L.filter((p) => p.tematica === tem);
+    if (q) L = L.filter((p) => buscarCoincide(p, q)).sort((a, b) => puntaje(b, q) - puntaje(a, q)); else L = L.slice().sort((a, b) => (b._pub || 0) - (a._pub || 0));
+    return L; }
+  function quisoDecir(q) { const toks = _fold(q).split(/\s+/).filter((t) => t.length >= 3); if (!toks.length) return null; const pal = new Set();
+    prods().forEach((p) => { textoBusqueda(p); (p._bqw || []).forEach((w) => { if (w.length >= 4) pal.add(w); }); });
+    let cambio = false; const arreglo = toks.map((t) => { let mejor = t, md = 3; pal.forEach((w) => { const d = _lev(w, t, 3); if (d < md) { md = d; mejor = w; } }); if (mejor !== t && md <= 3) cambio = true; return mejor; });
+    return cambio ? arreglo.join(" ") : null; }
+  function pintarFiltros(q) { const base = q ? prods().filter((p) => buscarCoincide(p, q)) : prods(); const base2 = tem ? base.filter((p) => p.tematica === tem) : base;
+    fil.innerHTML = (tem ? `<button type="button" class="bq-f on" data-bqtem="" aria-label="Quitar el filtro de temática">${esc(TS({ tematica: tem }).e + " " + TS({ tematica: tem }).n)} ✕</button>` : "") + FILTROS.map(([id, t, fn]) => { const n = base2.filter(fn).length; return (id === "todo" || n) ? `<button type="button" class="bq-f ${f === id ? "on" : ""}" data-bqf="${id}" aria-pressed="${f === id}">${t} <i>${n}</i></button>` : ""; }).join(""); }
+  function extracto(p, q) { const toks = _fold(q).split(/\s+/).filter((t) => t.length >= 3); if (!toks.length || toks.some((t) => _fold(p.nombre).includes(t))) return "";
+    const d = String((p.descripcion || "") + " " + (p.descripcionLarga || "")).replace(/\s+/g, " "), fd = _fold(d); let i = -1; toks.some((t) => (i = fd.indexOf(t)) >= 0); if (i < 0) return "";
+    const a = Math.max(0, i - 28), b = Math.min(d.length, i + 52); return `<span class="ex">${a > 0 ? "…" : ""}${resaltar(d.slice(a, b), q)}${b < d.length ? "…" : ""}</span>`; }
+  const fila = (p, q, i) => { const t = TS(p), d = dias(p), gratis = p.acceso === "gratis", off = !gratis && p.precioTachado > p.precio ? Math.round((1 - p.precio / p.precioTachado) * 100) : 0;
+    return `<a class="bq-it" href="#/producto/${esc(p.id)}" data-bqid="${esc(p.id)}" data-i="${i}" style="--tc:${t.c}">
+      <span class="ph"><img src="${esc(img(p, 140))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(imgFall(p))}'">${esInter(p) ? '<span class="pl">INTERACTIVO</span>' : ""}</span>
+      <span><span class="nm">${resaltar(p.nombre || "", q)}</span>${q ? extracto(p, q) : ""}<span class="mt">${nuevo(p) ? '<span class="tg nv">NUEVO</span>' : ""}${d !== null && d >= 0 && d <= 14 ? `<span class="tg ef">${d === 0 ? "¡ES HOY!" : d === 1 ? "MAÑANA" : "EN " + d + " DÍAS"}</span>` : ""}<span class="tg">${t.e} ${esc(t.n)}</span>${nivelTxt(p) ? "<span>· " + nivelTxt(p) + "</span>" : ""}</span></span>
+      <span class="pr">${gratis ? '<b class="gr">Gratis</b>' : `<b>$${(p.precio || 0).toLocaleString("es-AR")}</b>${off ? `<s>$${p.precioTachado.toLocaleString("es-AR")}</s><span class="of">−${off}%</span>` : ""}`}</span></a>`; };
+
+  function pintar() {
+    const q = inp.value.trim(); ultimaQ = q; $1("[data-bq=limpiar]", ov).hidden = !q; pintarFiltros(q); sel = -1;
+    if (!q && f === "todo" && !tem) { pie.classList.remove("on"); return pintarInicio(); }
+    const L = filtrar(q); ultimos = L;
+    if (!L.length) { pie.classList.remove("on"); const sug = q ? quisoDecir(q) : null;
+      cuerpo.innerHTML = `<div class="bq-vacio"><div class="ic">🔎</div><h3>${q ? "No encontramos “" + esc(q) + "”" : "No hay materiales con ese filtro"}</h3><p>${f !== "todo" || tem ? "Probá quitar el filtro o buscar con otras palabras." : "Probá con otra palabra, el nombre de la efeméride o el tema que vas a trabajar."}</p>${sug ? `<button type="button" class="bq-quiso" data-bqq="${esc(sug)}">¿Quisiste decir <b>${esc(sug)}</b>?</button>` : ""}</div>` + seccionSugerencias();
+      return; }
+    cuerpo.innerHTML = `<div class="bq-cuenta"><b>${L.length}</b> ${L.length === 1 ? "material" : "materiales"}${q ? " para “" + esc(q) + "”" : ""}</div><div class="bq-lista" role="list">${L.slice(0, 40).map((p, i) => fila(p, q, i)).join("")}</div>`;
+    const enCat = L.filter((p) => p.tipo !== "juego").length;
+    pie.classList.toggle("on", !!q && enCat > 0); $1(".bq-ver", pie).textContent = `Ver ${enCat === 1 ? "el resultado" : "los " + enCat + " resultados"} en el catálogo`; }
+  function seccionSugerencias() { const temas = {}; prods().forEach((p) => { if (p.tematica) temas[p.tematica] = (temas[p.tematica] || 0) + 1; });
+    return `<div class="bq-sec"><div class="bq-sec-h">Explorá por tema</div><div class="bq-tem">${Object.entries(temas).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const t = TS({ tematica: k }); return `<button type="button" data-bqtem="${esc(k)}" style="--tc:${t.c}"><span class="em">${t.e}</span><span class="tx"><b>${esc(t.n)}</b><small>${n} ${n === 1 ? "material" : "materiales"}</small></span></button>`; }).join("")}</div></div>`; }
+  function pintarInicio() {
+    const rec = recientes(); let h = "";
+    if (rec.length) h += `<div class="bq-sec"><div class="bq-sec-h">Búsquedas recientes <button type="button" data-bq="borrar-rec">Borrar</button></div><div class="bq-chips">${rec.map((r) => `<span class="bq-chip rec"><button type="button" data-bqq="${esc(r)}" style="all:unset;cursor:pointer;display:inline-flex;gap:7px;align-items:center;max-width:100%">🕘 <b>${esc(r)}</b></button><button type="button" class="bq-borrar" data-bqdel="${esc(r)}" aria-label="Quitar ${esc(r)}">✕</button></span>`).join("")}</div></div>`;
+    const pronto = prods().map((p) => [p, dias(p)]).filter(([, d]) => d !== null && d >= 0 && d <= 45).sort((a, b) => a[1] - b[1]).slice(0, 8);
+    if (pronto.length) h += `<div class="bq-sec"><div class="bq-sec-h">Se vienen estas fechas</div><div class="bq-pronto">${pronto.map(([p, d]) => `<a class="bq-pc" href="#/producto/${esc(p.id)}" data-bqid="${esc(p.id)}"><span class="ph"><img src="${esc(img(p, 260))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${esc(imgFall(p))}'"><span class="cd">${d === 0 ? "📍 ¡Es hoy!" : d === 1 ? "⏰ Mañana" : "⏳ En " + d + " días"}</span></span><b>${esc(p.nombre)}</b></a>`).join("")}</div></div>`;
+    const pop = ["Efemérides", "Cuentos", "Vocales", "Matemática", "Interactivos", "Gratis"].filter((t) => t === "Interactivos" || t === "Gratis" || prods().some((p) => buscarCoincide(p, t)));
+    h += `<div class="bq-sec"><div class="bq-sec-h">Lo más buscado</div><div class="bq-chips">${pop.map((t) => t === "Interactivos" ? `<button type="button" class="bq-chip" data-bqf="inter">🎮 <span>Interactivos</span></button>` : t === "Gratis" ? `<button type="button" class="bq-chip" data-bqf="gratis">🎁 <span>Gratis</span></button>` : `<button type="button" class="bq-chip" data-bqq="${esc(t)}">🔥 <span>${esc(t)}</span></button>`).join("")}</div></div>`;
+    cuerpo.innerHTML = h + seccionSugerencias(); }
+
+  // ---------- abrir / cerrar ----------
+  let abierto = false;
+  function abrir(q) { if (abierto) return; abierto = true; ov.classList.add("on"); ov.setAttribute("aria-hidden", "false"); document.body.classList.add("bq-abierto");
+    try { history.pushState({ bq: 1 }, "", location.href); } catch (_) {}
+    inp.value = typeof q === "string" ? q : ((typeof _q !== "undefined" && _q) || ""); f = "todo"; tem = null; pintar(); cuerpo.scrollTop = 0;
+    const foco = () => { try { if (abierto && document.activeElement !== inp) { inp.focus({ preventScroll: true }); if (inp.value) inp.select(); } } catch (_) {} }; setTimeout(foco, 60); setTimeout(foco, 260);
+    try { if (window.umami) umami.track("buscador-abierto"); } catch (_) {} }
+  function cerrar(desdeHistorial) { if (!abierto) return; abierto = false; ov.classList.remove("on"); ov.setAttribute("aria-hidden", "true"); document.body.classList.remove("bq-abierto"); inp.blur();
+    if (!desdeHistorial && history.state && history.state.bq) { try { history.back(); } catch (_) {} } }
+  addEventListener("popstate", () => { if (abierto) cerrar(true); });
+  window.abrirBuscador = abrir; window.cerrarBuscador = cerrar;
+  function alCatalogo() { const q = inp.value.trim(); guardarRec(q); cerrar();
+    setTimeout(() => { try { if (f === "gratis" && typeof setFiltro === "function") setFiltro("tipo", "gratis"); if (tem && typeof setFiltro === "function") setFiltro("tematica", tem);
+      const m = document.getElementById("q"), h = document.getElementById("hdr-q"); if (m) m.value = q; if (h) h.value = q; try { _q = q; } catch (_) {} if (typeof render === "function") render(); document.querySelectorAll(".search-suggest.on,.m8-sug.on").forEach((x) => x.classList.remove("on"));
+      const c = document.getElementById("catalogo"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); actualizarPill(); } catch (_) {} }, 80); }
+  function irProducto(id) { guardarRec(inp.value); cerrar(); setTimeout(() => { location.hash = "#/producto/" + id; }, 60); }
+
+  // ---------- eventos ----------
+  let tt = null; inp.addEventListener("input", () => { clearTimeout(tt); tt = setTimeout(pintar, 110); });
+  inp.addEventListener("keydown", (e) => { const its = [...cuerpo.querySelectorAll(".bq-it")];
+    if (e.key === "Enter") { e.preventDefault(); if (sel >= 0 && its[sel]) return irProducto(its[sel].dataset.bqid); if (inp.value.trim()) alCatalogo(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!its.length) return; e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + its.length) % its.length; its.forEach((x, i) => x.classList.toggle("sel", i === sel)); its[sel].scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "Escape") cerrar(); });
+  ov.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-bqid]"); if (a) { e.preventDefault(); return irProducto(a.dataset.bqid); }
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.bqdel) { try { localStorage.setItem(REC, JSON.stringify(recientes().filter((x) => x !== b.dataset.bqdel))); } catch (_) {} return pintar(); }
+    if (b.dataset.bqq !== undefined) { inp.value = b.dataset.bqq; pintar(); return; }
+    if (b.dataset.bqf) { f = f === b.dataset.bqf && b.dataset.bqf !== "todo" ? "todo" : b.dataset.bqf; pintar(); return; }
+    if (b.dataset.bqtem !== undefined) { tem = b.dataset.bqtem || null; pintar(); cuerpo.scrollTop = 0; return; }
+    const acc = b.dataset.bq;
+    if (acc === "cerrar") cerrar(); else if (acc === "limpiar") { inp.value = ""; pintar(); inp.focus(); } else if (acc === "catalogo") alCatalogo();
+    else if (acc === "borrar-rec") { try { localStorage.removeItem(REC); } catch (_) {} pintar(); }
+    else if (acc === "voz") { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { try { toast("Tu navegador no permite buscar por voz"); } catch (_) {} return; }
+      const r = new SR(); r.lang = "es-AR"; r.interimResults = false; b.classList.add("rec"); r.onresult = (ev) => { inp.value = ev.results[0][0].transcript; pintar(); }; r.onend = () => b.classList.remove("rec"); r.onerror = () => b.classList.remove("rec"); try { r.start(); } catch (_) { b.classList.remove("rec"); } } });
+
+  // ---------- disparadores (solo celular y tablet) ----------
+  const movil = () => matchMedia("(max-width:899px)").matches;
+  const LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  function actualizarPill() { const pill = $1(".bq-pill"); if (!pill) return; const q = (typeof _q !== "undefined" && _q) || ""; pill.classList.toggle("lleno", !!q); pill.querySelector("span").textContent = q ? "“" + q + "”" : "Buscar materiales…"; }
+  function montar() {
+    const btn = $1(".filter-sheet-btn"); if (btn && !$1(".bq-pill")) { const bar = document.createElement("div"); bar.className = "bq-barra"; btn.parentNode.insertBefore(bar, btn);
+      const pill = document.createElement("button"); pill.type = "button"; pill.className = "bq-pill"; pill.setAttribute("aria-label", "Buscar materiales"); pill.innerHTML = LUPA + "<span>Buscar materiales…</span>"; pill.addEventListener("click", () => abrir());
+      bar.appendChild(pill); bar.appendChild(btn); const sp = btn.querySelector("span"); if (sp && /buscar/i.test(sp.textContent)) { sp.innerHTML = '⚙️ Filtros'; } btn.setAttribute("aria-label", "Filtros"); }
+    document.querySelectorAll('.bottom-nav button[onclick*="abrirSheet"]').forEach((b) => { b.removeAttribute("onclick"); b.addEventListener("click", () => abrir()); });
+    const h = document.getElementById("hdr-q"); if (h && !h._bq) { h._bq = 1; const ir = (e) => { if (!movil()) return; e.preventDefault(); h.blur(); abrir(h.value); }; h.addEventListener("pointerdown", ir); h.addEventListener("focus", (e) => { if (movil() && !abierto) ir(e); else if (movil()) h.blur(); }); }
+    actualizarPill(); }
+  if (typeof abrirCmdk === "function") { const _ck = abrirCmdk; abrirCmdk = function () { if (movil()) return abrir(); return _ck.apply(this, arguments); }; }
+  if (typeof abrirSheet === "function") { const _as = abrirSheet; abrirSheet = function () { document.body.classList.add("sheet-abierta"); return _as.apply(this, arguments); }; }
+  if (typeof cerrarSheet === "function") { const _cs = cerrarSheet; cerrarSheet = function () { document.body.classList.remove("sheet-abierta"); const r = _cs.apply(this, arguments); setTimeout(actualizarPill, 50); return r; }; }
+  if (typeof aplicarSheet === "function") { const _ap = aplicarSheet; aplicarSheet = function () { document.body.classList.remove("sheet-abierta"); const r = _ap.apply(this, arguments); setTimeout(actualizarPill, 50); return r; }; }
+  const qm = document.getElementById("q"); if (qm) qm.addEventListener("input", () => setTimeout(actualizarPill, 0));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar); else montar();
+  setTimeout(montar, 1500);
+})();
+</script>
+
 </body>
 </html>

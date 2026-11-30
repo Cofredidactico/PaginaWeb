@@ -5,7 +5,7 @@
      primera visita); si no hay red o tarda más de 4 s, usa la copia guardada.
    - Navegaciones offline: cae al index cacheado.
 */
-const CACHE = 'cofre-v6';
+const CACHE = 'cofre-v7';
 const SHELL = [
   './',
   './index.html',
