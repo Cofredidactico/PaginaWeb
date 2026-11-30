@@ -5399,6 +5399,8 @@ body.bq-abierto .cofre-fab,body.bq-abierto .m8-regalo,body.bq-abierto .bottom-na
   const imgFall = (p) => { try { return _imgAbs(p.imagen); } catch (_) { return p.imagen || ""; } };
   const dias = (p) => { try { return typeof window.cofreDiasEfe === "function" ? window.cofreDiasEfe(p) : null; } catch (_) { return null; } };
   const nivelTxt = (p) => ({ "1ciclo": "1.º ciclo", "2ciclo": "2.º ciclo", multinivel: "Todos los ciclos" }[p.nivelGrupo] || "");
+  // "Juegos" reúne todos los materiales interactivos (plataformas y cuadernillos con juego)
+  const deTema = (p, k) => k === "juegos" ? (p.tematica === "juegos" || esInter(p)) : p.tematica === k;
   const nuevo = (p) => (p.etiqueta || "").toLowerCase() === "nuevo";
 
   // resalta las palabras buscadas sin importar tildes ni mayúsculas
@@ -5413,14 +5415,14 @@ body.bq-abierto .cofre-fab,body.bq-abierto .m8-regalo,body.bq-abierto .bottom-na
     toks.forEach((t) => { if (n.startsWith(t)) s += 8; else if (new RegExp("\\b" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(n)) s += 6; else if (n.includes(t)) s += 4; });
     const d = dias(p); if (d !== null && d >= 0 && d <= 30) s += 2; return s + (p._pub || 0) / 1000; }
   function filtrar(q) { const fn = (FILTROS.find((x) => x[0] === f) || FILTROS[0])[2];
-    let L = prods().filter(fn); if (tem) L = L.filter((p) => p.tematica === tem);
+    let L = prods().filter(fn); if (tem) L = L.filter((p) => deTema(p, tem));
     if (q) L = L.filter((p) => buscarCoincide(p, q)).sort((a, b) => puntaje(b, q) - puntaje(a, q)); else L = L.slice().sort((a, b) => (b._pub || 0) - (a._pub || 0));
     return L; }
   function quisoDecir(q) { const toks = _fold(q).split(/\s+/).filter((t) => t.length >= 3); if (!toks.length) return null; const pal = new Set();
     prods().forEach((p) => { textoBusqueda(p); (p._bqw || []).forEach((w) => { if (w.length >= 4) pal.add(w); }); });
     let cambio = false; const arreglo = toks.map((t) => { let mejor = t, md = 3; pal.forEach((w) => { const d = _lev(w, t, 3); if (d < md) { md = d; mejor = w; } }); if (mejor !== t && md <= 3) cambio = true; return mejor; });
     return cambio ? arreglo.join(" ") : null; }
-  function pintarFiltros(q) { const base = q ? prods().filter((p) => buscarCoincide(p, q)) : prods(); const base2 = tem ? base.filter((p) => p.tematica === tem) : base;
+  function pintarFiltros(q) { const base = q ? prods().filter((p) => buscarCoincide(p, q)) : prods(); const base2 = tem ? base.filter((p) => deTema(p, tem)) : base;
     fil.innerHTML = (tem ? `<button type="button" class="bq-f on" data-bqtem="" aria-label="Quitar el filtro de temática">${esc(TS({ tematica: tem }).e + " " + TS({ tematica: tem }).n)} ✕</button>` : "") + FILTROS.map(([id, t, fn]) => { const n = base2.filter(fn).length; return (id === "todo" || n) ? `<button type="button" class="bq-f ${f === id ? "on" : ""}" data-bqf="${id}" aria-pressed="${f === id}">${t} <i>${n}</i></button>` : ""; }).join(""); }
   function extracto(p, q) { const toks = _fold(q).split(/\s+/).filter((t) => t.length >= 3); if (!toks.length || toks.some((t) => _fold(p.nombre).includes(t))) return "";
     const d = String((p.descripcion || "") + " " + (p.descripcionLarga || "")).replace(/\s+/g, " "), fd = _fold(d); let i = -1; toks.some((t) => (i = fd.indexOf(t)) >= 0); if (i < 0) return "";
@@ -5441,7 +5443,7 @@ body.bq-abierto .cofre-fab,body.bq-abierto .m8-regalo,body.bq-abierto .bottom-na
     cuerpo.innerHTML = `<div class="bq-cuenta"><b>${L.length}</b> ${L.length === 1 ? "material" : "materiales"}${q ? " para “" + esc(q) + "”" : ""}</div><div class="bq-lista" role="list">${L.slice(0, 40).map((p, i) => fila(p, q, i)).join("")}</div>`;
     const enCat = L.filter((p) => p.tipo !== "juego").length;
     pie.classList.toggle("on", !!q && enCat > 0); $1(".bq-ver", pie).textContent = `Ver ${enCat === 1 ? "el resultado" : "los " + enCat + " resultados"} en el catálogo`; }
-  function seccionSugerencias() { const temas = {}; prods().forEach((p) => { if (p.tematica) temas[p.tematica] = (temas[p.tematica] || 0) + 1; });
+  function seccionSugerencias() { const temas = {}; prods().forEach((p) => { if (p.tematica && p.tematica !== "juegos") temas[p.tematica] = (temas[p.tematica] || 0) + 1; }); const nj = prods().filter((p) => deTema(p, "juegos")).length; if (nj) temas.juegos = nj;
     return `<div class="bq-sec"><div class="bq-sec-h">Explorá por tema</div><div class="bq-tem">${Object.entries(temas).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const t = TS({ tematica: k }); return `<button type="button" data-bqtem="${esc(k)}" style="--tc:${t.c}"><span class="em">${t.e}</span><span class="tx"><b>${esc(t.n)}</b><small>${n} ${n === 1 ? "material" : "materiales"}</small></span></button>`; }).join("")}</div></div>`; }
   function pintarInicio() {
     const rec = recientes(); let h = "";
