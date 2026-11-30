@@ -27,6 +27,7 @@ button{font:inherit;border:none;cursor:pointer;background:none;color:inherit;}
 .brand{font-family:var(--f-d);font-weight:700;font-size:1rem;}
 .brand em{color:var(--primary);font-style:normal;}
 .hdr-center{display:flex;align-items:center;gap:9px;}
+@media(max-width:720px){.hdr-in{flex-wrap:wrap;padding:0 14px;row-gap:10px}.hdr-center{flex-wrap:wrap;row-gap:6px}.hdr-in>div:last-child{flex-wrap:wrap;width:100%}.hdr-in>div:last-child .btn{flex:1 1 auto;justify-content:center}}
 .mode-pill{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;}
 .mode-pill.nuevo{background:var(--primary-soft);color:var(--primary-dark);}
 .mode-pill.edicion{background:var(--green-soft);color:var(--green);}
@@ -371,7 +372,6 @@ button{font:inherit;border:none;cursor:pointer;background:none;color:inherit;}
             <div class="field-err" id="err-desc">La descripción es obligatoria.</div>
             <div class="char-count" id="cc-desc"></div>
           </div>
-          <div class="field-err" id="err-desc">La descripción es obligatoria.</div>
         </div>
         <div class="field">
           <label>Descripción larga <span style="opacity:.45;font-weight:400;text-transform:none;font-size:.65rem;">opcional</span></label>

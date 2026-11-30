@@ -2622,7 +2622,7 @@ function normImg(ruta){
   ruta = ruta.replace(/^\//, '');
   // Encodear espacios si los hay
   return ruta.split('/').map((part, i, arr) =>
-    i === arr.length - 1 ? encodeURIComponent(part).replace(/%2F/g,'/') : part
+    i === arr.length - 1 ? encodeURIComponent((() => { try { return decodeURIComponent(part); } catch { return part; } })()).replace(/%2F/g,'/') : part
   ).join('/');
 }
 // Optimiza imágenes al vuelo (CDN gratis wsrv.nl): redimensiona + comprime + WebP.
