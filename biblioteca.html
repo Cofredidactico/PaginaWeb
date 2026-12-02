@@ -3261,10 +3261,11 @@ addEventListener("resize", () => { const b = $("#barra"); if (b) b.classList.rem
 // · El mensaje (contraseña + aviso de uso personal de la docente) queda copiado para pegarlo en el chat. La contraseña NO va en el nombre del archivo.
 let ULTIMO_PDF = null, CLAVE_ENV = "";
 const enApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent);
-// PDF + mensaje juntos: en Android WhatsApp pone el mensaje como texto del documento; en iPhone suele quedarse con uno solo, así que ahí va el PDF y el mensaje se pega.
+// PDF + mensaje juntos: WhatsApp no pone texto junto a un documento compartido desde otra app (probado en Android).
 // Para probarlo en cualquier celular: abrir la biblioteca con ?envio=juntos (o ?envio=separado para volver).
 { const q = new URLSearchParams(location.search).get("envio"); if (q === "juntos" || q === "separado") store.set("cofre-envio", q); }
-const envioJuntos = () => { const k = store.get("cofre-envio"); if (k === "juntos") return true; if (k === "separado") return false; return /Android/i.test(navigator.userAgent); };
+// probado en Android (dic 2026): WhatsApp descarta el texto cuando recibe un PDF, así que por defecto va el PDF y el mensaje se pega
+const envioJuntos = () => store.get("cofre-envio") === "juntos";
 function prepClave() { try { if (CLAVE_PDF.activa && CLAVE_PDF.modo === "abrir") miClave().then((c) => { CLAVE_ENV = c || ""; }).catch(() => {}); } catch {} }
 prepClave();
 { const _g = guardar; guardar = function (datos, nombre, tipo = "application/pdf") { const out = _g.apply(this, arguments); if (/pdf/.test(tipo)) { ULTIMO_PDF = { datos, nombre, tipo, t: Date.now() }; prepClave(); clearTimeout(window.__ultT); window.__ultT = setTimeout(() => { ULTIMO_PDF = null; }, 20 * 60e3); } return out; }; }
