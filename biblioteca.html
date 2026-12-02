@@ -2113,7 +2113,7 @@ function tutorialClave(c, recienDescargado) { if (!c) return; let d = $("#dlgCla
   if (!d) { d = document.createElement("dialog"); d.id = "dlgClave"; d.className = "dlg tuto-dlg"; d.setAttribute("aria-labelledby", "tutoTit"); document.body.appendChild(d);
     d.addEventListener("click", (e) => { const b = e.target.closest("button,a"); if (e.target === d) return cerrarTuto(); if (!b) return; const k = b.dataset;
       if (k.tx != null) return cerrarTuto(); if (k.tsig != null) return TUTO.paso >= 3 ? cerrarTuto(true) : irTuto(TUTO.paso + 1); if (k.tatras != null) return irTuto(TUTO.paso - 1); if (k.tdot != null) return irTuto(+k.tdot);
-      if (k.tcopy != null) return copiarClave(TUTO.c); if (k.tdev) { TUTO.dev = k.tdev; return irTuto(1); } if (k.tmsg != null) return copiarClave(TUTO.c, typeof msgEnvio === "function" ? (CLAVE_ENV = CLAVE_ENV || TUTO.c, msgEnvio()) : msgFoto(TUTO.c)); if (k.tver != null) { const i = $("#tutoIn"); if (i) { i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁 Ver" : "🙈 Ocultar"; i.focus(); } } });
+      if (k.tcopy != null) return copiarClave(TUTO.c); if (k.tdev) { TUTO.dev = k.tdev; return irTuto(1); } if (k.tmsg != null) { MSG_COPIADO = true; } if (k.tmsg != null) return copiarClave(TUTO.c, typeof msgEnvio === "function" ? (CLAVE_ENV = CLAVE_ENV || TUTO.c, msgEnvio()) : msgFoto(TUTO.c)); if (k.tver != null) { const i = $("#tutoIn"); if (i) { i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁 Ver" : "🙈 Ocultar"; i.focus(); } } });
     d.addEventListener("input", (e) => { if (e.target.id === "tutoIn") chequearPractica(e.target.value); });
     d.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "tutoIn") { e.preventDefault(); chequearPractica(e.target.value, true); } });
     d.addEventListener("cancel", (e) => { e.preventDefault(); cerrarTuto(); }); }
@@ -3249,6 +3249,7 @@ addEventListener("resize", () => { const b = $("#barra"); if (b) b.classList.rem
 .env-acts{display:flex;gap:8px;justify-content:space-between;align-items:center}
 .env-acts .btn{flex:1;justify-content:center}
 .env-nota{margin:0;font-size:.76rem;color:var(--ink-3);text-align:center}
+.env-acts.env-col{flex-direction:column;align-items:stretch}.env-go.abriendo{opacity:.7}
 .env-intro{margin:0;font-size:.88rem;color:var(--ink-2)}
 .env-pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
 .env-p{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg-2);transition:border-color .2s,background .2s,opacity .2s}
@@ -3298,19 +3299,19 @@ const puedeCompartir = (f) => { try { return !!(f && navigator.canShare && navig
 function copiarMsg(txt) { try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(() => true, () => copiarViejo(txt)); } catch {} return Promise.resolve(copiarViejo(txt)); }
 function copiarViejo(txt) { try { const t = document.createElement("textarea"); t.value = txt; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0;top:0"; document.body.appendChild(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch { return false; } }
 const waMsg = (txt) => window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
-// IMPORTANTE: sin "await" antes de navigator.share
-function enviarPdf(origen) { const txt = msgEnvio(), f = archivoEnvio();
+// IMPORTANTE: el paso 2 SOLO abre el menú de compartir, en el mismo toque y sin nada antes
+// (copiar al portapapeles puede gastar el permiso del toque en algunos Android y el celular rechaza adjuntar el archivo).
+let MSG_COPIADO = false;
+function enviarPdf(origen) { const f = archivoEnvio();
   if (!f) { pasoEnvio("sinpdf"); return; }
-  if (!puedeCompartir(f)) { copiarMsg(txt); pasoEnvio(enApp ? "enapp" : "compu"); return; }
-  const copia = copiarMsg(txt); copia.then((ok) => marcarCopiado(ok));
-  const juntos = envioJuntos(); let datos = { files: [f] };
-  if (juntos) { datos = { files: [f], text: txt }; try { if (!navigator.canShare(datos)) datos = { files: [f] }; } catch { datos = { files: [f] }; } }
-  let p; try { p = navigator.share(datos); } catch (e) { p = Promise.reject(e); }
-  p.then(async () => { const ok = await copia; pasoEnvio(datos.text ? "juntos" : "pegar", ok); })
-   .catch(async (e) => { if (e && e.name === "AbortError") return; console.warn("compartir", e); await copia; pasoEnvio("error"); }); }
+  if (!puedeCompartir(f)) { copiarMsg(msgEnvio()); pasoEnvio(enApp ? "enapp" : "compu"); return; }
+  let p; try { p = navigator.share({ files: [f] }); } catch (e) { p = Promise.reject(e); }
+  const btn = document.querySelector("#envPdf [data-envgo]"); if (btn) btn.classList.add("abriendo");
+  p.then(async () => { const ok = MSG_COPIADO || (await copiarMsg(msgEnvio())); pasoEnvio("pegar", ok); })
+   .catch(async (e) => { if (btn) btn.classList.remove("abriendo"); if (e && e.name === "AbortError") return; console.warn("compartir", e); window.__envErr = (e && (e.name || e.message)) || "error"; pasoEnvio("error"); }); }
 // tarjeta: paso 1 (enviar el PDF) y paso 2 (pegar el mensaje)
 function tarjetaEnvio() { let el = $("#envPdf"); if (!el) { el = document.createElement("div"); el.id = "envPdf"; el.className = "env"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Enviar el PDF"); document.body.appendChild(el); } return el; }
-function mostrarEnvio() { if (!ULTIMO_PDF || modoGestor()) return; const el = tarjetaEnvio(), f = archivoEnvio(), cel = puedeCompartir(f), quien = titularEnv();
+function mostrarEnvio() { if (!ULTIMO_PDF || modoGestor()) return; MSG_COPIADO = false; const el = tarjetaEnvio(), f = archivoEnvio(), cel = puedeCompartir(f), quien = titularEnv();
   if (!cel) { copiarMsg(msgEnvio()); return pasoEnvio(enApp ? "enapp" : "compu"); }
   el.innerHTML = `<div class="env-in"><button class="env-x" type="button" data-envx aria-label="Cerrar">✕</button>
     <div class="env-h"><span class="env-ok" aria-hidden="true">✓</span><div><b>Tu PDF está listo</b><small>${esc(ULTIMO_PDF.nombre)} · ${esc(tam(ULTIMO_PDF.datos.byteLength || ULTIMO_PDF.datos.length || 0))}</small></div></div>
@@ -3330,19 +3331,19 @@ function pasoEnvio(k, copiado) { const el = tarjetaEnvio(), txt = msgEnvio(); cl
   const P = {
     juntos: ["✓", "Enviado", copiado ? "El PDF salió con el mensaje de la contraseña y el aviso de uso personal. Si en el chat no ves el mensaje, mantené apretado donde se escribe y tocá <b>Pegar</b> (ya está copiado)." : "El PDF salió con el mensaje. Si en el chat no ves el mensaje, copialo y pegalo.", `<button class="btn btn-soft btn-sm" type="button" data-envcopy>📋 Copiar mensaje</button>`],
     pegar: ["✓", "¡Listo!", copiado ? "¿Ya pegaste el mensaje en el chat? Si todavía no, volvé a WhatsApp, mantené apretado donde se escribe y tocá <b>Pegar</b>: así le llega la contraseña y el aviso de uso personal." : "No te olvides de mandar también el mensaje con la contraseña y el aviso de uso personal.", copiado ? `<button class="btn btn-soft btn-sm" type="button" data-envcopy>📋 Copiar de nuevo</button>` : `<button class="btn btn-primary btn-sm" type="button" data-envcopy>📋 Copiar mensaje</button>`],
-    error: ["!", "No se pudo adjuntar el PDF", "Tu celular no dejó compartir el archivo. Probá de nuevo; si sigue igual, mandá el PDF desde tus descargas. El mensaje ya quedó copiado.", `<button class="btn btn-primary btn-sm" type="button" data-envgo>📤 Probar de nuevo</button>`],
+    error: ["!", "El celular no abrió el menú para compartir", "Pasa a veces en algunos celulares. Tocá <b>Enviar el PDF</b> otra vez; si sigue igual, adjuntalo desde WhatsApp con el clip 📎 (está en tu carpeta de Descargas).", `<button class="env-go" type="button" data-envgo><span class="ic" aria-hidden="true">📤</span><span>Enviar el PDF</span></button>`],
     compu: ["💻", "Desde la compu, en dos pasos", "1) Tocá <b>Abrir WhatsApp</b>: el mensaje ya va escrito. 2) Adjuntá el PDF con el clip 📎 (está en tu carpeta de Descargas).", `<button class="btn btn-primary btn-sm" type="button" data-envwa>💬 Abrir WhatsApp</button>`],
     enapp: ["ℹ️", "Abrila en tu navegador", "Estás dentro de Instagram o Facebook, que no dejan adjuntar archivos. Abrí la biblioteca en Chrome o Safari (menú ⋯ → Abrir en el navegador) y volvé a descargar. El mensaje ya quedó copiado.", `<button class="btn btn-ghost btn-sm" type="button" data-envwa>💬 Mandar solo el mensaje</button>`],
     sinpdf: ["📄", "Primero descargá el PDF", "Para enviarlo adjunto, descargá el material desde tu biblioteca y después tocá “Enviar el PDF”.", `<button class="btn btn-ghost btn-sm" type="button" data-envwa>💬 Mandar solo el mensaje</button>`] }[k];
   el.innerHTML = `<div class="env-in"><button class="env-x" type="button" data-envx aria-label="Cerrar">✕</button><div class="env-h"><span class="env-ok${k === "error" ? " mal" : ""}" aria-hidden="true">${P[0]}</span><div><b>${P[1]}</b></div></div><p class="env-msg env-paso">${P[2]}</p>
     ${k === "pegar" || k === "juntos" ? `<details class="env-ver"><summary>Ver el mensaje</summary><p>${esc(txt).replace(/\n/g, "<br>")}</p></details>` : ""}
-    <div class="env-acts">${P[3]}<button class="btn btn-ghost btn-sm" type="button" data-envx>Listo</button></div></div>`;
+    <div class="env-acts${k === "error" ? " env-col" : ""}">${P[3]}<button class="btn btn-ghost btn-sm" type="button" data-envx>${k === "error" ? "Cerrar" : "Listo"}</button></div>${k === "error" && window.__envErr ? `<p class="env-nota">Código para soporte: ${esc(window.__envErr)}</p>` : ""}</div>`;
   requestAnimationFrame(() => el.classList.add("on")); window.__envT = setTimeout(cerrarEnvio, 90e3); }
 function cerrarEnvio() { const el = $("#envPdf"); if (el) el.classList.remove("on"); clearTimeout(window.__envT); }
 document.addEventListener("click", (e) => { const t = e.target;
   if (t.closest("[data-envgo]") || t.closest("[data-tenviar]")) { e.preventDefault(); e.stopPropagation(); return enviarPdf(t.closest("[data-tenviar]") ? "tutorial" : "tarjeta"); }
-  if (t.closest("[data-envcopy1]")) { copiarMsg(msgEnvio()).then((ok) => { marcarCopiado(ok); if (ok) toast("Mensaje copiado ✓ Ahora, el paso 2"); }); return; }
-  if (t.closest("[data-envcopy]")) { copiarMsg(msgEnvio()).then((ok) => toast(ok ? "Mensaje copiado ✓ Pegalo en el chat" : "No se pudo copiar: mantené apretado el mensaje para copiarlo")); return; }
+  if (t.closest("[data-envcopy1]")) { copiarMsg(msgEnvio()).then((ok) => { MSG_COPIADO = MSG_COPIADO || ok; marcarCopiado(ok); }); return; }
+  if (t.closest("[data-envcopy]")) { copiarMsg(msgEnvio()).then((ok) => { MSG_COPIADO = MSG_COPIADO || ok; return ok; }).then((ok) => toast(ok ? "Mensaje copiado ✓ Pegalo en el chat" : "No se pudo copiar: mantené apretado el mensaje para copiarlo")); return; }
   if (t.closest("[data-envwa]")) { waMsg(msgEnvio()); return; }
   if (t.closest("[data-envx]")) return cerrarEnvio(); }, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarEnvio(); });
