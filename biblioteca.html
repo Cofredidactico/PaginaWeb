@@ -3130,5 +3130,101 @@ async function abrirHerramientas() { const box = $("#herr"); try { await cargarS
   document.addEventListener("visibilitychange", () => document.body.classList.toggle("pestana-oculta", document.hidden)); }
 $("#barra").addEventListener("click", (e) => { const b = e.target.closest('[data-ir-a="herr"]'); if (!b) return; e.stopImmediatePropagation(); libTab("herr"); }, true);
 </script>
+<style id="m6-css">
+/* ===== Mi biblioteca 6.0: celular más ordenado, liviano al ojo y con respuesta al tocar ===== */
+#vLib.en-logros > #hrPromo,#vLib.en-logros #m6Dots{display:none!important}
+@media (max-width:720px){
+  #cal,#tools,#misH,#herr,#logros,#bxSpot{scroll-margin-top:72px}
+  /* saludo más compacto: los datos en una sola fila deslizable */
+  .hero{padding:24px 16px 16px!important}
+  .hero .stats{display:flex!important;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
+  .hero .stats::-webkit-scrollbar{display:none}
+  .hero .stats>*{flex:none;white-space:nowrap!important;max-width:none!important;padding:7px 12px;font-size:.82rem!important}
+  /* avisos: un carrusel en lugar de tarjetas apiladas */
+  #notice.m6-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 6px;padding:2px 16px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+  #notice.m6-car::-webkit-scrollbar{display:none}
+  #notice.m6-car>*{flex:0 0 86%;scroll-snap-align:center;margin:0!important;min-height:64px;box-sizing:border-box}
+  #notice.m6-car>:only-child{flex-basis:100%}
+  #notice .hr-promo{margin:0;padding:12px;gap:10px;align-items:center}
+  #notice .hr-promo small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem;line-height:1.3}
+  #notice .hr-promo b{font-size:.92rem}
+  .m6-dots{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+  .m6-dots i{width:6px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .25s,background .25s}
+  .m6-dots i.on{width:18px;background:var(--primary)}
+  /* tu próxima fecha */
+  .bx-sp-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.7rem!important}
+  .bx-spot{margin-top:8px!important}
+  /* Mis materiales: el título más corto y la barra de búsqueda a mano al bajar */
+  #misSub{display:none}
+  #misH{margin-top:22px;margin-bottom:8px;align-items:center}
+  #tools.m6-fija{position:sticky;top:59px;z-index:30;margin-left:-16px;margin-right:-16px;padding:8px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+  #tools.m6-fija.m6-suelta{position:relative;top:auto;box-shadow:none;border-bottom-color:transparent}
+  #tools.m6-fija.m6-pegada{border-bottom-color:var(--line);box-shadow:0 10px 18px -16px rgba(0,0,0,.6)}
+  #chips{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);padding-right:22px}
+  #grid{margin-top:10px}
+  /* línea de tiempo: se desliza en lugar de amontonarse */
+  #cal .tl-wrap{overflow-x:auto;overflow-y:visible;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+  #cal .tl-wrap::-webkit-scrollbar{display:none}
+  #cal .tl{min-width:760px}
+  #cal .tl-ley{flex-wrap:wrap;row-gap:4px}
+  .m6-desl{display:block;text-align:center;font-size:.75rem;font-weight:800;color:var(--ink-3);margin:2px 0 6px}
+  /* invitación a instalar: más chica, sin tapar la pantalla */
+  .invitar{left:12px!important;right:12px!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;padding:10px 12px!important;gap:10px!important;border-radius:16px!important;grid-template-columns:40px 1fr!important}
+  .invitar img{width:40px!important;height:40px!important}
+  .invitar b{font-size:.92rem}.invitar span{font-size:.8rem;line-height:1.3}
+  .invitar .inv-acts{grid-column:1/-1;justify-content:flex-end}
+  /* barra inferior: se esconde al bajar y vuelve al subir */
+  .navcel{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .navcel.m6-oculta{transform:translateY(calc(100% + 24px));opacity:0}
+  .navcel button[aria-current="true"] span{animation:m6Pop .35s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes m6Pop{0%{transform:scale(.7)}100%{transform:translateY(-1px) scale(1.08)}}
+  /* cambio de pestaña suave */
+  #vLib.en-logros #logros,#vLib.en-herr #herr{animation:m6Entra .28s ease both}
+  @keyframes m6Entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+/* respuesta al tocar (solo pantallas táctiles) */
+@media (hover:none){
+  .btn,.chip,.stat,.hr-card,.hr-promo,.navcel button,.cal-it,.lib-tabs button,#grid [data-ficha],#grid .cover,.bx-cov{transition:transform .12s ease,filter .12s}
+  .btn:active,.chip:active,.hr-card:active,.hr-promo:active,.cal-it:active,.lib-tabs button:active,#grid .cover:active{transform:scale(.97);filter:brightness(.96)}
+  .navcel button:active{transform:scale(.92)}
+}
+@media (prefers-reduced-motion:reduce){.navcel,.navcel.m6-oculta{transition:none}.navcel button span{animation:none!important}#vLib #logros,#vLib #herr{animation:none!important}}
+</style>
+<script id="m6-js">
+// ===== Mi biblioteca 6.0: organización e interacción en el celular =====
+const m6Cel = () => matchMedia("(max-width: 720px)").matches;
+// avisos (gracias por tu compra, contraseña, herramientas) en un solo carrusel con puntitos
+function m6Avisos() { const n = $("#notice"); if (!n) return; const pr = $("#hrPromo");
+  if (pr && pr.parentNode !== n && !$("#vLib").classList.contains("en-logros")) n.appendChild(pr);
+  const items = [...n.children].filter((x) => !x.classList.contains("hide")); n.classList.toggle("m6-car", items.length > 0);
+  let d = $("#m6Dots"); if (items.length < 2 || !m6Cel()) { if (d) d.remove(); return; }
+  if (!d) { d = document.createElement("div"); d.id = "m6Dots"; d.className = "m6-dots"; d.setAttribute("aria-hidden", "true"); } if (d.previousElementSibling !== n) n.after(d);
+  d.innerHTML = items.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+  if (!n.dataset.m6) { n.dataset.m6 = "1"; n.addEventListener("scroll", () => { const L = [...n.children].filter((x) => !x.classList.contains("hide")), c = n.scrollLeft + n.clientWidth / 2; let k = 0; L.forEach((x, i) => { if (x.offsetLeft <= c) k = i; }); const dd = $("#m6Dots"); if (dd) [...dd.children].forEach((x, i) => x.classList.toggle("on", i === k)); }, { passive: true }); } }
+// tu próxima fecha: etiqueta corta en el celular
+function m6Spot() { const k = document.querySelector("#bxSpot .bx-sp-k"); if (!k || !m6Cel()) return; k.textContent = k.textContent.replace("Lo primero que vas a usar", "Lo próximo que vas a usar").replace("Para tu próxima fecha", "Tu próxima fecha"); }
+// línea de tiempo: se centra en "hoy" y avisa que se puede deslizar
+function m6Linea() { const w = document.querySelector("#cal .tl-wrap"); if (!w || !m6Cel()) return; const hoy = w.querySelector(".tl-hoy");
+  // de noviembre a febrero muestra el comienzo del ciclo (marzo); el resto del año, centra en "hoy"
+  const mes = new Date().getMonth(); if (hoy) requestAnimationFrame(() => { w.scrollLeft = mes >= 10 || mes <= 1 ? 0 : Math.max(0, hoy.offsetLeft - w.clientWidth / 2); });
+  if (!w.previousElementSibling || !w.previousElementSibling.classList.contains("m6-desl")) w.insertAdjacentHTML("beforebegin", '<span class="m6-desl" aria-hidden="true">← deslizá para ver todo el año →</span>'); }
+function m6Todo() { try { m6Avisos(); m6Spot(); m6Linea(); const t = $("#tools"); if (t) t.classList.add("m6-fija"); } catch (e) { console.warn(e); } }
+{ const _m = mostrar; mostrar = function () { const out = _m.apply(this, arguments); m6Todo(); return out; }; }
+{ const _pc = pintarCalendario; pintarCalendario = function () { const out = _pc.apply(this, arguments); try { m6Linea(); } catch (e) {} return out; }; }
+{ const _io = inicioOrdenar; inicioOrdenar = function () { const out = _io.apply(this, arguments); try { m6Avisos(); m6Spot(); } catch (e) {} return out; }; }
+if (!$("#vLib").classList.contains("hide")) m6Todo();
+// barra de búsqueda fija: muestra una línea cuando queda pegada arriba
+{ const t = $("#tools"); if (t && "IntersectionObserver" in window) { const marca = document.createElement("div"); marca.style.cssText = "height:1px;margin-top:-1px"; t.before(marca); new IntersectionObserver(([en]) => t.classList.toggle("m6-pegada", !en.isIntersecting && en.boundingClientRect.top < 60), { rootMargin: "-60px 0px 0px 0px" }).observe(marca); } }
+// la barra de búsqueda solo queda fija mientras estás en tus materiales (se suelta al llegar a Próximas fechas)
+{ const c = $("#cal"), t = $("#tools"); if (c && t && "IntersectionObserver" in window) new IntersectionObserver(([en]) => t.classList.toggle("m6-suelta", en.boundingClientRect.top < 200), { rootMargin: "-200px 0px 0px 0px", threshold: [0, 1] }).observe(c);
+  addEventListener("scroll", () => { const cc = $("#cal"), tt = $("#tools"); if (!cc || !tt) return; tt.classList.toggle("m6-suelta", !cc.classList.contains("hide") && cc.getBoundingClientRect().top < 200); }, { passive: true }); }
+// barra inferior: se esconde mientras deslizás hacia abajo y vuelve al subir o apenas dejás de deslizar
+{ let y0 = scrollY, acum = 0; addEventListener("scroll", () => { const b = $("#barra"); if (!b || !m6Cel()) return; const y = scrollY, dy = y - y0; y0 = y;
+    acum = Math.sign(dy) === Math.sign(acum) ? acum + dy : dy; const fin = innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || fin || acum < -16) b.classList.remove("m6-oculta"); else if (acum > 48) b.classList.add("m6-oculta");
+    clearTimeout(window.__m6q); window.__m6q = setTimeout(() => { const bb = $("#barra"); if (bb) bb.classList.remove("m6-oculta"); acum = 0; }, 900); }, { passive: true }); }
+addEventListener("resize", () => { const b = $("#barra"); if (b) b.classList.remove("m6-oculta"); clearTimeout(window.__m6r); window.__m6r = setTimeout(m6Todo, 200); });
+{ const _lt6 = libTab; libTab = function () { const b = $("#barra"); if (b) b.classList.remove("m6-oculta"); return _lt6.apply(this, arguments); }; }
+</script>
 </body>
 </html>
