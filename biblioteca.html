@@ -3208,7 +3208,7 @@ function m6Linea() { const w = document.querySelector("#cal .tl-wrap"); if (!w |
   // de noviembre a febrero muestra el comienzo del ciclo (marzo); el resto del año, centra en "hoy"
   const mes = new Date().getMonth(); if (hoy) requestAnimationFrame(() => { w.scrollLeft = mes >= 10 || mes <= 1 ? 0 : Math.max(0, hoy.offsetLeft - w.clientWidth / 2); });
   if (!w.previousElementSibling || !w.previousElementSibling.classList.contains("m6-desl")) w.insertAdjacentHTML("beforebegin", '<span class="m6-desl" aria-hidden="true">← deslizá para ver todo el año →</span>'); }
-function m6Todo() { try { m6Avisos(); m6Spot(); m6Linea(); const t = $("#tools"); if (t) t.classList.add("m6-fija"); } catch (e) { console.warn(e); } }
+function m6Todo() { try { m6Avisos(); m6Spot(); m6Linea(); const t = $("#tools"); if (t) t.classList.add("m6-fija"); setTimeout(() => { try { m6Fija(); } catch (e) {} }, 60); } catch (e) { console.warn(e); } }
 { const _m = mostrar; mostrar = function () { const out = _m.apply(this, arguments); m6Todo(); return out; }; }
 { const _pc = pintarCalendario; pintarCalendario = function () { const out = _pc.apply(this, arguments); try { m6Linea(); } catch (e) {} return out; }; }
 { const _io = inicioOrdenar; inicioOrdenar = function () { const out = _io.apply(this, arguments); try { m6Avisos(); m6Spot(); } catch (e) {} return out; }; }
@@ -3216,11 +3216,12 @@ if (!$("#vLib").classList.contains("hide")) m6Todo();
 // la tarjeta de tu próxima fecha se vuelve a dibujar sola (al llegar las vistas previas): se reaplica la etiqueta corta
 { const v = $("#vLib"); if (v && "MutationObserver" in window) new MutationObserver(() => { const sp = $("#bxSpot"); if (sp && !sp.dataset.m6obs) { sp.dataset.m6obs = "1"; new MutationObserver(m6Spot).observe(sp, { childList: true }); m6Spot(); } }).observe(v, { childList: true }); const sp = $("#bxSpot"); if (sp) { sp.dataset.m6obs = "1"; new MutationObserver(m6Spot).observe(sp, { childList: true }); } }
 { const t = $("#tools"); if (t) t.classList.add("m6-fija"); }
-// barra de búsqueda fija: muestra una línea cuando queda pegada arriba
-{ const t = $("#tools"); if (t && "IntersectionObserver" in window) { const marca = document.createElement("div"); marca.style.cssText = "height:1px;margin-top:-1px"; t.before(marca); new IntersectionObserver(([en]) => t.classList.toggle("m6-pegada", !en.isIntersecting && en.boundingClientRect.top < 60), { rootMargin: "-60px 0px 0px 0px" }).observe(marca); } }
+// barra de búsqueda fija: se marca cuando queda pegada arriba (ver m6Fija)
 // la barra de búsqueda solo queda fija mientras estás en tus materiales (se suelta al llegar a Próximas fechas)
-{ const c = $("#cal"), t = $("#tools"); if (c && t && "IntersectionObserver" in window) new IntersectionObserver(([en]) => t.classList.toggle("m6-suelta", en.boundingClientRect.top < 200), { rootMargin: "-200px 0px 0px 0px", threshold: [0, 1] }).observe(c);
-  addEventListener("scroll", () => { const cc = $("#cal"), tt = $("#tools"); if (!cc || !tt) return; tt.classList.toggle("m6-suelta", !cc.classList.contains("hide") && cc.getBoundingClientRect().top < 200); }, { passive: true }); }
+function m6Fija() { const t = $("#tools"), c = $("#cal"), m = $("#misH"); if (!t || !m6Cel() || $("#vLib").classList.contains("hide")) return;
+  t.classList.toggle("m6-suelta", !!c && !c.classList.contains("hide") && c.getBoundingClientRect().top < 200);
+  t.classList.toggle("m6-pegada", !!m && m.getBoundingClientRect().bottom < 60); }
+addEventListener("scroll", () => requestAnimationFrame(m6Fija), { passive: true });
 // barra inferior: se esconde mientras deslizás hacia abajo y vuelve al subir o apenas dejás de deslizar
 { let y0 = scrollY, acum = 0; addEventListener("scroll", () => { const b = $("#barra"); if (!b || !m6Cel()) return; const y = scrollY, dy = y - y0; y0 = y;
     acum = Math.sign(dy) === Math.sign(acum) ? acum + dy : dy; const fin = innerHeight + y >= document.documentElement.scrollHeight - 80;
