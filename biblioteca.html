@@ -3213,6 +3213,9 @@ function m6Todo() { try { m6Avisos(); m6Spot(); m6Linea(); const t = $("#tools")
 { const _pc = pintarCalendario; pintarCalendario = function () { const out = _pc.apply(this, arguments); try { m6Linea(); } catch (e) {} return out; }; }
 { const _io = inicioOrdenar; inicioOrdenar = function () { const out = _io.apply(this, arguments); try { m6Avisos(); m6Spot(); } catch (e) {} return out; }; }
 if (!$("#vLib").classList.contains("hide")) m6Todo();
+// la tarjeta de tu próxima fecha se vuelve a dibujar sola (al llegar las vistas previas): se reaplica la etiqueta corta
+{ const v = $("#vLib"); if (v && "MutationObserver" in window) new MutationObserver(() => { const sp = $("#bxSpot"); if (sp && !sp.dataset.m6obs) { sp.dataset.m6obs = "1"; new MutationObserver(m6Spot).observe(sp, { childList: true }); m6Spot(); } }).observe(v, { childList: true }); const sp = $("#bxSpot"); if (sp) { sp.dataset.m6obs = "1"; new MutationObserver(m6Spot).observe(sp, { childList: true }); } }
+{ const t = $("#tools"); if (t) t.classList.add("m6-fija"); }
 // barra de búsqueda fija: muestra una línea cuando queda pegada arriba
 { const t = $("#tools"); if (t && "IntersectionObserver" in window) { const marca = document.createElement("div"); marca.style.cssText = "height:1px;margin-top:-1px"; t.before(marca); new IntersectionObserver(([en]) => t.classList.toggle("m6-pegada", !en.isIntersecting && en.boundingClientRect.top < 60), { rootMargin: "-60px 0px 0px 0px" }).observe(marca); } }
 // la barra de búsqueda solo queda fija mientras estás en tus materiales (se suelta al llegar a Próximas fechas)
