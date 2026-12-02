@@ -3352,5 +3352,186 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarEnvi
     try { if (ULTIMO_PDF && ULTIMO_PDF.t >= t0 && /\.pdf$/i.test(archivo || "")) { const c = CLAVE_PDF.activa && CLAVE_PDF.modo === "abrir" ? await miClave() : ""; CLAVE_ENV = c || ""; const tuto = c && store.get(CLAVE_VISTO) !== c; if (!tuto) setTimeout(mostrarEnvio, 700); } } catch (e) { console.warn(e); }
     return out; }; }
 </script>
+<style id="m8-css">
+/* ===== Mi biblioteca 8.0: íconos propios, saludo limpio, carga con marca, logros, ficha, fechas y tipografía ===== */
+.ico{width:1.2em;height:1.2em;flex:none;display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .d{fill:color-mix(in srgb,currentColor 18%,transparent)}
+.ico .p{fill:currentColor;stroke:none}
+/* barra inferior y pestañas */
+.navcel button>span .ico,.navcel button>span.m8i .ico{width:24px;height:24px;vertical-align:0}
+.navcel button[aria-current="true"]{color:var(--primary)}
+.navcel button[aria-current="true"] .ico .d{fill:color-mix(in srgb,currentColor 30%,transparent)}
+.lib-tabs button .ico{width:20px;height:20px}
+/* menú */
+.m4-ic{color:var(--primary-dark);background:var(--primary-soft)!important}.m4-ic .ico{width:22px;height:22px}
+.m4-it.peligro .m4-ic{color:var(--red,#E53935);background:color-mix(in srgb,var(--red,#E53935) 12%,transparent)!important}
+/* títulos de sección parejos */
+#misH h2,.cal-head h2,.lg-h h2,.hr-h h2,.hr-top h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.015em;line-height:1.15;display:flex;align-items:center;gap:9px;margin:0}
+#misH h2 .ico,.cal-head h2 .ico,.lg-h h2 .ico,.hr-h h2 .ico{width:1.05em;height:1.05em;color:var(--primary);vertical-align:0}
+#misH p,.cal-head p,.lg-h p,.hr-h p{font-size:.9rem;line-height:1.45;color:var(--ink-3)}
+.chip .ico{width:17px;height:17px;margin-right:2px;vertical-align:-.25em}
+.bx-sp-a .btn .ico,.hero-k .ico,.bx-sp-k .ico{width:1.1em;height:1.1em;margin-right:3px}
+@media (max-width:720px){
+  #misH h2,.cal-head h2,.lg-h h2,.hr-h h2{font-size:1.3rem!important}
+  .hr-top h2{font-size:1.15rem}
+  #cal{margin-top:30px}
+  .cal-head{margin-bottom:10px}
+  .sec-h{margin-top:28px}
+}
+/* saludo: ilustración de temporada a un costado y nada encima del texto */
+.m8-esc{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.m8-esc svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.hero-art.m8-temp>img,.hero-art.m8-temp>.fl{display:none!important}
+.hero-art.m8-temp{display:block!important}
+.hero-art.m8-temp .m8-esc svg{animation:flotar 5s ease-in-out infinite}
+@media (max-width:720px){
+  .hero .part,.hero .fl,.hero .astro{display:none!important}
+  .hero-art{width:96px!important;height:96px!important;top:22px!important;right:6px!important;opacity:1!important}
+  .hero-art .blob{inset:4px!important}
+  #heroK,#heroT,#heroF{max-width:calc(100% - 100px)}
+  #heroT{font-size:1.5rem!important}
+}
+@media (prefers-reduced-motion:reduce){.hero-art.m8-temp .m8-esc svg{animation:none}}
+/* pantalla de carga */
+.m8-carga{display:grid;justify-items:center;align-content:center;gap:10px;min-height:min(70vh,560px);text-align:center;padding:30px 16px}
+.m8-carga .m8-cofre{width:150px;height:135px}
+.m8-carga .m8-cofre svg{width:100%;height:100%}
+.m8-carga b{font:800 1.25rem var(--f-display);color:var(--ink)}
+.m8-carga small{color:var(--ink-3);font-size:.92rem}
+.m8-barra{width:min(220px,70vw);height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
+.m8-barra i{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--accent));animation:m8Carga 1.3s ease-in-out infinite;will-change:transform}
+@keyframes m8Bote{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes m8Carga{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){.m8-carga .m8-cofre,.m8-barra i{animation:none}}
+/* Mis logros: tablero */
+.lg-card{--c:var(--primary)}
+.lg-anio{--c:#2F80ED}.lg-cofre{--c:#F2994A}.lg-llaves{--c:#E0A800}.lg-album{--c:#9B51E0}.lg-seno{--c:#EB5A8C}.lg-part{--c:#27AE60}
+.lg-card{position:relative;overflow:hidden;border-top:4px solid var(--c)}
+.lg-card>h3{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800}
+.lg-card>h3 .ico{width:38px;height:38px;padding:8px;border-radius:13px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-sizing:border-box;vertical-align:0}
+.lg-card>h3 .ico .d{fill:color-mix(in srgb,var(--c) 25%,transparent)}
+@media (max-width:720px){
+  .lg-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .lg-anio,.lg-cofre,.lg-part,.lg-album,.lg-card.m8-ancha{grid-column:1/-1}
+  .lg-card.m8-ancha>h3{flex-direction:row!important;align-items:center!important}
+  .lg-card{padding:14px!important;gap:8px!important}
+  .lg-card>h3{font-size:.98rem!important}
+  .lg-llaves>h3,.lg-seno>h3{flex-direction:column;align-items:flex-start;gap:6px}
+  .lg-p{font-size:.84rem}
+}
+/* ficha del material */
+.bx-k .ico,.bx-chip .ico,.bx-lic .ico,.bx-fi .ico{width:16px;height:16px;vertical-align:-.2em}
+.bx-k .ico{color:var(--primary)}
+.bx-ci .ico{width:22px;height:22px;vertical-align:0}
+.bx-act{flex-direction:column;gap:6px!important;padding:12px 8px!important;font-size:.82rem!important;border-radius:16px!important}
+.bx-act>span .ico{width:24px;height:24px;color:var(--primary);vertical-align:0}
+.bx-act:active{transform:scale(.97)}
+.bx-chip{gap:6px!important}
+.bx-chip.c1{background:var(--primary-soft);color:var(--primary-dark);border-color:transparent}
+@media (max-width:720px){
+  .bx-fl{grid-template-columns:128px minmax(0,1fr)!important;gap:12px 16px!important}
+  .bx-fr h2{font-size:1.3rem;line-height:1.18}
+  .bx-acts{grid-template-columns:repeat(3,1fr)!important}
+  .bx-ctaw{bottom:0!important;margin:0 -18px!important;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,transparent,var(--card) 26%)!important;z-index:5}
+  .bx-cta{box-shadow:0 14px 26px -14px var(--primary)}
+  .bx-files .bx-file{border-radius:14px}
+}
+/* próximas fechas */
+.cal-it{--c:var(--primary);position:relative;border-left:4px solid var(--c)!important;overflow:hidden}
+.cal-it .cal-d{background:color-mix(in srgb,var(--c) 14%,transparent)!important;color:color-mix(in srgb,var(--c) 75%,var(--ink))!important}
+.cal-it.mine{--c:var(--green,#2E7D32)}
+.m8-cd{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:.74rem!important;font-weight:800;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 12%,transparent);color:color-mix(in srgb,var(--c) 80%,var(--ink))!important;text-transform:none;letter-spacing:0}
+.m8-cd b{font-size:.86rem}
+.cal-it.m8-pronto .m8-cd{background:var(--accent);color:#fff!important}
+.m8-tapa{flex:none;width:46px;aspect-ratio:3/4;object-fit:cover;border-radius:4px 7px 7px 4px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5);align-self:center;margin-left:auto}
+.cal-it .cal-b{min-width:0;flex:1}
+</style>
+<script id="m8-js">
+// ===== Mi biblioteca 8.0: íconos propios (en lugar de emojis), saludo con ilustración de temporada, carga con marca, tablero de logros, ficha y fechas =====
+const M8_IC = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path class="d" d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+  calendar: '<rect class="d" x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle class="p" cx="8.5" cy="14.5" r="1.2"/><circle class="p" cx="12.5" cy="14.5" r="1.2"/>',
+  books: '<rect class="d" x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="4" width="5" height="16" rx="1.2"/><path class="d" d="m16 5.3 3.4-.9 3.1 15.2-3.4.9z"/><path d="M3 8h5M9.5 8h5"/>',
+  toolbox: '<rect class="d" x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18M10.5 12v3h3v-3"/>',
+  trophy: '<path class="d" d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 2.8 4M17 6h2.5a3 3 0 0 1-2.8 4M12 14v4M8 21h8M9.5 18h5"/>',
+  key: '<circle class="d" cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.7-8.7M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/>',
+  palette: '<path class="d" d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-1.4-1.1-1.6-1.1-3 0-1.2.9-2.1 2.1-2.1h1.9A4.1 4.1 0 0 0 21 9.9C21 6 17 3 12 3z"/><circle class="p" cx="7.5" cy="11" r="1.3"/><circle class="p" cx="10" cy="7" r="1.3"/><circle class="p" cx="14.8" cy="7.2" r="1.3"/>',
+  school: '<path class="d" d="m2.5 9 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 11.3V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.7M21.5 9v5.5"/>',
+  install: '<rect class="d" x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6.5M9.3 10.8 12 13.5l2.7-2.7M10.5 18h3"/>',
+  sun: '<circle class="d" cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>',
+  moon: '<path class="d" d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/>',
+  bag: '<path class="d" d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  chat: '<path class="d" d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/>',
+  logout: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/>',
+  book: '<path class="d" d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 18.5M9 7.5h6"/>',
+  gamepad: '<rect class="d" x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle class="p" cx="15.5" cy="11.5" r="1.2"/><circle class="p" cx="18" cy="14" r="1.2"/>',
+  puzzle: '<path class="d" d="M4 8h3.5a2.5 2.5 0 1 1 5 0H16v3.5a2.5 2.5 0 1 1 0 5V20H4v-3.5a2.5 2.5 0 1 0 0-5z"/>',
+  printer: '<path d="M7 9V3.5h10V9"/><rect class="d" x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  eye: '<path class="d" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  download: '<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 17v3h15v-3"/>',
+  file: '<path class="d" d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/>',
+  lock: '<rect class="d" x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  star: '<path class="d" d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>',
+  chart: '<path d="M3.5 20.5h17"/><rect class="d" x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect class="d" x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect class="d" x="15.5" y="4.5" width="3" height="13" rx=".8"/>',
+  gift: '<rect class="d" x="3" y="10" width="18" height="10.5" rx="2"/><path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5M3 14h18"/><rect x="10.5" y="12.5" width="3" height="3.5" rx=".6"/>',
+  album: '<path class="d" d="M3 5a2 2 0 0 1 2-2h4.5A2.5 2.5 0 0 1 12 5.5V21a2 2 0 0 0-2-2H3z"/><path class="d" d="M21 5a2 2 0 0 0-2-2h-4.5A2.5 2.5 0 0 0 12 5.5V21a2 2 0 0 1 2-2h7z"/>',
+  user: '<circle class="d" cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+  pin: '<path class="d" d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  tag: '<path class="d" d="M3 12.2V4a1 1 0 0 1 1-1h8.2l9 9a1.4 1.4 0 0 1 0 2l-7.2 7.2a1.4 1.4 0 0 1-2 0z"/><circle cx="7.5" cy="7.5" r="1.6"/>',
+  wheel: '<circle class="d" cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle class="p" cx="12" cy="12" r="2"/>',
+  timer: '<circle class="d" cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M18.5 6.5 17 8"/>',
+  sparkle: '<path class="d" d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5v4M17 17.5h4"/>',
+  party: '<path class="d" d="m3 21 4.2-11.8 7.6 7.6z"/><path d="M14 3.5l.6 2M19.5 9.5l2-.6M16.5 3l-1 3 3-1M12.5 9.5c2.2-1.5 4.5-.8 5.8.7"/>',
+  share: '<path class="d" d="M5 13v6.5h14V13"/><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8"/>',
+  copy: '<rect class="d" x="8" y="8" width="12.5" height="12.5" rx="2.5"/><path d="M5.5 15.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>' };
+const m8svg = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${M8_IC[k] || ""}</svg>`;
+const M8_EMO = [["👩‍🏫", "user"], ["🗓️", "calendar"], ["🗓", "calendar"], ["📅", "calendar"], ["📆", "calendar"], ["🏠", "home"], ["📚", "books"], ["🧰", "toolbox"], ["🏆", "trophy"], ["🔑", "key"], ["🎨", "palette"], ["🏫", "school"], ["📲", "install"], ["☀️", "sun"], ["☀", "sun"], ["🌙", "moon"], ["🛍️", "bag"], ["🛍", "bag"], ["💬", "chat"], ["🚪", "logout"], ["📘", "book"], ["📖", "book"], ["🎮", "gamepad"], ["🧩", "puzzle"], ["🖨️", "printer"], ["🖨", "printer"], ["👀", "eye"], ["⬇", "download"], ["📄", "file"], ["🔏", "lock"], ["🔐", "lock"], ["⭐", "star"], ["📈", "chart"], ["🎁", "gift"], ["📒", "album"], ["📌", "pin"], ["🏷️", "tag"], ["🏷", "tag"], ["🎡", "wheel"], ["⏱️", "timer"], ["⏱", "timer"], ["✨", "sparkle"], ["🎉", "party"], ["📤", "share"], ["📋", "copy"], ["🎒", "book"], ["⏰", "timer"]];
+const M8_SEL = ".lg-h h2, #barra button>span:first-child, #libTabs button>span, .m4-ic, .chip, #misH h2, .bx-act>span, .bx-ci, .bx-chip, .bx-k, .bx-lic>span:first-child, .bx-fi, .lg-card>h3, .hero-k, .hr-ic, .hr-h h2, .bx-sp-a .btn, .bx-sp-k, .cal-head h2";
+function m8Iconizar(root) { (root || document).querySelectorAll(M8_SEL).forEach((el) => {
+    if (el.querySelector(":scope > svg.ico")) return; let tn = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()); if (!tn) return;
+    const txt = tn.textContent, t0 = txt.replace(/^\s+/, ""), par = M8_EMO.find(([e]) => t0.startsWith(e)); if (!par) return;
+    let resto = t0.slice(par[0].length).replace(/^️/, ""); const solo = !resto.trim();
+    const ic = document.createElement("span"); ic.className = "m8i"; ic.style.display = "contents"; ic.innerHTML = m8svg(par[1]);
+    if (solo && el.childNodes.length === 1) { el.innerHTML = m8svg(par[1]); return; }
+    tn.textContent = (solo ? "" : " " + resto.replace(/^\s+/, "")); el.insertBefore(ic.firstChild, tn); }); }
+// el tema del menú (sol/luna) cambia: se vuelve a dibujar cada vez
+let m8Pend = false; const m8Obs = new MutationObserver(() => { if (m8Pend) return; m8Pend = true; requestAnimationFrame(() => { m8Pend = false; try { m8Iconizar(); m8Saludo(); m8Fechas(); } catch (e) { console.warn(e); } }); });
+// ---------- saludo: sin emojis encima del texto y con ilustración de temporada ----------
+const m8Quitar = (t) => t.replace(/\s*[\p{Extended_Pictographic}☀-➿][️‍\p{Extended_Pictographic}]*\s*$/u, "");
+function m8Temporada() { const m = new Date().getMonth(); return m <= 1 ? "verano" : m <= 3 ? "inicio" : m <= 7 ? "patria" : m <= 10 ? "primavera" : "fin"; }
+const M8_ESC = {
+  patria: '<svg viewBox="0 0 100 100"><path d="M38 60 30 92l10-6 6 8 6-34z" fill="#74ACDF"/><path d="M62 60l8 32-10-6-6 8-6-34z" fill="#5A95CC"/><circle cx="50" cy="44" r="32" fill="#74ACDF"/><circle cx="50" cy="44" r="23" fill="#fff"/><circle cx="50" cy="44" r="14" fill="#74ACDF"/><circle cx="50" cy="44" r="6" fill="#F6B40E"/><circle cx="50" cy="44" r="32" fill="none" stroke="#5A95CC" stroke-width="1.5" stroke-dasharray="3 3"/></svg>',
+  primavera: '<svg viewBox="0 0 100 100"><path d="M50 58c0 16-2 26-6 34" stroke="#3E9F4F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 80c-10-2-16-8-18-16 9 0 16 5 18 16z" fill="#4CAF50"/>' + [0, 60, 120, 180, 240, 300].map((a) => `<ellipse cx="50" cy="26" rx="10" ry="16" fill="#F48FB1" transform="rotate(${a} 50 42)"/>`).join("") + '<circle cx="50" cy="42" r="10" fill="#FFC93C"/><circle cx="46" cy="39" r="2" fill="#E8A317"/></svg>',
+  fin: '<svg viewBox="0 0 100 100"><path d="m50 10 11 23 25 3-18 17 5 25-23-12-23 12 5-25-18-17 25-3z" fill="#FFC93C" stroke="#E8A317" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="80" r="4" fill="#4FC3F7"/><circle cx="84" cy="74" r="3.5" fill="#F06292"/><rect x="76" y="14" width="7" height="7" rx="1.5" fill="#81C784" transform="rotate(20 79 17)"/><rect x="12" y="20" width="6" height="6" rx="1.5" fill="#BA68C8" transform="rotate(-15 15 23)"/><path d="M40 52q10 8 20 0" stroke="#C98A10" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="42" cy="42" r="2.6" fill="#7A4E0B"/><circle cx="58" cy="42" r="2.6" fill="#7A4E0B"/></svg>',
+  verano: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#FFC93C"/>' + Array.from({ length: 10 }, (_, i) => `<rect x="47.5" y="8" width="5" height="13" rx="2.5" fill="#FFB300" transform="rotate(${i * 36} 50 50)"/>`).join("") + '<path d="M36 46h12v5a6 6 0 0 1-12 0zM52 46h12v5a6 6 0 0 1-12 0z" fill="#1E2A44"/><path d="M48 47h4" stroke="#1E2A44" stroke-width="2.5"/><path d="M42 62q8 6 16 0" stroke="#C98A10" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  inicio: '<svg viewBox="0 0 100 100"><path d="M50 30c-6-8-24-8-28 8-4 18 8 46 22 46 3 0 4-2 6-2s3 2 6 2c14 0 26-28 22-46-4-16-22-16-28-8z" fill="#E5484D"/><path d="M50 30c2-10 8-16 16-18-2 9-8 15-16 18z" fill="#4CAF50"/><path d="M50 32c0-6-2-10-4-13" stroke="#7A4E0B" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="44" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(20 36 44)"/></svg>' };
+function m8Saludo() { const t = $("#heroT"), f = $("#heroF"); [t, f].forEach((el) => { if (el && /\p{Extended_Pictographic}\s*$/u.test(el.textContent)) { const tn = [...el.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = m8Quitar(tn.textContent); } });
+  const a = $("#heroArt"); if (!a) return; const seno = $("#senoAv") && !$("#senoAv").classList.contains("hide"); a.classList.toggle("m8-temp", !seno);
+  let e = a.querySelector(".m8-esc"); const tmp = m8Temporada(); if (!seno) { if (!e || e.dataset.t !== tmp) { if (e) e.remove(); e = document.createElement("span"); e.className = "m8-esc"; e.dataset.t = tmp; e.setAttribute("aria-hidden", "true"); e.innerHTML = M8_ESC[tmp]; a.appendChild(e); } } else if (e) e.remove(); }
+// ---------- pantalla de carga con la marca ----------
+const M8_COFRE = '<svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="166" rx="66" ry="8" fill="rgba(0,0,0,.12)"/><rect x="34" y="78" width="132" height="80" rx="16" fill="#2A9C97"/><rect x="34" y="78" width="132" height="22" fill="#1F8A86"/><path d="M34 84a30 30 0 0 1 30-30h72a30 30 0 0 1 30 30v6H34z" fill="#3DB9B4"/><rect x="88" y="54" width="24" height="104" fill="#F5C04A"/><rect x="34" y="96" width="132" height="10" fill="#F5C04A"/><rect x="86" y="90" width="28" height="30" rx="7" fill="#FFDD6E" stroke="#C98A10" stroke-width="3"/><circle cx="100" cy="102" r="4" fill="#7A4E0B"/><rect x="98" y="104" width="4" height="9" rx="2" fill="#7A4E0B"/><circle cx="66" cy="128" r="5" fill="#1E2A44"/><circle cx="134" cy="128" r="5" fill="#1E2A44"/><path d="M90 138q10 8 20 0" stroke="#1E2A44" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="138" r="6" fill="#F48FB1" opacity=".6"/><circle cx="144" cy="138" r="6" fill="#F48FB1" opacity=".6"/></svg>';
+// se arma solo mientras se ve (el dibujo animado del cofre es pesado si queda en la página) y se borra al terminar
+const m8Carga = () => `<div class="m8-carga" role="status" aria-live="polite"><div class="m8-cofre">${M8_COFRE}</div><b>Preparando tu biblioteca…</b><small>Estamos buscando tus materiales</small><div class="m8-barra" aria-hidden="true"><i></i></div></div>`;
+// aparece solo si la carga tarda más de medio segundo (así no "parpadea" cuando es rápida)
+let m8CargaT = null; const m8PonerCarga = () => { clearTimeout(m8CargaT); m8CargaT = setTimeout(() => { const v = $("#vLoad"); if (v && !v.classList.contains("hide") && !v.dataset.m8) { v.dataset.m8 = "1"; v.innerHTML = m8Carga(); } }, 500); };
+{ const _v = ver; ver = function (sel) { const out = _v.apply(this, arguments); try { const v = $("#vLoad"); if (v) { if (sel === "#vLoad") m8PonerCarga(); else { clearTimeout(m8CargaT); if (v.dataset.m8) { delete v.dataset.m8; v.innerHTML = ""; } } } } catch (e) {} return out; }; }
+{ const v = $("#vLoad"); if (v && !v.classList.contains("hide")) m8PonerCarga(); }
+// ---------- próximas fechas: color, tapa y cuenta regresiva ----------
+const M8_MES = { ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12 };
+const M8_COL = { 1: "#F2994A", 2: "#F2994A", 3: "#2F80ED", 4: "#27AE60", 5: "#3B9AE1", 6: "#3B9AE1", 7: "#3B9AE1", 8: "#3B9AE1", 9: "#EB5A8C", 10: "#9B51E0", 11: "#E0A800", 12: "#E5484D" };
+function m8Fechas() { document.querySelectorAll("#cal .cal-it:not([data-m8])").forEach((it) => { it.dataset.m8 = "1"; const d = it.querySelector(".cal-d b"), ms = it.querySelector(".cal-d span"), sm = it.querySelector(".cal-b small"); if (!d || !ms) return;
+    const mm = M8_MES[ms.textContent.trim().slice(0, 3).toLowerCase()], k = mm ? String(mm).padStart(2, "0") + "-" + String(d.textContent.trim()).padStart(2, "0") : "";
+    if (!it.classList.contains("mine") && mm) it.style.setProperty("--c", M8_COL[mm]);
+    if (sm) { const n = (sm.textContent.match(/(\d+)/) || [])[1]; if (n) { sm.className = "m8-cd"; sm.innerHTML = `${m8svg("timer")} Faltan <b>${n}</b> ${+n === 1 ? "día" : "días"}`; if (+n <= 15) it.classList.add("m8-pronto"); } else if (/hoy/i.test(sm.textContent)) { sm.className = "m8-cd"; it.classList.add("m8-pronto"); } }
+    const nom = (it.querySelector(".cal-b strong") || {}).textContent || "", mios = (materiales || []).filter((m) => (m.fecha || ((CATALOGO.find((c) => c.id === m.id) || {}).fecha)) === k);
+    const c = mios.find((m) => m.portada) || CATALOGO.find((x) => x.fecha === k && x.portada && (!nom || x.nombre.toLowerCase().includes(nom.toLowerCase().split(" ").slice(-1)[0]))) || CATALOGO.find((x) => x.fecha === k && x.portada);
+    if (c && c.portada && !it.querySelector(".m8-tapa")) it.insertAdjacentHTML("beforeend", `<img class="m8-tapa" src="${esc(imgChica(c.portada, 120))}" data-orig="${esc(c.portada)}" alt="" loading="lazy" onerror="imgFalla(this)">`); }); }
+{ const _pc = pintarCalendario; pintarCalendario = function () { const out = _pc.apply(this, arguments); try { m8Fechas(); } catch (e) { console.warn(e); } return out; }; }
+function m8Logros() { const ch = [...document.querySelectorAll("#logros .lg-llaves, #logros .lg-seno")].filter((c) => !c.classList.contains("hide")); document.querySelectorAll("#logros .lg-card").forEach((c) => c.classList.remove("m8-ancha")); if (ch.length === 1) ch[0].classList.add("m8-ancha"); }
+{ const _la = libActualizar; libActualizar = function () { const out = _la.apply(this, arguments); try { m8Logros(); } catch (e) {} return out; }; }
+// arranque
+try { m8Logros(); m8Iconizar(); m8Saludo(); m8Fechas(); m8Obs.observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn(e); }
+</script>
 </body>
 </html>
