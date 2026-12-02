@@ -3374,7 +3374,7 @@ function renderDetalle(p){
   const specs = [];
   if (p.paginas) specs.push(`<div class="detail-spec"><span class="detail-spec-l">Páginas</span><span class="detail-spec-v">${p.paginas}</span></div>`);
   if (p.formato) specs.push(`<div class="detail-spec"><span class="detail-spec-l">Formato</span><span class="detail-spec-v">${p.formato}</span></div>`);
-  if (p.tematica) specs.push(`<div class="detail-spec"><span class="detail-spec-l">Temática</span><span class="detail-spec-v">${p.tematica}</span></div>`);
+  if (p.tematica) specs.push(`<div class="detail-spec"><span class="detail-spec-l">Temática</span><span class="detail-spec-v">${({efemerides:"Efemérides",lengua:"Prácticas del Lenguaje",literatura:"Prácticas del Lenguaje",matematica:"Matemática",ciencias:"Ciencias",juegos:"Juegos"})[p.tematica]||p.tematica}</span></div>`);
   if (p.nivel) specs.push(`<div class="detail-spec"><span class="detail-spec-l">Nivel</span><span class="detail-spec-v">${p.nivel}</span></div>`);
   const specsHtml = specs.length ? `<div class="detail-specs">${specs.join('')}</div>` : '';
 
@@ -5012,9 +5012,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarExit
     var S = [
       { id:'nuevos', hot:true, t:'🆕 Recién salidos', s:'Lo último que sumamos al cofre', L:recientes },
       { id:'temporada', t:'🗓️ ' + (cfg.titulo || 'Se viene en ' + MESES[M[1]-1]), s:'Lo que vas a necesitar estas semanas', L:temporada },
-      { id:'top', t:'⭐ Los más elegidos', s:'Los favoritos de las seños', L:P.filter(function(p){ return p.destacado; }) },
       { id:'interactivos', t:'🎮 Para jugar en el aula', s:'Plataformas interactivas para proyectar', L:P.filter(function(p){ return p.tipo === 'juego' || p.demoUrl; }), href:'interactivos.html', tag:'INTERACTIVO' },
-      { id:'lengua', t:'📚 Prácticas del Lenguaje', s:'Cuentos, vocales, abecedario, lectura y escritura', L:P.filter(function(p){ return (p.tematica === 'lengua' || p.tematica === 'literatura') && noJuego(p); }) },
       { id:'gratis', t:'🎁 Gratis para vos', s:'Descargalos sin costo', L:P.filter(function(p){ return p.acceso === 'gratis'; }), href:'gratis.html' }
     ];
     var html = S.filter(function(sh){ return sh.L.length >= 2; }).map(function(sh){
@@ -5511,5 +5509,63 @@ body.bq-abierto .cofre-fab,body.bq-abierto .m8-regalo,body.bq-abierto .bottom-na
 })();
 </script>
 
+
+<!-- m9: celular — íconos, tarjetas limpias, botón de regalo, promesa compacta, carga suave -->
+<style id="m9-css">
+.m9i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;flex:none}
+.bottom-nav .bn-ico .m9i{width:22px;height:22px;display:block;margin:0 auto}
+.bottom-nav a.active .bn-ico .m9i,.bottom-nav .active .m9i{stroke-width:2.4}
+.pro-shelf-hd h3 .m9i{width:20px;height:20px;margin-right:7px;color:var(--primary);vertical-align:-.2em}
+.sec-badge .m9i{width:15px;height:15px;margin-right:4px}
+.feat-em.m9e{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--primary-soft);color:var(--primary);font-size:0}
+.feat-em.m9e .m9i{width:22px;height:22px}
+.pro-mini-img,.card-img{background-size:cover;background-position:center}
+@media (max-width:700px){
+  .card .tag-tipo,.card .card-dots,.card .m8-qv{display:none!important}
+  .card .card-fav{width:30px!important;height:30px!important;font-size:.9rem!important;top:8px!important;right:8px!important}
+  .card .ribbon ~ .card-off,.card .card-off.m9-dup{display:none!important}
+  #por-que .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #por-que .feat{padding:16px 14px!important;border-radius:18px}
+  #por-que .feat-num{display:none}
+  #por-que .feat-em.m9e{position:static!important;margin-bottom:10px;transform:none!important;opacity:1!important}
+  #por-que .feat h3{font-size:.98rem;margin:0 0 4px}
+  #por-que .feat p{font-size:.8rem;line-height:1.4;margin:0}
+  .detail-rel .rel-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .detail-rel .rel-img{aspect-ratio:4/5!important}
+  .detail-rel .rel-tt{font-size:.85rem}
+}
+.cofre-fab{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s!important}
+.cofre-fab.m9-fuera{transform:translateY(140%) scale(.9)!important;opacity:0!important;pointer-events:none!important}
+</style>
+<script id="m9-js">
+(function(){
+  var P={bag:'<path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3.5 8 4.5 8.5 8 12 8zm0 0s1.5-4.5 4-3.5-.5 3.5-4 3.5z"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 12h.01M18 14h.01"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',pal:'<path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17h.01"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>'};
+  function svg(k){ return '<svg class="m9i" viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'; }
+  var EMO={'🛍️':'bag','🎁':'gift','🎮':'game','🧰':'tool','🔍':'search','🆕':'spark','✨':'spark','🗓️':'cal','📅':'cal','🎨':'pal','⚡':'bolt','👩‍🏫':'user','🌍':'globe','❓':'help','📚':'book','⭐':'star'};
+  var RX=new RegExp('^\\s*('+Object.keys(EMO).map(function(e){return e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')\\uFE0F?\\s*');
+  function iconizar(el){ if(!el||el.dataset.m9) return; var t=el.firstChild; if(!t||t.nodeType!==3) return; var m=t.nodeValue.match(RX); if(!m) return;
+    t.nodeValue=t.nodeValue.slice(m[0].length); el.insertAdjacentHTML('afterbegin',svg(EMO[m[1]])); el.dataset.m9=1; }
+  function todo(){
+    document.querySelectorAll('.bottom-nav .bn-ico').forEach(function(s){ if(s.dataset.m9) return; var k=EMO[s.textContent.trim()]||EMO[s.textContent.trim().replace(/️/g,'')]; if(k){ s.innerHTML=svg(k); s.dataset.m9=1; } });
+    document.querySelectorAll('.pro-shelf-hd h3, .sec-badge').forEach(iconizar);
+    document.querySelectorAll('#por-que .feat-em').forEach(function(s){ if(s.dataset.m9) return; var k=EMO[s.textContent.trim()]; if(k){ s.innerHTML=svg(k); s.classList.add('m9e'); s.dataset.m9=1; } });
+    // un solo cartel por tarjeta
+    document.querySelectorAll('.card').forEach(function(c){ if(c.dataset.m9) return; c.dataset.m9=1; var o=c.querySelector('.card-off'); if(o && c.querySelector('.ribbon')) o.classList.add('m9-dup'); });
+    // foto borrosa mientras carga la tapa
+    document.querySelectorAll('.pro-mini-img img, .card-img img').forEach(function(im){ if(im.dataset.m9b) return; im.dataset.m9b=1; if(im.complete&&im.naturalWidth) return;
+      var s=im.currentSrc||im.getAttribute('src')||im.dataset.src||''; if(!/wsrv\.nl/.test(s)) return;
+      var ph=s.replace(/([?&])w=\d+/,'$1w=24').replace(/([?&])h=\d+/,'$1h=30')+(/[?&]blur=/.test(s)?'':'&blur=4'); if(!/[?&]w=24/.test(ph)) return;
+      var box=im.parentNode; box.style.backgroundImage='url("'+ph+'")'; im.addEventListener('load',function(){ setTimeout(function(){ box.style.backgroundImage=''; },500); },{once:true}); });
+  }
+  var pend=0; function prog(){ if(pend) return; pend=requestAnimationFrame(function(){ pend=0; try{ todo(); }catch(e){} }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',prog); else prog();
+  try{ new MutationObserver(prog).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  // botón de regalo: solo arriba de todo o al final, nunca tapando materiales
+  var tm=0; function fab(){ var f=document.querySelector('.cofre-fab'); if(!f) return; var y=scrollY, H=document.documentElement.scrollHeight-innerHeight;
+    var ok = y<250 || y>H-500; f.classList.toggle('m9-fuera', !ok || moviendo); }
+  var moviendo=false; addEventListener('scroll',function(){ moviendo=true; fab(); clearTimeout(tm); tm=setTimeout(function(){ moviendo=false; fab(); },700); },{passive:true});
+  setTimeout(fab,1500);
+})();
+</script>
 </body>
 </html>
