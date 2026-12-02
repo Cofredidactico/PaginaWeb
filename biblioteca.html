@@ -2113,7 +2113,7 @@ function tutorialClave(c, recienDescargado) { if (!c) return; let d = $("#dlgCla
   if (!d) { d = document.createElement("dialog"); d.id = "dlgClave"; d.className = "dlg tuto-dlg"; d.setAttribute("aria-labelledby", "tutoTit"); document.body.appendChild(d);
     d.addEventListener("click", (e) => { const b = e.target.closest("button,a"); if (e.target === d) return cerrarTuto(); if (!b) return; const k = b.dataset;
       if (k.tx != null) return cerrarTuto(); if (k.tsig != null) return TUTO.paso >= 3 ? cerrarTuto(true) : irTuto(TUTO.paso + 1); if (k.tatras != null) return irTuto(TUTO.paso - 1); if (k.tdot != null) return irTuto(+k.tdot);
-      if (k.tcopy != null) return copiarClave(TUTO.c); if (k.tdev) { TUTO.dev = k.tdev; return irTuto(1); } if (k.tmsg != null) return copiarClave(TUTO.c, msgFoto(TUTO.c)); if (k.tver != null) { const i = $("#tutoIn"); if (i) { i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁 Ver" : "🙈 Ocultar"; i.focus(); } } });
+      if (k.tcopy != null) return copiarClave(TUTO.c); if (k.tdev) { TUTO.dev = k.tdev; return irTuto(1); } if (k.tmsg != null) return copiarClave(TUTO.c, typeof msgEnvio === "function" ? (CLAVE_ENV = CLAVE_ENV || TUTO.c, msgEnvio()) : msgFoto(TUTO.c)); if (k.tver != null) { const i = $("#tutoIn"); if (i) { i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁 Ver" : "🙈 Ocultar"; i.focus(); } } });
     d.addEventListener("input", (e) => { if (e.target.id === "tutoIn") chequearPractica(e.target.value); });
     d.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "tutoIn") { e.preventDefault(); chequearPractica(e.target.value, true); } });
     d.addEventListener("cancel", (e) => { e.preventDefault(); cerrarTuto(); }); }
@@ -3258,14 +3258,21 @@ addEventListener("resize", () => { const b = $("#barra"); if (b) b.classList.rem
 // Cómo funciona, y por qué así:
 // · El menú de compartir solo se abre si se llama en el mismo toque: todo lo necesario (archivo, mensaje y contraseña) se prepara antes.
 // · WhatsApp, si recibe archivo + texto juntos, en muchos celulares descarta el archivo: se comparte SOLO el PDF.
-// · La contraseña viaja en el nombre del archivo (la ve quien lo recibe) y el mensaje completo queda copiado para pegarlo.
+// · El mensaje (contraseña + aviso de uso personal de la docente) queda copiado para pegarlo en el chat. La contraseña NO va en el nombre del archivo.
 let ULTIMO_PDF = null, CLAVE_ENV = "";
 const enApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent);
 function prepClave() { try { if (CLAVE_PDF.activa && CLAVE_PDF.modo === "abrir") miClave().then((c) => { CLAVE_ENV = c || ""; }).catch(() => {}); } catch {} }
 prepClave();
 { const _g = guardar; guardar = function (datos, nombre, tipo = "application/pdf") { const out = _g.apply(this, arguments); if (/pdf/.test(tipo)) { ULTIMO_PDF = { datos, nombre, tipo, t: Date.now() }; prepClave(); clearTimeout(window.__ultT); window.__ultT = setTimeout(() => { ULTIMO_PDF = null; }, 20 * 60e3); } return out; }; }
-const msgEnvio = () => (CLAVE_ENV ? msgFoto(CLAVE_ENV) : "¡Hola! Te paso un PDF para imprimir. ¡Gracias!");
-function archivoEnvio() { if (!ULTIMO_PDF) return null; const base = ULTIMO_PDF.nombre.replace(/\.pdf$/i, ""), nom = CLAVE_ENV ? `${base} (contraseña ${CLAVE_ENV}).pdf` : `${base}.pdf`;
+let LIC_ENV = null;
+{ const _p = personalizar; personalizar = async function (bytes, lic) { try { if (lic) LIC_ENV = { nombre: prolijo(lic.nombre || ""), codigo: lic.codigo || "" }; } catch {} return _p.apply(this, arguments); }; }
+function titularEnv() { const t = (LIC_ENV && LIC_ENV.nombre) || ((tapaGuardada() || {}).docente || "").trim() || ((ultimaRespuesta || {}).nombre || "").trim(); return t; }
+function msgEnvio() { const quien = titularEnv(), cod = LIC_ENV && LIC_ENV.codigo;
+  const L = ["¡Hola! Te paso un PDF para imprimir."];
+  if (CLAVE_ENV) L.push("", `🔒 Está protegido con contraseña. Cuando lo abras te la va a pedir: ${CLAVE_ENV}`, "(la primera letra en mayúscula, todo junto y sin espacios).");
+  L.push("", `📌 Es material de uso personal${quien ? ` de ${quien}` : " de la docente que lo compró"}${cod ? ` (licencia ${cod})` : ""}, de Cofre Didáctico. Por favor, usalo solo para esta impresión: no lo compartas ni lo reenvíes.`, "", "¡Gracias!");
+  return L.join("\n"); }
+function archivoEnvio() { if (!ULTIMO_PDF) return null; const nom = ULTIMO_PDF.nombre;
   if (!ULTIMO_PDF.f || ULTIMO_PDF.f.name !== nom) ULTIMO_PDF.f = new File([ULTIMO_PDF.datos], nom, { type: ULTIMO_PDF.tipo }); return ULTIMO_PDF.f; }
 const puedeCompartir = (f) => { try { return !!(f && navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch { return false; } };
 function copiarMsg(txt) { try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(() => true, () => copiarViejo(txt)); } catch {} return Promise.resolve(copiarViejo(txt)); }
@@ -3284,13 +3291,13 @@ function tarjetaEnvio() { let el = $("#envPdf"); if (!el) { el = document.create
 function mostrarEnvio() { if (!ULTIMO_PDF || modoGestor()) return; const el = tarjetaEnvio(), f = archivoEnvio(), cel = puedeCompartir(f);
   el.innerHTML = `<div class="env-in"><button class="env-x" type="button" data-envx aria-label="Cerrar">✕</button>
     <div class="env-h"><span class="env-ok" aria-hidden="true">✓</span><div><b>Tu PDF está listo</b><small>${esc(ULTIMO_PDF.nombre)} · ${esc(tam(ULTIMO_PDF.datos.byteLength || ULTIMO_PDF.datos.length || 0))}</small></div></div>
-    ${CLAVE_ENV ? `<p class="env-msg">¿Lo mandás a la fotocopiadora? El archivo se envía con tu contraseña en el nombre (<b>${esc(CLAVE_ENV)}</b>) y el mensaje que explica cómo abrirlo queda copiado.</p>` : ""}
+    ${CLAVE_ENV ? `<p class="env-msg">¿Lo mandás a la fotocopiadora? Se envía el PDF y queda copiado un mensaje con tu contraseña (<b>${esc(CLAVE_ENV)}</b>) y el aviso de que es de uso personal${titularEnv() ? ` de ${esc(titularEnv())}` : ""}.</p>` : ""}
     <button class="env-go" type="button" data-envgo><span class="ic" aria-hidden="true">📤</span><span>${cel ? "Enviar el PDF" : "Enviar por WhatsApp"}<small>${cel ? "Elegí WhatsApp y el contacto" : enApp ? "Abrí la biblioteca en Chrome o Safari para adjuntarlo" : "Desde la compu se adjunta a mano"}</small></span></button>
     <div class="env-acts"><button class="btn btn-ghost btn-sm" type="button" data-envcopy>📋 Copiar mensaje</button><button class="btn btn-ghost btn-sm" type="button" data-envx>Ahora no</button></div></div>`;
   requestAnimationFrame(() => el.classList.add("on")); clearTimeout(window.__envT); window.__envT = setTimeout(cerrarEnvio, 60e3); }
 function pasoEnvio(k, copiado) { const el = tarjetaEnvio(), txt = msgEnvio(); clearTimeout(window.__envT);
   const P = {
-    pegar: ["✓", "PDF enviado", copiado ? "Último paso: en el chat de WhatsApp, mantené apretado donde se escribe y tocá <b>Pegar</b> para mandar el mensaje con la contraseña." : "Último paso: mandá también el mensaje con la contraseña.", copiado ? `<button class="btn btn-soft btn-sm" type="button" data-envcopy>📋 Copiar de nuevo</button>` : `<button class="btn btn-primary btn-sm" type="button" data-envcopy>📋 Copiar mensaje</button>`],
+    pegar: ["✓", "PDF enviado", copiado ? "Último paso: en el chat de WhatsApp, mantené apretado donde se escribe y tocá <b>Pegar</b>. Así le llega la contraseña y el aviso de uso personal." : "Último paso: mandá también el mensaje con la contraseña y el aviso de uso personal.", copiado ? `<button class="btn btn-soft btn-sm" type="button" data-envcopy>📋 Copiar de nuevo</button>` : `<button class="btn btn-primary btn-sm" type="button" data-envcopy>📋 Copiar mensaje</button>`],
     error: ["!", "No se pudo adjuntar el PDF", "Tu celular no dejó compartir el archivo. Probá de nuevo; si sigue igual, mandá el PDF desde tus descargas. El mensaje ya quedó copiado.", `<button class="btn btn-primary btn-sm" type="button" data-envgo>📤 Probar de nuevo</button>`],
     compu: ["💻", "Desde la compu, en dos pasos", "1) Tocá <b>Abrir WhatsApp</b>: el mensaje ya va escrito. 2) Adjuntá el PDF con el clip 📎 (está en tu carpeta de Descargas).", `<button class="btn btn-primary btn-sm" type="button" data-envwa>💬 Abrir WhatsApp</button>`],
     enapp: ["ℹ️", "Abrila en tu navegador", "Estás dentro de Instagram o Facebook, que no dejan adjuntar archivos. Abrí la biblioteca en Chrome o Safari (menú ⋯ → Abrir en el navegador) y volvé a descargar. El mensaje ya quedó copiado.", `<button class="btn btn-ghost btn-sm" type="button" data-envwa>💬 Mandar solo el mensaje</button>`],
