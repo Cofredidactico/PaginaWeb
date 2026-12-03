@@ -7,6 +7,14 @@
 <meta name="description" content="Tus materiales de Cofre Didáctico, siempre a mano." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#1A2744" />
+<meta property="og:title" content="Mi biblioteca — Cofre Didáctico" />
+<meta property="og:description" content="Tus materiales de Cofre Didáctico, siempre a mano." />
+<meta property="og:image" content="https://cofredidactico.com.ar/og/biblioteca.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://cofredidactico.com.ar/biblioteca.html" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="logo.png" />
 <link rel="apple-touch-icon" href="icon192.png" />
 <link rel="manifest" href="biblioteca.webmanifest" />
@@ -1222,6 +1230,7 @@ textarea.inp{resize:vertical;min-height:96px;font:inherit}
   <!-- Ingreso -->
   <section class="wrap login hide" id="vLogin">
     <div>
+      <img class="m9-ing" src="bib/logo-cofre.webp" srcset="bib/logo-cofre.webp 520w, bib/logo-cofre-hd.webp 900w" sizes="150px" width="150" height="143" alt="Cofre Didáctico" decoding="async" />
       <span class="kicker">📚 Mi biblioteca</span>
       <h1>Tus materiales,<br><em>siempre a mano.</em></h1>
       <p class="lead">Entrá con el correo con el que compraste y encontrá todos tus cuadernillos, juegos y plataformas en un solo lugar.</p>
@@ -3535,12 +3544,15 @@ try { m8Logros(); m8Iconizar(); m8Saludo(); m8Fechas(); m8Obs.observe(document.b
 </script>
 <!-- m9: logo de la marca (fondo transparente) en el saludo y en el encabezado -->
 <style id="m9-css">
-.hero-art.m9-logo>img.m9-l{display:block!important;position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;animation:flotar 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22));z-index:1}
-.hero-art.m9-logo .blob{background:#fff;opacity:.97}
-.hero-art.m9-logo .m8-esc{inset:auto;right:-10%;top:-8%;width:34%;height:34%;z-index:2}
+.hero-art.m9-logo>img.m9-l{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:flotar 4.5s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));z-index:1;image-rendering:auto}
+.hero-art.m9-logo .blob{display:none!important}
+.m9-ing{display:block;width:150px;height:auto;margin:0 0 14px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));animation:flotar 4.5s ease-in-out infinite}
+@media (max-width:720px){.m9-ing{width:104px;margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.m9-ing{animation:none}}
+.hero-art.m9-logo .m8-esc{inset:auto;right:-18%;top:-16%;width:26%;height:26%;z-index:2}
 .hero-art.m9-logo .m8-esc svg{animation:none}
-.hero-art.m9-logo{width:190px;height:190px}
-@media (max-width:720px){.hero-art.m9-logo{width:112px!important;height:112px!important;right:2px!important;top:18px!important}}
+.hero-art.m9-logo{width:158px;height:158px}
+@media (max-width:720px){.hero-art.m9-logo{width:94px!important;height:94px!important;right:6px!important;top:26px!important}}
 @media (prefers-reduced-motion:reduce){.hero-art.m9-logo>img.m9-l{animation:none}}
 .brand img{border-radius:0;background:none}
 </style>
@@ -3548,7 +3560,7 @@ try { m8Logros(); m8Iconizar(); m8Saludo(); m8Fechas(); m8Obs.observe(document.b
 (function(){
   function poner(){ var a=document.getElementById('heroArt'); if(!a) return; var s=document.getElementById('senoAv'), seno=s&&!s.classList.contains('hide');
     var im=a.querySelector('img.m9-l'); if(seno){ a.classList.remove('m9-logo'); if(im) im.remove(); return; }
-    if(!im){ im=new Image(); im.className='m9-l'; im.alt='Cofre Didáctico'; im.decoding='async'; im.src='bib/logo-cofre.webp'; im.onerror=function(){ if(!/png$/.test(im.src)) im.src='bib/logo-cofre.png'; }; a.appendChild(im); }
+    if(!im){ im=new Image(); im.className='m9-l'; im.alt='Cofre Didáctico'; im.decoding='async'; im.src='bib/logo-cofre.webp'; im.srcset='bib/logo-cofre.webp 520w, bib/logo-cofre-hd.webp 900w'; im.sizes='160px'; im.onerror=function(){ if(!/png$/.test(im.src)){ im.removeAttribute('srcset'); im.src='bib/logo-cofre.png'; } }; a.appendChild(im); }
     a.classList.add('m9-logo'); }
   if(typeof m8Saludo==='function'){ var _s=m8Saludo; m8Saludo=function(){ var r=_s.apply(this,arguments); try{ poner(); }catch(e){} return r; }; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poner); else poner();
