@@ -18,6 +18,7 @@
 <link rel="icon" href="logo.png" />
 <link rel="apple-touch-icon" href="icon192.png" />
 <link rel="manifest" href="biblioteca.webmanifest" />
+<link rel="preload" as="image" href="bib/logo-cofre.webp" imagesrcset="bib/logo-cofre.webp 520w, bib/logo-cofre-hd.webp 900w" imagesizes="180px" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Mi biblioteca" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3403,15 +3404,22 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarEnvi
 @media (prefers-reduced-motion:reduce){.hero-art.m8-temp .m8-esc svg{animation:none}}
 /* pantalla de carga */
 .m8-carga{display:grid;justify-items:center;align-content:center;gap:10px;min-height:min(70vh,560px);text-align:center;padding:30px 16px}
-.m8-carga .m8-cofre{width:150px;height:135px}
-.m8-carga .m8-cofre svg{width:100%;height:100%}
+.m8-carga{animation:m9Aparece .35s ease-out both}
+.m8-carga .m8-cofre{position:relative;width:180px;height:172px;margin-bottom:12px}
+.m8-carga .m8-cofre::before{content:'';position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--primary) 22%,transparent),transparent 72%)}
+.m8-carga .m8-cofre::after{content:'';position:absolute;left:22%;right:22%;bottom:-10px;height:12px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(4px);animation:m9Sombra 2.4s ease-in-out infinite}
+.m8-carga .m8-cofre img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:m9Flota 2.4s ease-in-out infinite;will-change:transform}
+@keyframes m9Flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes m9Sombra{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.8);opacity:.6}}
+@keyframes m9Aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:420px){.m8-carga .m8-cofre{width:150px;height:143px}}
 .m8-carga b{font:800 1.25rem var(--f-display);color:var(--ink)}
 .m8-carga small{color:var(--ink-3);font-size:.92rem}
 .m8-barra{width:min(220px,70vw);height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:6px}
 .m8-barra i{display:block;width:40%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--accent));animation:m8Carga 1.3s ease-in-out infinite;will-change:transform}
 @keyframes m8Bote{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 @keyframes m8Carga{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@media (prefers-reduced-motion:reduce){.m8-carga .m8-cofre,.m8-barra i{animation:none}}
+@media (prefers-reduced-motion:reduce){.m8-carga,.m8-carga .m8-cofre img,.m8-carga .m8-cofre::after,.m8-barra i{animation:none}}
 /* Mis logros: tablero */
 .lg-card{--c:var(--primary)}
 .lg-anio{--c:#2F80ED}.lg-cofre{--c:#F2994A}.lg-llaves{--c:#E0A800}.lg-album{--c:#9B51E0}.lg-seno{--c:#EB5A8C}.lg-part{--c:#27AE60}
@@ -3521,7 +3529,7 @@ function m8Saludo() { const t = $("#heroT"), f = $("#heroF"); [t, f].forEach((el
 // ---------- pantalla de carga con la marca ----------
 const M8_COFRE = '<svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="166" rx="66" ry="8" fill="rgba(0,0,0,.12)"/><rect x="34" y="78" width="132" height="80" rx="16" fill="#2A9C97"/><rect x="34" y="78" width="132" height="22" fill="#1F8A86"/><path d="M34 84a30 30 0 0 1 30-30h72a30 30 0 0 1 30 30v6H34z" fill="#3DB9B4"/><rect x="88" y="54" width="24" height="104" fill="#F5C04A"/><rect x="34" y="96" width="132" height="10" fill="#F5C04A"/><rect x="86" y="90" width="28" height="30" rx="7" fill="#FFDD6E" stroke="#C98A10" stroke-width="3"/><circle cx="100" cy="102" r="4" fill="#7A4E0B"/><rect x="98" y="104" width="4" height="9" rx="2" fill="#7A4E0B"/><circle cx="66" cy="128" r="5" fill="#1E2A44"/><circle cx="134" cy="128" r="5" fill="#1E2A44"/><path d="M90 138q10 8 20 0" stroke="#1E2A44" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="138" r="6" fill="#F48FB1" opacity=".6"/><circle cx="144" cy="138" r="6" fill="#F48FB1" opacity=".6"/></svg>';
 // se arma solo mientras se ve (el dibujo animado del cofre es pesado si queda en la página) y se borra al terminar
-const m8Carga = () => `<div class="m8-carga" role="status" aria-live="polite"><div class="m8-cofre">${M8_COFRE}</div><b>Preparando tu biblioteca…</b><small>Estamos buscando tus materiales</small><div class="m8-barra" aria-hidden="true"><i></i></div></div>`;
+const m8Carga = () => `<div class="m8-carga" role="status" aria-live="polite"><div class="m8-cofre"><img src="bib/logo-cofre.webp" srcset="bib/logo-cofre.webp 520w, bib/logo-cofre-hd.webp 900w" sizes="180px" alt="Cofre Didáctico" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='bib/logo-cofre.png'"></div><b>Preparando tu biblioteca…</b><small>Estamos buscando tus materiales</small><div class="m8-barra" aria-hidden="true"><i></i></div></div>`;
 // aparece solo si la carga tarda más de medio segundo (así no "parpadea" cuando es rápida)
 let m8CargaT = null; const m8PonerCarga = () => { clearTimeout(m8CargaT); m8CargaT = setTimeout(() => { const v = $("#vLoad"); if (v && !v.classList.contains("hide") && !v.dataset.m8) { v.dataset.m8 = "1"; v.innerHTML = m8Carga(); } }, 500); };
 { const _v = ver; ver = function (sel) { const out = _v.apply(this, arguments); try { const v = $("#vLoad"); if (v) { if (sel === "#vLoad") m8PonerCarga(); else { clearTimeout(m8CargaT); if (v.dataset.m8) { delete v.dataset.m8; v.innerHTML = ""; } } } } catch (e) {} return out; }; }
