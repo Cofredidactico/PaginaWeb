@@ -49,7 +49,6 @@
       "formato": "PDF-A4-Color",
       "link": "https://cofredidactico.empretienda.com.ar/novedades/revolucion-de-mayo-con-plataforma-interactiva",
       "linkHotmart": "",
-      "etiqueta": "destacado",
       "activo": true,
       "destacado": false,
       "relacionados": [
@@ -123,7 +122,6 @@
       "paginas": 25,
       "formato": "PDF-A4-Color",
       "link": "https://cofredidactico.empretienda.com.ar/novedades/dia-de-la-escarapela-con-plataforma-interactiva",
-      "etiqueta": "nuevo",
       "activo": true,
       "destacado": false,
       "testimonios": [],
@@ -816,8 +814,7 @@
         "images/preview-producto-1780100531213.jpg",
         "images/preview-producto-1780100534078.jpg",
         "images/preview-producto-1780100536918.jpg"
-      ],
-      "etiqueta": "nuevo"
+      ]
     },
     {
       "id": "17-de-junio-martin-miguel-de-guemes-segundo-ciclo",
@@ -847,8 +844,7 @@
         "images/preview-producto-1780292532230.jpg",
         "images/preview-producto-1780292535596.jpg",
         "images/preview-producto-1780292538440.jpg"
-      ],
-      "etiqueta": "nuevo"
+      ]
     },
     {
       "id": "20-de-junio-dia-de-la-bandera",
@@ -866,7 +862,6 @@
       "nivel": "Primario",
       "nivelGrupo": "1ciclo",
       "precioTachado": 10000,
-      "etiqueta": "nuevo",
       "paginas": 27,
       "formato": "PDF-A4-Color",
       "meses": [
@@ -900,7 +895,6 @@
       "nivel": "Nivel Primario",
       "nivelGrupo": "multinivel",
       "precioTachado": 5000,
-      "etiqueta": "nuevo",
       "meses": [
         6
       ],
@@ -1070,8 +1064,7 @@
         "images/preview-producto-1793132343087.png",
         "images/preview-producto-1793132347524.png",
         "images/preview-producto-1793132351495.png"
-      ],
-      "etiqueta": "nuevo"
+      ]
     },
     {
       "id": "plataforma-dia-de-la-tradicion",
@@ -1177,7 +1170,8 @@
         "images/preview-producto-1794678356065.png",
         "images/preview-producto-1794678359346.png",
         "images/preview-producto-1794678362071.png"
-      ]
+      ],
+      "etiqueta": "nuevo"
     }
   ],
   "$schema": "Editá este archivo desde /admin o a mano. Cada producto se renderiza como una card en la home.",
