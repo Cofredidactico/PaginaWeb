@@ -1206,7 +1206,7 @@ textarea.inp{resize:vertical;min-height:96px;font:inherit}
 <div class="demo hide" id="demoBar">Modo demostración: datos de ejemplo. El código de prueba es <b>123456</b>.</div>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="index.html" class="brand"><img src="logo.png" alt="" onerror="this.style.display='none'" /><span>Cofre <strong>Didáctico</strong></span></a>
+    <a href="index.html" class="brand"><img src="bib/cofre-icono.webp" alt="" width="40" height="40" onerror="this.onerror=null;this.src='logo.png'" /><span>Cofre <strong>Didáctico</strong></span></a>
     <nav class="nav">
       <a href="index.html#catalogo" class="lnk">← Tienda</a>
       <button class="lnk hide" id="instalar" type="button" title="Instalar Mi biblioteca en este dispositivo">📲 <span class="hide-xs">Instalar app</span></button>
@@ -3532,6 +3532,27 @@ function m8Logros() { const ch = [...document.querySelectorAll("#logros .lg-llav
 { const _la = libActualizar; libActualizar = function () { const out = _la.apply(this, arguments); try { m8Logros(); } catch (e) {} return out; }; }
 // arranque
 try { m8Logros(); m8Iconizar(); m8Saludo(); m8Fechas(); m8Obs.observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn(e); }
+</script>
+<!-- m9: logo de la marca (fondo transparente) en el saludo y en el encabezado -->
+<style id="m9-css">
+.hero-art.m9-logo>img.m9-l{display:block!important;position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;animation:flotar 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22));z-index:1}
+.hero-art.m9-logo .blob{background:#fff;opacity:.97}
+.hero-art.m9-logo .m8-esc{inset:auto;right:-10%;top:-8%;width:34%;height:34%;z-index:2}
+.hero-art.m9-logo .m8-esc svg{animation:none}
+.hero-art.m9-logo{width:190px;height:190px}
+@media (max-width:720px){.hero-art.m9-logo{width:112px!important;height:112px!important;right:2px!important;top:18px!important}}
+@media (prefers-reduced-motion:reduce){.hero-art.m9-logo>img.m9-l{animation:none}}
+.brand img{border-radius:0;background:none}
+</style>
+<script id="m9-js">
+(function(){
+  function poner(){ var a=document.getElementById('heroArt'); if(!a) return; var s=document.getElementById('senoAv'), seno=s&&!s.classList.contains('hide');
+    var im=a.querySelector('img.m9-l'); if(seno){ a.classList.remove('m9-logo'); if(im) im.remove(); return; }
+    if(!im){ im=new Image(); im.className='m9-l'; im.alt='Cofre Didáctico'; im.decoding='async'; im.src='bib/logo-cofre.webp'; im.onerror=function(){ if(!/png$/.test(im.src)) im.src='bib/logo-cofre.png'; }; a.appendChild(im); }
+    a.classList.add('m9-logo'); }
+  if(typeof m8Saludo==='function'){ var _s=m8Saludo; m8Saludo=function(){ var r=_s.apply(this,arguments); try{ poner(); }catch(e){} return r; }; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poner); else poner();
+})();
 </script>
 </body>
 </html>
