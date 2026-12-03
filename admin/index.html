@@ -2,239 +2,447 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Panel · Cofre Didáctico</title>
+<meta name="robots" content="noindex,nofollow" />
 <link rel="icon" href="../logo.png" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("cofre-admin-tema");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <style>
-:root{
-  --primary:#D97757; --primary-dark:#B85A3E; --primary-soft:#FBE5DC;
-  --accent:#FF8A4C; --green:#4A8F5C; --green-soft:#DBEDDF;
-  --ink:#1A2744; --ink-2:#3E4A65; --ink-3:#6B7280; --ink-4:#9CA3AF;
-  --bg-1:#FBF7F2; --bg-2:#F5EFE7; --bg-3:#EDE4D6;
-  --line:#E8DFD0;
-  --r:14px; --r-lg:20px;
-  --s-1:0 1px 3px rgba(26,39,68,.06),0 1px 2px rgba(26,39,68,.04);
-  --s-2:0 10px 30px -10px rgba(26,39,68,.12),0 4px 12px rgba(26,39,68,.05);
-  --f:'Inter',system-ui,sans-serif; --f-d:'Fraunces',Georgia,serif;
+:root,:root[data-theme="dark"]{
+  --primary:#54ABF5;--primary-soft:#16283A;--primary-dark:#8CC6F8;
+  --accent:#FF9B63;--accent-2:#FF6B35;--accent-soft:#33221A;
+  --green:#5CC47B;--green-soft:#16281C;--red:#FF8F85;--red-soft:#3A1D1F;
+  --amber:#FFC24A;--amber-soft:#33280F;--violet:#B79CFF;--violet-soft:#241D3A;
+  --ink:#EEF1F6;--ink-2:#C3CAD6;--ink-3:#96A0B0;--ink-4:#6E7889;
+  --bg-1:#0E1420;--bg-2:#1A2130;--bg-3:#222B3C;--line:#2C3648;--card:#161D2B;--card-2:#1B2333;
+  --hdr:rgba(14,20,32,.82);--glow1:rgba(84,171,245,.16);--glow2:rgba(255,155,99,.10);--dot:rgba(255,255,255,.04);
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  --f:'Nunito',system-ui,sans-serif;--f-d:'Outfit',system-ui,sans-serif;color-scheme:dark;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{font-family:var(--f);background:var(--bg-1);color:var(--ink);min-height:100%;}
-a{color:inherit;text-decoration:none;}
-button{font:inherit;border:none;cursor:pointer;background:none;color:inherit;}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+:root[data-theme="light"]{
+  --primary:#2196F3;--primary-soft:#E3F2FD;--primary-dark:#1565C0;--accent-soft:#FFEDE3;
+  --green:#2E7D32;--green-soft:#E8F5E9;--red:#C0392B;--red-soft:#FDECEA;--amber:#B45309;--amber-soft:#FEF3C7;--violet:#6D4ED8;--violet-soft:#EFEAFF;
+  --ink:#1A2744;--ink-2:#3B4A66;--ink-3:#637082;--ink-4:#8A93A4;
+  --bg-1:#F3F6FB;--bg-2:#EAF0F8;--bg-3:#DCE5F1;--line:#DDE4EE;--card:#fff;--card-2:#F7F9FC;
+  --hdr:rgba(255,255,255,.86);--glow1:rgba(33,150,243,.10);--glow2:rgba(255,138,76,.08);--dot:rgba(26,39,68,.04);
+  --shadow:0 14px 30px -14px rgba(26,39,68,.22);color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{font-family:var(--f);background:var(--bg-1);color:var(--ink);min-height:100vh}
+body{background:radial-gradient(900px 520px at 8% -8%,var(--glow1),transparent 60%),radial-gradient(800px 500px at 100% 0%,var(--glow2),transparent 60%),radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/22px 22px,var(--bg-1);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:none;cursor:pointer;background:none;color:inherit}
+.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-/* Header */
-.hdr{padding:22px 0;border-bottom:1px solid var(--line);background:#fff;}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;}
-.brand{display:flex;align-items:center;gap:12px;}
-.brand img{height:42px;border-radius:8px;}
-.brand-tx{font-family:var(--f-d);font-weight:700;font-size:1.15rem;}
-.brand-tx em{color:var(--primary);font-style:normal;}
-.brand-sub{font-size:.78rem;color:var(--ink-4);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-top:1px;}
-.hdr-actions{display:flex;gap:10px;align-items:center;}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:10px 18px;border-radius:12px;font-size:.9rem;transition:transform .12s,box-shadow .2s,background .2s;}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px -8px rgba(217,119,87,.5);}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(217,119,87,.7);}
-.btn-ghost{background:var(--bg-2);color:var(--ink);}
-.btn-ghost:hover{background:var(--bg-3);}
+/* encabezado */
+.hdr{border-bottom:1px solid var(--line);background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);position:sticky;top:0;z-index:30}
+.hdr-in{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand img{width:38px;height:38px;border-radius:11px;background:#fff;flex:none}
+.brand b{display:block;font-family:var(--f-d);font-weight:700;font-size:1.08rem;line-height:1.15;white-space:nowrap}
+.brand b em{color:var(--accent);font-style:normal}
+.brand small{display:block;font-size:.72rem;font-weight:800;color:var(--ink-4);letter-spacing:.08em;text-transform:uppercase}
+.sp{flex:1}
+.ibtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--bg-2);color:var(--ink-2);flex:none}
+.ibtn:hover{background:var(--bg-3);color:var(--ink)}
+.ibtn .ic{width:19px;height:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;padding:10px 16px;border-radius:12px;font-size:.88rem;transition:transform .12s,background .15s;white-space:nowrap}
+.btn .ic{width:17px;height:17px}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 22px -8px rgba(255,107,53,.6)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:var(--bg-2);color:var(--ink)}
+.btn-ghost:hover{background:var(--bg-3)}
 
-/* Hero */
-.hero{padding:48px 0 16px;}
-.hello{font-family:var(--f-d);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;font-weight:700;margin-bottom:6px;}
-.hello em{color:var(--primary);font-style:normal;}
-.hello-sub{color:var(--ink-3);font-size:1.02rem;}
+/* saludo */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 22px}
+.fecha{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;color:var(--ink-3);background:var(--card);border:1px solid var(--line);padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.fecha .ic{color:var(--accent)}
+.hero h1{font-family:var(--f-d);font-size:clamp(1.8rem,4.2vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--primary),#7CC4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 button{font-size:.9rem;width:30px;height:30px;border-radius:9px;color:var(--ink-4);vertical-align:middle;margin-left:4px}
+.hero h1 button:hover{background:var(--bg-2);color:var(--ink)}
+.hero p{color:var(--ink-3);font-size:1rem;margin-top:6px;max-width:640px}
+.hero p b{color:var(--ink)}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 48px;}
-.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--s-1);position:relative;overflow:hidden;}
-.stat-em{position:absolute;top:14px;right:14px;font-size:1.6rem;opacity:.5;}
-.stat-n{font-family:var(--f-d);font-size:2.4rem;font-weight:800;color:var(--ink);line-height:1;margin-bottom:6px;}
-.stat-l{font-size:.84rem;color:var(--ink-3);font-weight:600;}
-.stat-d{font-size:.78rem;color:var(--green);font-weight:700;margin-top:8px;}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{position:relative;display:grid;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;overflow:hidden}
+.kpi:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--primary) 50%,var(--line))}
+.kpi .k-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:8px;background:var(--primary-soft);color:var(--primary)}
+.kpi .k-ic .ic{width:19px;height:19px}
+.kpi b{font-family:var(--f-d);font-size:1.9rem;font-weight:800;line-height:1}
+.kpi span{font-size:.8rem;font-weight:800;color:var(--ink-3)}
+.kpi small{font-size:.72rem;font-weight:700;color:var(--ink-4)}
+.kpi .go{position:absolute;top:14px;right:14px;color:var(--ink-4);opacity:0;transition:opacity .15s}
+.kpi:hover .go{opacity:1}
+.k-gr .k-ic{background:var(--green-soft);color:var(--green)}.k-gr b{color:var(--green)}
+.k-or .k-ic{background:var(--accent-soft);color:var(--accent)}
+.k-vi .k-ic{background:var(--violet-soft);color:var(--violet)}
+.k-am .k-ic{background:var(--amber-soft);color:var(--amber)}
+.k-am.hay{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}.k-am.hay b{color:var(--amber)}
+.skel{background:linear-gradient(110deg,var(--bg-2) 8%,var(--bg-3) 18%,var(--bg-2) 33%);background-size:200% 100%;animation:sh 1.4s linear infinite;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
 
-/* Section heading */
-.sec-h{font-family:var(--f-d);font-size:1.4rem;font-weight:700;margin:0 0 18px;}
-.sec-h em{color:var(--primary);font-style:normal;}
+/* bloques */
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+.col{display:grid;gap:18px;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.box-h{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.box-h .b-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.box-h .b-ic .ic{width:20px;height:20px}
+.box-h .b-ic.or{background:var(--accent-soft);color:var(--accent)}.box-h .b-ic.gr{background:var(--green-soft);color:var(--green)}.box-h .b-ic.am{background:var(--amber-soft);color:var(--amber)}.box-h .b-ic.vi{background:var(--violet-soft);color:var(--violet)}
+.box-h h2{font-family:var(--f-d);font-size:1.1rem;font-weight:700;line-height:1.2}
+.box-h p{font-size:.8rem;color:var(--ink-3)}
+.box-h .lnk{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:800;color:var(--primary-dark);background:var(--primary-soft);padding:6px 11px;border-radius:99px}
+.box-h .lnk:hover{filter:brightness(1.1)}
+.box-h .lnk .ic{width:14px;height:14px}
 
-/* Quick actions */
-.actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
-.action-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .2s,border-color .2s;cursor:pointer;}
-.action-card:hover{transform:translateY(-3px);box-shadow:var(--s-2);border-color:var(--primary);}
-.action-em{font-size:2rem;line-height:1;margin-bottom:4px;}
-.action-t{font-family:var(--f-d);font-weight:700;font-size:1.05rem;}
-.action-d{color:var(--ink-3);font-size:.88rem;line-height:1.5;}
-.action-tag{display:inline-block;background:var(--primary-soft);color:var(--primary);font-size:.7rem;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-top:auto;align-self:flex-start;}
-.action-tag.green{background:var(--green-soft);color:var(--green);}
-@media(max-width:880px){.actions-grid{grid-template-columns:1fr;}}
+/* accesos */
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.act{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);transition:transform .15s,border-color .2s,box-shadow .2s;min-width:0}
+.act:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--primary) 55%,var(--line));box-shadow:0 22px 44px -18px rgba(0,0,0,.55)}
+.act .a-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);margin-bottom:4px}
+.act .a-ic .ic{width:22px;height:22px}
+.act b{font-family:var(--f-d);font-size:1rem;font-weight:700}
+.act span{font-size:.8rem;color:var(--ink-3);line-height:1.45}
+.act .tag{position:absolute;top:14px;right:14px;font-size:.64rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.act .tag.gr{background:var(--green-soft);color:var(--green)}
+.act .tag.gy{background:var(--bg-2);color:var(--ink-4)}
+.act.main{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 22%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,var(--primary) 40%,var(--line))}
+.act.or .a-ic{background:var(--accent-soft);color:var(--accent)}.act.gr .a-ic{background:var(--green-soft);color:var(--green)}.act.vi .a-ic{background:var(--violet-soft);color:var(--violet)}.act.am .a-ic{background:var(--amber-soft);color:var(--amber)}.act.gy .a-ic{background:var(--bg-2);color:var(--ink-3)}
+.sec-t{display:flex;align-items:center;gap:8px;font-family:var(--f-d);font-size:1.15rem;font-weight:700;margin:0 0 12px}
+.sec-t small{font-family:var(--f);font-size:.8rem;font-weight:700;color:var(--ink-4)}
 
-/* Two-col bottom */
-.bottom-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-bottom:48px;}.bottom-grid>*{min-width:0;}
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;}
-.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
-.panel-h h3{font-family:var(--f-d);font-size:1.05rem;font-weight:700;}
-.panel-h a{color:var(--primary);font-size:.85rem;font-weight:700;}
-.recent{display:flex;flex-direction:column;gap:12px;}
-.recent-item{display:flex;gap:12px;padding:10px;border-radius:10px;transition:background .15s;}
-.recent-item:hover{background:var(--bg-1);}
-.recent-img{width:56px;height:56px;border-radius:10px;background:var(--bg-2);overflow:hidden;flex:none;}
-.recent-img img{width:100%;height:100%;object-fit:cover;}
-.recent-body{flex:1;min-width:0;}
-.recent-n{font-weight:700;font-size:.95rem;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.recent-meta{font-size:.78rem;color:var(--ink-4);}
-.recent-price{font-weight:700;color:var(--primary);font-size:.92rem;align-self:center;}
+/* atención */
+.fix{display:grid;gap:8px}
+.fx{display:flex;align-items:center;gap:12px;padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--card-2);transition:border-color .15s}
+.fx:hover{border-color:color-mix(in srgb,var(--primary) 50%,var(--line))}
+.fx img,.fx .noimg{width:40px;height:50px;border-radius:8px;object-fit:cover;background:var(--bg-3);flex:none}
+.fx div{flex:1;min-width:0}
+.fx b{display:block;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx .faltas{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.fx .faltas i{font-style:normal;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--amber-soft);color:var(--amber)}
+.fx .faltas i.req{background:var(--red-soft);color:var(--red)}
+.fx .go{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800;color:var(--primary-dark);background:var(--primary-soft);padding:7px 11px;border-radius:10px}
+.ok-msg{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--green-soft);color:var(--green);font-weight:800;font-size:.9rem}
+.mas{display:block;width:100%;text-align:center;margin-top:10px;font-size:.82rem;font-weight:800;color:var(--ink-3);padding:8px;border-radius:10px}
+.mas:hover{background:var(--bg-2);color:var(--ink)}
 
-.tips{display:flex;flex-direction:column;gap:10px;}
-.tip{display:flex;gap:10px;padding:10px;background:var(--bg-1);border-radius:10px;font-size:.86rem;color:var(--ink-2);line-height:1.5;}
-.tip-em{flex:none;}
+/* últimos */
+.ult{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.uc{display:grid;gap:6px;min-width:0}
+.uc .ui{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line)}
+.uc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.uc:hover img{transform:scale(1.04)}
+.uc .st{position:absolute;top:6px;left:6px;font-size:.62rem;font-weight:900;padding:3px 7px;border-radius:99px;background:rgba(10,15,25,.75);color:#fff}
+.uc .st.off{background:#6E7889}
+.uc b{font-size:.8rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.uc small{font-size:.76rem;font-weight:800;color:var(--primary)}
+.uc.oculto img{filter:grayscale(.7) opacity(.6)}
 
-.footer{padding:24px 0 40px;text-align:center;color:var(--ink-4);font-size:.82rem;}
-@media(max-width:760px){.bottom-grid{grid-template-columns:minmax(0,1fr);}.panel{padding:18px;}}
+/* fechas */
+.fechas{display:grid;gap:8px}
+.fe{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card-2)}
+.fe .dia{width:46px;flex:none;text-align:center;border-radius:11px;background:var(--accent-soft);color:var(--accent);padding:5px 0;line-height:1}
+.fe .dia b{display:block;font-family:var(--f-d);font-size:1.2rem}
+.fe .dia small{font-size:.62rem;font-weight:900;text-transform:uppercase}
+.fe div:not(.dia){flex:1;min-width:0}
+.fe strong{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fe span{font-size:.74rem;color:var(--ink-4);font-weight:700}
+.fe .cd{flex:none;font-size:.72rem;font-weight:900;padding:4px 9px;border-radius:99px;background:var(--bg-2);color:var(--ink-3)}
+.fe .cd.pronto{background:var(--accent-soft);color:var(--accent)}
+.fe .falta{background:var(--red-soft);color:var(--red)}
 
-/* Loading */
-.skel{background:linear-gradient(110deg,var(--bg-2) 8%,var(--bg-3) 18%,var(--bg-2) 33%);background-size:200% 100%;animation:sh 1.4s linear infinite;border-radius:8px;}
-@keyframes sh{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+/* distribución */
+.bars{display:grid;gap:10px}
+.br-r{display:grid;gap:5px}
+.br-t{display:flex;justify-content:space-between;font-size:.82rem;font-weight:800}
+.br-t span{color:var(--ink-4)}
+.br-b{height:9px;border-radius:99px;background:var(--bg-2);overflow:hidden}
+.br-b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),#7CC4FF);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.br-r:nth-child(2) .br-b i{background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.br-r:nth-child(3) .br-b i{background:linear-gradient(90deg,#2FA35A,var(--green))}
+.br-r:nth-child(4) .br-b i{background:linear-gradient(90deg,#7C5CFF,var(--violet))}
+.br-r:nth-child(5) .br-b i{background:linear-gradient(90deg,#D99A00,var(--amber))}
+
+/* calidad */
+.cal{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--rc,var(--primary)) calc(var(--p)*1%),var(--bg-3) 0);display:grid;place-items:center;flex:none}
+.ring b{width:62px;height:62px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:var(--f-d);font-size:1.25rem;font-weight:800}
+.cal p{font-size:.86rem;color:var(--ink-3);line-height:1.45}
+.cal p b{color:var(--ink)}
+.cal-l{display:grid;gap:6px}
+.cl{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.cl i{font-style:normal;margin-left:auto;font-size:.76rem;font-weight:900;color:var(--ink-4)}
+.cl .dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+/* consejos */
+.tips{display:grid;gap:8px}
+.tip{display:flex;gap:11px;padding:11px 12px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;font-size:.84rem;color:var(--ink-2);line-height:1.5}
+.tip .t-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.tip .t-ic .ic{width:16px;height:16px}
+.tip b{color:var(--ink)}
+
+.foot{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 0 40px;color:var(--ink-4);font-size:.8rem;font-weight:700}
+.foot a{color:var(--primary)}
+.err{grid-column:1/-1;padding:16px;border-radius:16px;background:var(--red-soft);color:var(--red);font-weight:800;text-align:center}
+
+/* nombre */
+.ov{display:none;position:fixed;inset:0;background:rgba(5,9,16,.66);z-index:60;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.ov.on{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:380px;width:100%}
+.modal h3{font-family:var(--f-d);font-size:1.2rem;margin-bottom:10px}
+.modal input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--card-2);color:var(--ink);margin-bottom:12px}
+.modal input:focus{outline:none;border-color:var(--primary)}
+.modal .row{display:flex;gap:8px;justify-content:flex-end}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.ult{grid-template-columns:repeat(4,minmax(0,1fr))}.ult .uc:nth-child(n+5){display:none}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hdr .txt-l,.brand small{display:none}
+  .hero{padding:20px 0 16px}
+  .hero-acts{width:100%}.hero-acts .btn{flex:1}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpis .kpi:first-child{grid-column:1/-1}
+  .kpi{padding:14px}.kpi b{font-size:1.6rem}
+  .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .act{padding:14px}.act span{font-size:.76rem}.act .tag{top:10px;right:10px}
+  .act.main{grid-column:1/-1}
+  .box{padding:16px;border-radius:18px}
+  .ult{grid-template-columns:repeat(3,minmax(0,1fr))}.ult .uc:nth-child(n+4){display:grid}.ult .uc:nth-child(n+7){display:none}
+  .fx .go span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="index.html" class="brand">
-      <img src="../logo.png" alt="" onerror="this.style.display='none'" />
-      <div>
-        <div class="brand-tx">Cofre <em>Didáctico</em></div>
-        <div class="brand-sub">Panel de administración</div>
-      </div>
-    </a>
-    <div class="hdr-actions">
-      <a href="../" target="_blank" rel="noopener" class="btn btn-ghost">👀 Ver sitio</a>
-      <a href="editor.html" class="btn btn-primary">✏️ Editor</a>
-    </div>
+    <a href="index.html" class="brand"><img src="../logo.png" alt="" width="38" height="38"><div><b>Cofre <em>Didáctico</em></b><small>Panel de la tienda</small></div></a>
+    <span class="sp"></span>
+    <button class="ibtn" type="button" id="tema" aria-label="Cambiar a modo claro u oscuro"></button>
+    <a href="../" target="_blank" rel="noopener" class="btn btn-ghost"><i data-ic="ext"></i><span class="txt-l">Ver la tienda</span></a>
+    <a href="producto-editor.html" class="btn btn-primary"><i data-ic="plus"></i><span class="txt-l">Nuevo producto</span></a>
   </div>
 </header>
 
-<main class="wrap hero">
-  <h1 class="hello">¡Hola, <em>Vir</em>! 👋</h1>
-  <p class="hello-sub" id="hello-sub">Bienvenida al panel de tu tienda.</p>
-
-  <div class="stats" id="stats">
-    <div class="stat"><div class="skel" style="height:38px;width:60%;margin-bottom:6px;"></div><div class="skel" style="height:14px;width:80%;"></div></div>
-    <div class="stat"><div class="skel" style="height:38px;width:60%;margin-bottom:6px;"></div><div class="skel" style="height:14px;width:80%;"></div></div>
-    <div class="stat"><div class="skel" style="height:38px;width:60%;margin-bottom:6px;"></div><div class="skel" style="height:14px;width:80%;"></div></div>
-    <div class="stat"><div class="skel" style="height:38px;width:60%;margin-bottom:6px;"></div><div class="skel" style="height:14px;width:80%;"></div></div>
-  </div>
-
-  <h2 class="sec-h">¿Qué querés hacer <em>hoy</em>?</h2>
-  <div class="actions-grid">
-    <a class="action-card" href="editor.html#/collections/productos">
-      <div class="action-em">✏️</div>
-      <div class="action-t">Editar productos</div>
-      <div class="action-d">Crear, editar o desactivar productos del catálogo con el editor visual.</div>
-      <span class="action-tag">Más usado</span>
-    </a>
-    <a class="action-card" href="quick-edit.html">
-      <div class="action-em">⚡</div>
-      <div class="action-t">Edición rápida</div>
-      <div class="action-d">Cambiá precios, activá u ocultá productos en una tabla. Súper veloz.</div>
-      <span class="action-tag">Nuevo</span>
-    </a>
-    <a class="action-card" href="ai-helper.html">
-      <div class="action-em">✨</div>
-      <div class="action-t">Asistente IA</div>
-      <div class="action-d">Generá descripciones de productos con IA. Solo escribís el nombre y listo.</div>
-      <span class="action-tag green">Beta</span>
-    </a>
-    <a class="action-card" href="editor.html#/collections/config">
-      <div class="action-em">⚙️</div>
-      <div class="action-t">Configuración</div>
-      <div class="action-d">Banner, newsletter, links de contacto, stats del hero.</div>
-    </a>
-    <a class="action-card" href="csv-importer.html">
-      <div class="action-em">📥</div>
-      <div class="action-t">Importar CSV</div>
-      <div class="action-d">Subí un Excel/CSV con todos tus productos y se crean de una.</div>
-      <span class="action-tag green">Beta</span>
-    </a>
-    <a class="action-card" href="analytics.html">
-      <div class="action-em">📊</div>
-      <div class="action-t">Analytics</div>
-      <div class="action-d">Visitantes, páginas más vistas, países y productos más clickeados.</div>
-      <span class="action-tag green">Nuevo</span>
-    </a>
-    <a class="action-card" href="https://github.com/Cofredidactico/PaginaWeb/commits/main" target="_blank" rel="noopener">
-      <div class="action-em">📜</div>
-      <div class="action-t">Historial</div>
-      <div class="action-d">Ver todos los cambios recientes en el sitio (GitHub).</div>
-    </a>
-  </div>
-
-  <div class="bottom-grid">
-    <div class="panel">
-      <div class="panel-h">
-        <h3>📦 Últimos productos</h3>
-        <a href="editor.html#/collections/productos">Ver todos →</a>
-      </div>
-      <div class="recent" id="recent"></div>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="fecha"><i data-ic="cal"></i><span id="fecha"></span></span>
+      <h1><span id="saludo">¡Hola</span>, <em id="nombre">Vir</em>!<button type="button" id="ed-nombre" aria-label="Cambiar el nombre del saludo"><i data-ic="edit"></i></button></h1>
+      <p id="resumen">Cargando el resumen de tu tienda…</p>
     </div>
-    <div class="panel">
-      <div class="panel-h"><h3>💡 Consejos rápidos</h3></div>
-      <div class="tips">
-        <div class="tip"><span class="tip-em">📸</span><div>Subí <strong>2-4 imágenes de muestra</strong> en cada producto. Las páginas con galería convierten un 30% más.</div></div>
-        <div class="tip"><span class="tip-em">⭐</span><div>Marcá <strong>"Destacado"</strong> en tus 3 mejores productos para que aparezcan arriba de la home.</div></div>
-        <div class="tip"><span class="tip-em">🎁</span><div>Tené siempre <strong>al menos 1 recurso gratuito</strong> activo. Es la mejor forma de captar emails.</div></div>
-        <div class="tip"><span class="tip-em">💸</span><div>Si subís el precio, usá el campo <strong>"Precio tachado"</strong> con el anterior. Funciona muy bien.</div></div>
+    <div class="hero-acts">
+      <a href="productos-lista.html" class="btn btn-ghost"><i data-ic="grid"></i>Mis productos</a>
+      <a href="producto-editor.html" class="btn btn-primary"><i data-ic="plus"></i>Nuevo producto</a>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Resumen">
+    <div class="kpi"><div class="skel" style="height:36px;width:36px;margin-bottom:8px"></div><div class="skel" style="height:28px;width:50%"></div><div class="skel" style="height:12px;width:80%"></div></div>
+    <div class="kpi"><div class="skel" style="height:36px;width:36px;margin-bottom:8px"></div><div class="skel" style="height:28px;width:50%"></div><div class="skel" style="height:12px;width:80%"></div></div>
+    <div class="kpi"><div class="skel" style="height:36px;width:36px;margin-bottom:8px"></div><div class="skel" style="height:28px;width:50%"></div><div class="skel" style="height:12px;width:80%"></div></div>
+    <div class="kpi"><div class="skel" style="height:36px;width:36px;margin-bottom:8px"></div><div class="skel" style="height:28px;width:50%"></div><div class="skel" style="height:12px;width:80%"></div></div>
+    <div class="kpi"><div class="skel" style="height:36px;width:36px;margin-bottom:8px"></div><div class="skel" style="height:28px;width:50%"></div><div class="skel" style="height:12px;width:80%"></div></div>
+  </section>
+
+  <h2 class="sec-t">¿Qué querés hacer hoy?</h2>
+  <section class="acts">
+    <a class="act main" href="productos-lista.html"><span class="tag">Más usado</span><div class="a-ic"><i data-ic="grid"></i></div><b>Mis productos</b><span>Buscá, editá, ocultá o duplicá cualquier material del catálogo.</span></a>
+    <a class="act or" href="producto-editor.html"><div class="a-ic"><i data-ic="plus"></i></div><b>Nuevo producto</b><span>Cargá un material con tapa, páginas de muestra y vista previa.</span></a>
+    <a class="act" href="quick-edit.html"><div class="a-ic"><i data-ic="bolt"></i></div><b>Edición rápida</b><span>Cambiá precios o mostrá y ocultá varios materiales en una tabla.</span></a>
+    <a class="act gr" href="config-editor.html"><div class="a-ic"><i data-ic="gear"></i></div><b>Configuración</b><span>Anuncio, «Esta semana», newsletter, links y números de la portada.</span></a>
+    <a class="act vi" href="ai-helper.html"><span class="tag gr">Beta</span><div class="a-ic"><i data-ic="spark"></i></div><b>Asistente IA</b><span>Escribí el nombre del material y te propone la descripción.</span></a>
+    <a class="act am" href="analytics.html"><div class="a-ic"><i data-ic="chart"></i></div><b>Estadísticas</b><span>Visitas, páginas más vistas, países y materiales más tocados.</span></a>
+    <a class="act" href="csv-importer.html"><span class="tag gr">Beta</span><div class="a-ic"><i data-ic="upload"></i></div><b>Importar planilla</b><span>Subí un Excel o CSV y se crean varios materiales de una vez.</span></a>
+    <a class="act gy" href="https://github.com/Cofredidactico/PaginaWeb/commits/main" target="_blank" rel="noopener"><div class="a-ic"><i data-ic="clock"></i></div><b>Historial de cambios</b><span>Todo lo que se guardó en la tienda, con fecha (GitHub).</span></a>
+  </section>
+
+  <section class="grid">
+    <div class="col">
+      <div class="box" id="b-fix">
+        <div class="box-h"><div class="b-ic am"><i data-ic="alert"></i></div><div><h2>Para mejorar</h2><p>Materiales a los que les falta algo que ayuda a vender</p></div><a class="lnk" href="productos-lista.html" id="fix-lnk">Ver todos<i data-ic="right"></i></a></div>
+        <div class="fix" id="fix"><div class="skel" style="height:68px"></div><div class="skel" style="height:68px"></div><div class="skel" style="height:68px"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><div class="b-ic"><i data-ic="box"></i></div><div><h2>Últimos materiales</h2><p>Los más recientes del catálogo</p></div><a class="lnk" href="productos-lista.html">Ver todos<i data-ic="right"></i></a></div>
+        <div class="ult" id="ult"></div>
       </div>
     </div>
-  </div>
+    <div class="col">
+      <div class="box">
+        <div class="box-h"><div class="b-ic or"><i data-ic="cal"></i></div><div><h2>Próximas fechas</h2><p>Efemérides que se vienen y su material</p></div></div>
+        <div class="fechas" id="fechas"></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><div class="b-ic gr"><i data-ic="star"></i></div><div><h2>Calidad del catálogo</h2><p>Qué tan completas están las publicaciones</p></div></div>
+        <div class="cal"><div class="ring" id="ring"><b id="ring-n">–</b></div><p id="cal-p"></p></div>
+        <div class="cal-l" id="cal-l"></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><div class="b-ic vi"><i data-ic="pie"></i></div><div><h2>Por temática</h2><p>Materiales publicados en cada una</p></div></div>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><div class="b-ic"><i data-ic="bulb"></i></div><div><h2>Consejos</h2><p>Para vender más con lo que ya tenés</p></div></div>
+        <div class="tips" id="tips"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    Cofre Didáctico · Panel v1 · <a href="../" style="color:var(--primary);font-weight:600;">Volver al sitio</a>
-  </div>
-</footer>
+<footer class="foot wrap"><span>Cofre Didáctico · Panel</span>·<a href="../">Volver a la tienda</a>·<a href="editor.html">Editor avanzado</a></footer>
+
+<div class="ov" id="ov-nombre" role="dialog" aria-modal="true" aria-labelledby="on-t">
+  <div class="modal"><h3 id="on-t">¿Cómo te saludo?</h3><input id="in-nombre" maxlength="24" autocomplete="off"><div class="row"><button class="btn btn-ghost" type="button" id="on-no">Cancelar</button><button class="btn btn-primary" type="button" id="on-si">Guardar</button></div></div>
+</div>
 
 <script>
-const $ = (s,r=document) => r.querySelector(s);
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const IC = {
+  ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', plus:'<path d="M12 5v14M5 12h14"/>', cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>', bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', upload:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>', right:'<path d="m9 6 6 6-6 6"/>', box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>', pie:'<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>', bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  gift:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3.5 8 4.5 8.5 8 12 8zm0 0s1.5-4.5 4-3.5-.5 3.5-4 3.5z"/>', tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>', check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>', sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>', moon:'<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>'
+};
+const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</svg>`;
+$$('i[data-ic]').forEach(i => { const s = document.createElement('span'); s.innerHTML = ic(i.dataset.ic); i.replaceWith(s.firstChild); });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ars = n => '$' + Number(n || 0).toLocaleString('es-AR');
+const srcDe = r => !r ? '' : /^(https?:|data:)/.test(r) ? r : '../' + encodeURI(r).replace(/#/g, '%23');
+const ed = id => 'producto-editor.html?id=' + encodeURIComponent(id);
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-fetch('../productos.json?v=' + Date.now())
-  .then(r => r.json())
-  .then(data => {
-    const prods = data.productos || [];
-    const activos = prods.filter(p => p.activo);
-    const gratis = activos.filter(p => p.acceso === 'gratis');
-    const destacados = activos.filter(p => p.destacado);
-    const ofertas = activos.filter(p => p.precioTachado && p.precioTachado > p.precio);
+// tema
+function pintarTema() { $('#tema').innerHTML = ic(document.documentElement.getAttribute('data-theme') === 'light' ? 'moon' : 'sun'); }
+$('#tema').addEventListener('click', () => { const t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); store.set('cofre-admin-tema', t); pintarTema(); });
+pintarTema();
 
-    $('#stats').innerHTML = `
-      <div class="stat"><div class="stat-em">📦</div><div class="stat-n">${activos.length}</div><div class="stat-l">Productos activos</div>${prods.length > activos.length ? `<div class="stat-d" style="color:var(--ink-4);">+${prods.length - activos.length} ocultos</div>` : ''}</div>
-      <div class="stat"><div class="stat-em">🎁</div><div class="stat-n">${gratis.length}</div><div class="stat-l">Recursos gratis</div></div>
-      <div class="stat"><div class="stat-em">⭐</div><div class="stat-n">${destacados.length}</div><div class="stat-l">Destacados en home</div></div>
-      <div class="stat"><div class="stat-em">🎉</div><div class="stat-n">${ofertas.length}</div><div class="stat-l">En oferta</div></div>
-    `;
+// saludo
+const H = new Date().getHours();
+$('#saludo').textContent = H < 6 ? '¡Buenas noches' : H < 13 ? '¡Buen día' : H < 20 ? '¡Buenas tardes' : '¡Buenas noches';
+{ const f = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }); $('#fecha').textContent = f.charAt(0).toUpperCase() + f.slice(1); }
+$('#nombre').textContent = store.get('cofre-admin-nombre') || 'Vir';
+$('#ed-nombre').addEventListener('click', () => { $('#in-nombre').value = $('#nombre').textContent; $('#ov-nombre').classList.add('on'); setTimeout(() => $('#in-nombre').select(), 30); });
+const cerrarN = () => $('#ov-nombre').classList.remove('on');
+$('#on-no').addEventListener('click', cerrarN);
+$('#ov-nombre').addEventListener('click', e => { if (e.target.id === 'ov-nombre') cerrarN(); });
+const guardarN = () => { const v = $('#in-nombre').value.trim(); if (v) { $('#nombre').textContent = v; store.set('cofre-admin-nombre', v); } cerrarN(); };
+$('#on-si').addEventListener('click', guardarN);
+$('#in-nombre').addEventListener('keydown', e => { if (e.key === 'Enter') guardarN(); if (e.key === 'Escape') cerrarN(); });
 
-    const recent = prods.slice(-4).reverse();
-    $('#recent').innerHTML = recent.map(p => `
-      <a class="recent-item" href="editor.html#/collections/productos">
-        <div class="recent-img"><img src="../${p.imagen}" alt="" onerror="this.style.display='none'" /></div>
-        <div class="recent-body">
-          <div class="recent-n">${p.nombre}</div>
-          <div class="recent-meta">${!p.activo ? '🔒 Oculto · ' : ''}${p.tipo || ''}${p.nivel ? ' · ' + p.nivel : ''}</div>
-        </div>
-        <div class="recent-price">${p.acceso === 'gratis' ? 'Gratis' : '$' + (p.precio||0).toLocaleString('es-AR')}</div>
-      </a>
-    `).join('');
+// fechas de las efemérides (misma lógica que «Mis productos»)
+const MES_N = { enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,setiembre:9,octubre:10,noviembre:11,diciembre:12 };
+const CLAVES = [[/tradici/,'11-10'],[/soberan/,'11-20'],[/escarapela/,'05-18'],[/revoluci[oó]n de mayo|25 de mayo/,'05-25'],[/malvinas|veterano/,'04-02'],[/memoria/,'03-24'],[/mundial del agua|d[ií]a del agua/,'03-22'],[/mundial de la salud/,'04-07'],[/am[eé]ricas/,'04-14'],[/de la tierra/,'04-22'],[/d[ií]a del libro/,'04-23'],[/d[ií]a del animal/,'04-29'],[/trabajador/,'05-01'],[/g[uü]emes/,'06-17'],[/bandera/,'06-20'],[/independencia|9 de julio/,'07-09'],[/san mart[ií]n/,'08-17'],[/folklore|folclore/,'08-22'],[/maestro/,'09-11'],[/estudiante|primavera/,'09-21'],[/diversidad cultural/,'10-12']];
+function fechaEfe(p) {
+  const t = ((p.nombre || '') + ' ' + String(p.id || '').replace(/-/g, ' ')).toLowerCase();
+  const m = /(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)/.exec(t);
+  if (m) return [MES_N[m[2]], +m[1]];
+  for (const [re, f] of CLAVES) if (re.test(t)) { const x = f.split('-'); return [+x[0], +x[1]]; }
+  return null;
+}
+function diasHasta(f) { const h = new Date(); h.setHours(0, 0, 0, 0); let d = new Date(h.getFullYear(), f[0] - 1, f[1]); if (d < h) d = new Date(h.getFullYear() + 1, f[0] - 1, f[1]); return Math.round((d - h) / 864e5); }
+// calendario escolar: fechas sin material todavía (para sugerir)
+const AGENDA = [['03-08','Día de la Mujer'],['03-24','Día de la Memoria'],['04-02','Malvinas'],['05-01','Día del Trabajador'],['05-18','Día de la Escarapela'],['05-25','Revolución de Mayo'],['06-17','Martín Miguel de Güemes'],['06-20','Día de la Bandera'],['07-09','Día de la Independencia'],['08-17','San Martín'],['08-22','Día del Folklore'],['09-11','Día del Maestro'],['09-21','Día del Estudiante'],['10-12','Diversidad Cultural'],['11-10','Día de la Tradición'],['11-20','Soberanía Nacional']];
+const MES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
-    const hour = new Date().getHours();
-    const greet = hour < 12 ? 'buen día' : hour < 19 ? 'buenas tardes' : 'buenas noches';
-    $('#hello-sub').textContent = `Tenés ${activos.length} productos en la tienda. ¡A vender, ${greet}! 🚀`;
-  })
-  .catch(err => {
-    console.error(err);
-    $('#stats').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-4);padding:20px;">⚠️ No se pudo cargar el catálogo</div>';
-  });
+// qué le falta a cada material
+function faltas(p) {
+  const f = [], gratis = p.acceso === 'gratis';
+  if (!p.imagen || /placeholder/.test(p.imagen)) f.push(['tapa', 1]);
+  if (!gratis && !(String(p.link || '').trim())) f.push(['link de compra', 1]);
+  if (!gratis && !(Number(p.precio) > 0)) f.push(['precio', 1]);
+  if (!p.descripcion || p.descripcion.trim().length < 20) f.push(['descripción', 1]);
+  if ((p.previews || []).length < 3) f.push([(p.previews || []).length ? `${p.previews.length} página${p.previews.length > 1 ? 's' : ''} de muestra` : 'páginas de muestra', 0]);
+  if (!(p.meses || []).length) f.push(['meses', 0]);
+  if (!p.tematica) f.push(['temática', 0]);
+  if (!p.paginas && p.tipo !== 'juego') f.push(['cantidad de páginas', 0]);
+  if (p.precioTachado && p.precioTachado <= p.precio) f.push(['precio tachado menor', 1]);
+  return f;
+}
+const TEMA_N = { lengua: 'Prácticas del Lenguaje', literatura: 'Literatura', matematica: 'Matemática', ciencias: 'Ciencias', efemerides: 'Efemérides', juegos: 'Juegos', laminas: 'Láminas' };
+
+function pintar(data) {
+  const P = data.productos || [], vis = P.filter(p => p.activo !== false), ocultos = P.length - vis.length;
+  const gratis = vis.filter(p => p.acceso === 'gratis'), oferta = vis.filter(p => p.precioTachado > p.precio && p.acceso !== 'gratis');
+  const conFalta = P.filter(p => faltas(p).length), conReq = P.filter(p => faltas(p).some(f => f[1]));
+  (data.tematicas || []).forEach(t => { if (t && t.id) TEMA_N[t.id] = TEMA_N[t.id] || t.nombre; });
+
+  // resumen
+  const sem = data.config && data.config.semana, semN = sem && sem.activo !== false ? (sem.productos || []).length : 0;
+  $('#resumen').innerHTML = `Tenés <b>${vis.length} materiales publicados</b>${ocultos ? ` y ${ocultos} oculto${ocultos > 1 ? 's' : ''}` : ''}.` +
+    (conReq.length ? ` <b>${conReq.length}</b> necesita${conReq.length > 1 ? 'n' : ''} un dato obligatorio.` : conFalta.length ? ` Podés mejorar ${conFalta.length} publicaciones para vender más.` : ' ¡Todo el catálogo está completo!');
+
+  // indicadores
+  const K = [
+    ['', 'eye', vis.length, 'Publicados', ocultos ? `${ocultos} oculto${ocultos > 1 ? 's' : ''}` : 'Todos visibles', 'productos-lista.html?f=activo'],
+    ['k-gr', 'gift', gratis.length, 'Gratis', 'Para sumar suscriptoras', 'productos-lista.html?f=gratis'],
+    ['k-or', 'tag', oferta.length, 'Con descuento', vis.length ? `${Math.round(oferta.length / vis.length * 100)}% del catálogo` : '', 'productos-lista.html'],
+    ['k-vi', 'cal', semN, sem && sem.titulo ? sem.titulo : 'Esta semana', semN ? 'En la portada' : 'Sin materiales elegidos', 'config-editor.html'],
+    ['k-am' + (conFalta.length ? ' hay' : ''), 'alert', conFalta.length, 'Para mejorar', conReq.length ? `${conReq.length} con datos obligatorios` : 'Solo recomendados', conReq.length ? 'productos-lista.html?f=incompleto' : 'productos-lista.html']
+  ];
+  $('#kpis').innerHTML = K.map(([c, i, n, t, s, h]) => `<a class="kpi ${c}" href="${h}"><span class="go">${ic('right')}</span><div class="k-ic">${ic(i)}</div><b>${n}</b><span>${esc(t)}</span><small>${esc(s)}</small></a>`).join('');
+
+  // para mejorar
+  const orden = P.map((p, i) => ({ p, i, f: faltas(p) })).filter(x => x.f.length).sort((a, b) => (b.f.filter(f => f[1]).length - a.f.filter(f => f[1]).length) || ((b.p.activo !== false) - (a.p.activo !== false)) || b.f.length - a.f.length || b.i - a.i);
+  $('#fix').innerHTML = orden.length ? orden.slice(0, 5).map(({ p, f }) => `<a class="fx" href="${ed(p.id)}">${p.imagen ? `<img src="${esc(srcDe(p.imagen))}" alt="" loading="lazy">` : '<span class="noimg"></span>'}<div><b>${esc(p.nombre)}${p.activo === false ? ' <small style="color:var(--ink-4)">(oculto)</small>' : ''}</b><div class="faltas">${f.slice(0, 4).map(([t, r]) => `<i class="${r ? 'req' : ''}">${r ? 'Falta ' : 'Sumar '}${esc(t)}</i>`).join('')}</div></div><span class="go">${ic('edit')}<span>Completar</span></span></a>`).join('') +
+    (orden.length > 5 ? `<a class="mas" href="${conReq.length ? 'productos-lista.html?f=incompleto' : 'productos-lista.html'}">Ver los ${orden.length} materiales para mejorar</a>` : '')
+    : `<div class="ok-msg">${ic('check')}¡Todas las publicaciones están completas!</div>`;
+
+  // últimos
+  $('#ult').innerHTML = P.slice(-6).reverse().map(p => `<a class="uc${p.activo === false ? ' oculto' : ''}" href="${ed(p.id)}"><div class="ui">${p.imagen ? `<img src="${esc(srcDe(p.imagen))}" alt="" loading="lazy">` : ''}${p.activo === false ? '<span class="st off">Oculto</span>' : p.etiqueta === 'nuevo' ? '<span class="st">Nuevo</span>' : ''}</div><b>${esc(p.nombre)}</b><small>${p.acceso === 'gratis' ? '¡Gratis!' : ars(p.precio)}</small></a>`).join('');
+
+  // próximas fechas
+  const porFecha = new Map(); vis.forEach(p => { const f = fechaEfe(p); if (!f) return; const k = String(f[0]).padStart(2, '0') + '-' + String(f[1]).padStart(2, '0'); (porFecha.get(k) || porFecha.set(k, []).get(k)).push(p); });
+  const prox = AGENDA.map(([k, n]) => { const [m, d] = k.split('-').map(Number); return { k, n, m, d, dias: diasHasta([m, d]), L: porFecha.get(k) || [] }; });
+  porFecha.forEach((L, k) => { if (!prox.some(x => x.k === k)) { const [m, d] = k.split('-').map(Number); prox.push({ k, n: L[0].nombre.replace(/^\d{1,2} de \w+\s*[-–—]\s*/i, ''), m, d, dias: diasHasta([m, d]), L }); } });
+  prox.sort((a, b) => a.dias - b.dias);
+  $('#fechas').innerHTML = prox.slice(0, 5).map(x => { const p = x.L[0];
+    return `<a class="fe" href="${p ? ed(p.id) : 'producto-editor.html'}"><div class="dia"><b>${x.d}</b><small>${MES_C[x.m - 1]}</small></div><div><strong>${esc(x.n)}</strong><span>${x.L.length ? `${x.L.length} material${x.L.length > 1 ? 'es' : ''}${x.L.some(q => (q.meses || []).length) ? '' : ' · sin meses cargados'}` : 'Todavía no tenés material para esta fecha'}</span></div><span class="cd ${x.L.length ? (x.dias <= 30 ? 'pronto' : '') : 'falta'}">${x.dias === 0 ? 'Hoy' : x.dias === 1 ? 'Mañana' : x.dias <= 60 ? `En ${x.dias} días` : `En ${Math.round(x.dias / 30)} meses`}</span></a>`; }).join('');
+
+  // calidad
+  const CH = [['Tapa', p => p.imagen && !/placeholder/.test(p.imagen)], ['3 o más páginas de muestra', p => (p.previews || []).length >= 3], ['Meses cargados', p => (p.meses || []).length], ['Temática', p => p.tematica], ['Descripción completa', p => (p.descripcionLarga || '').length > 80], ['Precio tachado (descuento)', p => p.acceso === 'gratis' || p.precioTachado > p.precio]];
+  const base = vis.length ? vis : P, tot = base.length * CH.length, ok = CH.reduce((a, [, f]) => a + base.filter(p => f(p)).length, 0), pct = tot ? Math.round(ok / tot * 100) : 0;
+  const r = $('#ring'); r.style.setProperty('--p', pct); r.style.setProperty('--rc', pct >= 90 ? 'var(--green)' : pct >= 70 ? 'var(--primary)' : 'var(--accent)'); $('#ring-n').textContent = pct + '%';
+  $('#cal-p').innerHTML = pct >= 90 ? '<b>¡Excelente!</b> Tus publicaciones tienen casi todo lo que ayuda a vender.' : pct >= 70 ? '<b>Muy bien.</b> Completando lo que falta, las fichas convencen más.' : '<b>Hay margen para mejorar.</b> Las fichas completas venden más.';
+  $('#cal-l').innerHTML = CH.map(([t, f]) => { const n = base.filter(p => f(p)).length, q = base.length ? n / base.length : 0; return `<div class="cl"><span class="dot" style="background:${q >= .9 ? 'var(--green)' : q >= .6 ? 'var(--primary)' : 'var(--accent)'}"></span>${t}<i>${n}/${base.length}</i></div>`; }).join('');
+
+  // temáticas
+  const cuenta = {}; vis.forEach(p => { const k = p.tematica || '_'; cuenta[k] = (cuenta[k] || 0) + 1; });
+  const L = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 5), max = L.length ? L[0][1] : 1;
+  $('#bars').innerHTML = L.map(([k, n]) => `<div class="br-r"><div class="br-t">${esc(k === '_' ? 'Sin temática' : TEMA_N[k] || k)}<span>${n}</span></div><div class="br-b"><i data-w="${Math.round(n / max * 100)}"></i></div></div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#bars i').forEach(i => i.style.width = i.dataset.w + '%')));
+
+  // consejos según el catálogo
+  const T = [];
+  const sinPrev = vis.filter(p => (p.previews || []).length < 3).length;
+  if (sinPrev) T.push(['image', `<b>${sinPrev} material${sinPrev > 1 ? 'es' : ''}</b> tiene${sinPrev > 1 ? 'n' : ''} menos de 3 páginas de muestra. Mostrar el interior es lo que más convence.`]);
+  if (!gratis.length) T.push(['gift', 'Tené siempre <b>al menos un material gratis</b> publicado: es la mejor forma de sumar suscriptoras.']);
+  const prox30 = prox.find(x => x.dias <= 45 && x.L.length); if (prox30 && semN === 0) T.push(['cal', `Se viene <b>${esc(prox30.n)}</b>: sumalo a «Esta semana» desde Configuración para que aparezca primero.`]);
+  const sinFalta = prox.find(x => !x.L.length && x.dias <= 120); if (sinFalta) T.push(['spark', `Todavía no tenés material para <b>${esc(sinFalta.n)}</b> (${sinFalta.d} de ${MES_C[sinFalta.m - 1]}). Es una buena idea para el próximo.`]);
+  if (oferta.length < vis.length / 2) T.push(['tag', 'Usá el <b>precio anterior tachado</b>: el descuento visible ayuda a decidir la compra.']);
+  T.push(['star', 'Pedí a las docentes que te manden <b>un comentario</b> y sumalo como testimonio en la ficha.']);
+  $('#tips').innerHTML = T.slice(0, 4).map(([i, t]) => `<div class="tip"><span class="t-ic">${ic(i)}</span><div>${t}</div></div>`).join('');
+}
+
+fetch('../productos.json?nc=' + Date.now(), { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(pintar)
+  .catch(e => { console.error(e); $('#kpis').innerHTML = '<div class="err">No se pudo cargar el catálogo. Revisá la conexión y recargá la página.</div>'; $('#resumen').textContent = 'No se pudo cargar el resumen.'; $('#fix').innerHTML = ''; });
 </script>
 </body>
 </html>

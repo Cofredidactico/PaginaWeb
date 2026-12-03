@@ -286,7 +286,7 @@ button{font:inherit;border:none;cursor:pointer;background:none;color:inherit;}
 const $=s=>document.querySelector(s);
 const GH_REPO='Cofredidactico/PaginaWeb',GH_FILE='productos.json',GH_BRANCH='main',KEY='gh_token_panel';
 const WEB='https://cofredidactico.com.ar/';
-let _prods=[],_filter='todos';
+let _prods=[],_filter=(function(){ try{ var f=new URLSearchParams(location.search).get('f'); return ['activo','inactivo','incompleto','gratis','destacado','efemeride'].indexOf(f)>=0?f:'todos'; }catch(e){ return 'todos'; } })();
 const PLACEHOLDER=['placeholder'];
 const getToken=()=>localStorage.getItem(KEY)||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -497,6 +497,8 @@ if(getToken()){
   $('#toolbar').style.display='flex';
   init();
 }
+
+document.querySelectorAll('.fb').forEach(b=>b.classList.toggle('active',b.dataset.f===_filter));
 </script>
 </body>
 </html>
