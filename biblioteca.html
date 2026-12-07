@@ -21,6 +21,7 @@
 <link rel="preload" as="image" href="bib/logo-cofre.webp" imagesrcset="bib/logo-cofre.webp 520w, bib/logo-cofre-hd.webp 900w" imagesizes="180px" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Mi biblioteca" />
+<link rel="preconnect" href="https://wsrv.nl" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" />
@@ -565,18 +566,7 @@ textarea.inp{resize:vertical;min-height:96px;font:inherit}
 .hj-tira button{flex:none;width:44px;height:62px;border-radius:5px;overflow:hidden;border:2px solid transparent;background:#fff;opacity:.6}
 .hj-tira button[aria-current="true"]{border-color:var(--primary);opacity:1}
 .hj-tira img{width:100%;height:100%;object-fit:cover}
-/* línea de tiempo del ciclo lectivo */
-.tl-wrap{overflow-x:auto;padding:4px 2px 2px}
 .tl{position:relative;min-width:640px;height:104px;margin:0 8px}
-.tl-eje{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:999px;background:var(--line)}
-.tl-hecho{position:absolute;left:0;top:40px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent))}
-.tl-mes{position:absolute;top:84px;font-size:.7rem;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;transform:translateX(-50%)}
-.tl-p{position:absolute;top:31px;width:20px;height:20px;margin-left:-10px;margin-top:2px;border-radius:50%;background:var(--card);border:3px solid var(--ink-4);display:grid;place-items:center;font-size:.62rem;font-weight:900;color:#fff;transition:transform .15s;z-index:1}
-.tl-p.mia{background:var(--green);border-color:var(--green)}
-.tl-p.pasada{opacity:.55}
-.tl-p:hover,.tl-p:focus-visible{transform:scale(1.25)}
-.tl-hoy{position:absolute;top:4px;height:78px;width:2px;background:var(--accent);margin-left:-1px}
-.tl-hoy span{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:900;color:#fff;background:var(--accent);padding:2px 7px;border-radius:999px;white-space:nowrap}
 .tl-ley{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--ink-3);font-weight:700}
 .tl-ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid var(--ink-4);background:var(--card)}
 .tl-ley i.mia{background:var(--green);border-color:var(--green)}
@@ -926,17 +916,6 @@ textarea.inp{resize:vertical;min-height:96px;font:inherit}
 #cal{margin-top:30px}
 /* línea de tiempo con íconos */
 .tl{height:158px;min-width:760px}
-.tl-eje,.tl-hecho{top:66px}
-.tl-mes{top:138px}
-.tl-hoy{top:0;height:132px}
-.tl-hoy span{top:-2px}
-.tl-p{width:32px;height:32px;margin:0 0 0 -16px;border:2.5px solid var(--ink-4);background:var(--card);font-size:16px;line-height:1;box-shadow:0 4px 10px -6px rgba(0,0,0,.45);overflow:visible}
-.tl-p .tl-ic{display:block;line-height:1}
-.tl-p::after{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;height:var(--st,10px);background:var(--ink-4);opacity:.55;pointer-events:none}
-.tl-p[data-lado="ar"]::after{top:100%}.tl-p[data-lado="ab"]::after{bottom:100%}
-.tl-p.mia{background:var(--card);border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent)}
-.tl-ok{position:absolute;right:-7px;top:-7px;width:17px;height:17px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-style:normal;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
-.tl-p.pasada{opacity:.5}
 /* tarjetas */
 .v-estante .body h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .file .nm{min-width:0}
@@ -1136,8 +1115,6 @@ textarea.inp{resize:vertical;min-height:96px;font:inherit}
   #cal{margin-top:26px}
   .cal-head{display:grid;gap:10px}
   .cal .switch{justify-self:start;font-size:.82rem}
-  .tl-wrap{margin:0 -16px;padding:4px 16px;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);scrollbar-width:none}
-  .tl-wrap::-webkit-scrollbar{display:none}
   .cal-row{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
   .cal-row::-webkit-scrollbar{display:none}
   .cal-it{flex:0 0 78%;scroll-snap-align:start}
@@ -1985,18 +1962,24 @@ function pintarVistas() { const v = vistaActual(); document.querySelectorAll("[d
 document.querySelectorAll("[data-vista]").forEach((b) => b.addEventListener("click", () => { store.set(VISTA_K, b.dataset.vista); pintarVistas(); pintar(); }));
 
 // ---------- Color propio de cada portada ----------
-const TINTES = {};
+const TINTES = {}, TINTE_K = "cofre-tintes", TINTE_URL = (() => { try { return JSON.parse(localStorage.getItem(TINTE_K) || "{}"); } catch { return {}; } })();
+function ponerTinte(id, col) { TINTES[id] = col; document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"]`).forEach((k) => { k.style.setProperty("--tint", col); k.classList.add("tinted"); }); }
+// el color de cada portada se guarda en el dispositivo: la próxima vez aparece al instante, sin volver a leer la imagen
 function tomarTinte(img) {
-  try {
-    const card = img.closest(".card"); const id = card && card.dataset.id; if (!id || TINTES[id]) return;
+  const card = img.closest(".card"), id = card && card.dataset.id; if (!id || TINTES[id]) return;
+  const u = img.dataset.orig || img.src; if (TINTE_URL[u]) { ponerTinte(id, TINTE_URL[u]); return; }
+  const calc = () => { try {
     const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d", { willReadFrequently: true });
-    x.drawImage(img, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data;
-    let r = 0, g = 0, b = 0, w = 0;
+    x.drawImage(img, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g = 0, b = 0, w = 0;
     for (let i = 0; i < d.length; i += 4) { const R = d[i], G = d[i + 1], B = d[i + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), sat = mx ? (mx - mn) / mx : 0, lum = (mx + mn) / 510; const peso = sat * sat * (lum > 0.12 && lum < 0.92 ? 1 : 0.1) + 0.002; r += R * peso; g += G * peso; b += B * peso; w += peso; }
-    const col = `rgb(${Math.round(r / w)},${Math.round(g / w)},${Math.round(b / w)})`; TINTES[id] = col;
-    document.querySelectorAll(`.card[data-id="${CSS.escape(id)}"]`).forEach((k) => { k.style.setProperty("--tint", col); k.classList.add("tinted"); });
-  } catch { /* si la imagen no permite leer colores, queda el fondo neutro */ }
+    const col = `rgb(${Math.round(r / w)},${Math.round(g / w)},${Math.round(b / w)})`; ponerTinte(id, col); TINTE_URL[u] = col;
+    const ks = Object.keys(TINTE_URL); if (ks.length > 150) ks.slice(0, ks.length - 150).forEach((k) => delete TINTE_URL[k]); try { localStorage.setItem(TINTE_K, JSON.stringify(TINTE_URL)); } catch {}
+  } catch { /* si la imagen no permite leer colores, queda el fondo neutro */ } };
+  // la imagen se achica fuera de la pantalla principal (createImageBitmap) para no trabar el celular
+  if (window.createImageBitmap) createImageBitmap(img, { resizeWidth: 24, resizeHeight: 24, resizeQuality: "low" }).then((bmp) => { img = bmp; calc(); }).catch(() => setTimeout(calc, 60));
+  else if (window.requestIdleCallback) requestIdleCallback(calc, { timeout: 1500 }); else setTimeout(calc, 60);
 }
+
 
 // ---------- Vistas previas para hojear (las mismas imágenes de tu tienda) ----------
 const PREVIEWS = {};
@@ -2081,21 +2064,18 @@ function pintarHero(r) {
 
 // ---------- Línea de tiempo del ciclo lectivo (marzo a diciembre) ----------
 function htmlLineaDeTiempo() {
-  const tengo = new Set(materiales.map((m) => m.id)), hoy = new Date(), y = hoy.getFullYear();
-  const ini = new Date(y, 2, 1), fin = new Date(y, 11, 31), total = fin - ini, pos = (d) => Math.min(100, Math.max(0, ((d - ini) / total) * 100));
+  // una columna por mes (marzo a diciembre): cada fecha con su día, su ícono y si ya tenés el material
+  const tengo = new Set(materiales.map((m) => m.id)), hoy = new Date(), y = hoy.getFullYear(), mesHoy = hoy.getMonth(), porMes = Array.from({ length: 12 }, () => []);
   const grupos = new Map(); CATALOGO.filter((m) => m.fecha).forEach((m) => { if (!grupos.has(m.fecha)) grupos.set(m.fecha, []); grupos.get(m.fecha).push(m); });
-  const meses = ["Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"].map((n, i) => `<span class="tl-mes" style="left:${pos(new Date(y, 2 + i, 15))}%">${n}</span>`).join("");
-  const carriles = [-99, -99, -99, -99], TOPS = [26, 86, 2, 110];
-  const puntos = [...grupos.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([f, mats]) => {
-    const [mm, dd] = f.split("-").map(Number), d = new Date(y, mm - 1, dd), mios = mats.filter((m) => tengo.has(m.id)), nombre = NOMBRE_FECHA[f] || fechaLarga(f);
-    const titulo = `${dd} de ${MESES[mm - 1]} · ${nombre}${mios.length ? " · ya lo tenés" : " · conseguí el material"}`;
-    const attrs = mios.length ? `data-ir="${esc(mios[0].id)}"` : `data-tienda="${esc(mats[0].id)}"`;
-    const p = pos(d); let nivel = carriles.findIndex((u) => p - u >= 4.2); if (nivel < 0) nivel = carriles.indexOf(Math.min(...carriles)); carriles[nivel] = p; const ic = ICONO_FECHA[f] || "📖";
-    return `<button type="button" class="tl-p${mios.length ? " mia" : ""}${d < hoy ? " pasada" : ""}" style="left:${p}%;top:${TOPS[nivel]}px;--st:${nivel % 2 ? TOPS[nivel] - 72 : 66 - TOPS[nivel] - 32}px" data-lado="${nivel % 2 ? "ab" : "ar"}" ${attrs} title="${esc(titulo)}" aria-label="${esc(titulo)}"><span class="tl-ic">${ic}</span>${mios.length ? '<i class="tl-ok">✓</i>' : ""}</button>`;
-  }).join("");
-  const enCiclo = hoy >= ini && hoy <= fin;
-  return `<div class="tl-wrap"><div class="tl"><div class="tl-eje"></div>${enCiclo ? `<div class="tl-hecho" style="width:${pos(hoy)}%"></div><div class="tl-hoy" style="left:${pos(hoy)}%"><span>Hoy</span></div>` : ""}${meses}${puntos}</div></div>
-    <div class="tl-ley"><span><i class="mia"></i>Ya lo tenés</span><span><i></i>Disponible en la tienda</span><span>Tocá un punto para ir al material</span></div>`;
+  [...grupos.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).forEach(([f, mats]) => { const [mm, dd] = f.split("-").map(Number); if (mm >= 1 && mm <= 12) porMes[mm - 1].push({ f, mm, dd, mats }); });
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1), enCiclo = mesHoy >= 2 && mesHoy <= 10; // de diciembre a febrero se muestra el ciclo que viene, sin apagar nada
+  const cols = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => { const L = porMes[i], actual = i === mesHoy;
+    const chips = L.map(({ f, mm, dd, mats }) => { const mios = mats.filter((m) => tengo.has(m.id)), nombre = NOMBRE_FECHA[f] || fechaLarga(f), pasada = enCiclo && new Date(y, mm - 1, dd) < new Date(y, mesHoy, hoy.getDate());
+      const titulo = `${dd} de ${MESES[mm - 1]} · ${nombre}${mios.length ? " · ya lo tenés" : " · conseguí el material"}`, attrs = mios.length ? `data-ir="${esc(mios[0].id)}"` : `data-tienda="${esc(mats[0].id)}"`;
+      return `<button type="button" class="lt2-f${mios.length ? " mia" : ""}${pasada ? " pasada" : ""}" ${attrs} title="${esc(titulo)}" aria-label="${esc(titulo)}"><span class="lt2-d">${dd}</span><span class="lt2-ic" aria-hidden="true">${ICONO_FECHA[f] || "📖"}</span><span class="lt2-n">${esc(nombre)}</span>${mios.length ? '<i class="lt2-ok" aria-hidden="true">✓</i>' : '<i class="lt2-t" aria-hidden="true">+</i>'}</button>`; }).join("");
+    return `<section class="lt2-m${actual ? " lt2-hoy tl-hoy" : ""}${enCiclo && i < mesHoy ? " pasado" : ""}" aria-label="${cap(MESES[i])}"><header><b>${MESES[i]}</b>${actual ? "<em>Este mes</em>" : ""}<small>${L.length ? `${L.length} ${L.length === 1 ? "fecha" : "fechas"}` : ""}</small></header>${chips || '<p class="lt2-v">Sin fechas</p>'}</section>`; }).join("");
+  return `<div class="tl-wrap lt2">${cols}</div>
+    <div class="tl-ley"><span><i class="mia"></i>Ya lo tenés</span><span><i></i>Disponible en la tienda</span><span>Tocá una fecha para ir al material</span></div>`;
 }
 document.addEventListener("click", (e) => { const t = e.target.closest("[data-tienda]"); if (t) location.href = "p/" + encodeURIComponent(t.dataset.tienda) + ".html"; });
 
@@ -3172,9 +3152,6 @@ $("#barra").addEventListener("click", (e) => { const b = e.target.closest('[data
   #tools.m6-fija.m6-pegada{border-bottom-color:var(--line);box-shadow:0 10px 18px -16px rgba(0,0,0,.6)}
   #chips{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);padding-right:22px}
   #grid{margin-top:10px}
-  /* línea de tiempo: se desliza en lugar de amontonarse */
-  #cal .tl-wrap{overflow-x:auto;overflow-y:visible;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
-  #cal .tl-wrap::-webkit-scrollbar{display:none}
   #cal .tl{min-width:760px}
   #cal .tl-ley{flex-wrap:wrap;row-gap:4px}
   .m6-desl{display:block;text-align:center;font-size:.75rem;font-weight:800;color:var(--ink-3);margin:2px 0 6px}
@@ -3574,5 +3551,228 @@ try { m8Logros(); m8Iconizar(); m8Saludo(); m8Fechas(); m8Obs.observe(document.b
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poner); else poner();
 })();
 </script>
+<style id="m10-css">
+/* ===== Mi biblioteca 10.0 · encabezado prolijo, portadas de libro, movimiento y Mi fotocopia ===== */
+/* 1 · encabezado, filtros y barra de abajo con fondo sólido (no se ve nada por detrás al bajar) */
+.hdr{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:box-shadow .2s,border-color .2s}
+html.m10-baja .hdr{box-shadow:0 10px 24px -18px rgba(0,0,0,.55);border-bottom-color:transparent}
+.m6-fija{background:var(--bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.m6-fija.m10-pega{box-shadow:0 14px 22px -20px rgba(0,0,0,.6);border-bottom-color:var(--line)!important}
+.navcel{background:color-mix(in srgb,var(--card) 97%,var(--bg))!important}
+/* 2 · fechas del año: una columna por mes, sin íconos encimados */
+.lt2{display:grid;grid-auto-flow:column;grid-auto-columns:212px;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;position:relative}
+.lt2-m{scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.lt2-m header{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.lt2-m header b{font-size:.95rem;font-weight:900;text-transform:capitalize}
+.lt2-m header em{font-style:normal;font-size:.66rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--accent);padding:2px 7px;border-radius:999px}
+.lt2-m header small{margin-left:auto;font-size:.7rem;font-weight:800;color:var(--ink-3)}
+.lt2-m.lt2-hoy{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.lt2-m.pasado{opacity:.62}
+.lt2-m.pasado .lt2-f.pasada{opacity:1}
+.lt2-f{display:grid;grid-template-columns:28px 20px minmax(0,1fr) 20px;align-items:center;gap:6px;width:100%;padding:7px 8px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+.lt2-f:hover{border-color:var(--primary)}
+.lt2-f.mia{border-style:solid;border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:color-mix(in srgb,var(--green) 8%,transparent)}
+.lt2-f.pasada{opacity:.6}
+.lt2-d{font-size:1.05rem;font-weight:900;line-height:1;text-align:center}
+.lt2-ic{font-size:1.05rem;line-height:1;text-align:center}
+.lt2-n{font-size:.78rem;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lt2-ok,.lt2-t{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+.lt2-ok{background:var(--green);color:#fff}
+.lt2-t{border:1.5px solid var(--ink-4);color:var(--ink-3)}
+.lt2-v{margin:auto 0;font-size:.75rem;color:var(--ink-3);text-align:center;padding:10px 0}
+@media (max-width:720px){.lt2{grid-auto-columns:78%;margin:0 -16px;padding:4px 16px 10px;scroll-padding:0 16px;scrollbar-width:none}.lt2::-webkit-scrollbar{display:none}}
+/* 3 · portadas como libros: misma proporción, sombra y una cinta de estado */
+#grid.v-estante .cover,#grid.v-grilla .cover{aspect-ratio:3/4}
+#grid .cover img{object-fit:cover;object-position:top center}
+#grid .cover.m10-apaisada img{object-fit:contain;object-position:center;background:transparent}
+#grid .cover.m10-apaisada{background:color-mix(in srgb,var(--tint,var(--primary)) 22%,var(--bg-2))}
+#grid.v-grilla .cover{border-radius:6px 12px 12px 6px;box-shadow:inset 7px 0 9px -6px rgba(0,0,0,.3),0 12px 22px -14px rgba(0,0,0,.55)}
+#grid .cover .new,#grid .body .usado{display:none!important}
+.m10-cinta{position:absolute;z-index:3;top:10px;right:-3px;padding:4px 9px 4px 10px;border-radius:999px 0 0 999px;font-size:.68rem;font-weight:900;letter-spacing:.02em;color:#fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.5);pointer-events:none;white-space:nowrap}
+.m10-cinta::before{content:"";position:absolute;right:0;bottom:-4px;border-top:4px solid rgba(0,0,0,.35);border-right:3px solid transparent}
+.m10-cinta.nuevo{background:#8B5CF6}.m10-cinta.nov{background:#F97316}.m10-cinta.usado{background:#16A34A}.m10-cinta.sin{background:#2563EB}
+#grid.v-lista .m10-cinta{top:6px;font-size:.6rem;padding:3px 7px}
+/* 4 · movimiento: carga con forma de portada, entrada suave de cada sección y respuesta al tocar */
+#grid .cover:not(.m10-ok)::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);background-size:220% 100%;animation:m10brillo 1.2s linear infinite;pointer-events:none}
+#grid .cover img{opacity:0;transition:opacity .35s ease}
+#grid .cover.m10-ok img{opacity:1}
+@keyframes m10brillo{from{background-position:120% 0}to{background-position:-120% 0}}
+.m10-entra{animation:m10entra .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes m10entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#grid .card{animation:m10entra .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+a,button,.card,.chip{-webkit-tap-highlight-color:transparent}
+.btn:active,.icon-btn:active,.chip:active,.navcel button:active,.lt2-f:active,.m10-fc:active,.fc-g button:active{transform:scale(.96)}
+.btn,.icon-btn,.navcel button{transition:transform .12s ease,filter .12s,background-color .15s,border-color .15s}
+@media (prefers-reduced-motion:reduce){#grid .card,.m10-entra{animation:none}#grid .cover:not(.m10-ok)::after{animation:none}}
+/* 7 · Mi fotocopia */
+.m10-fc{position:fixed;right:16px;bottom:24px;z-index:41;display:none;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:0;background:var(--primary);color:#fff;font:inherit;font-weight:900;font-size:.92rem;box-shadow:0 14px 30px -12px color-mix(in srgb,var(--primary) 70%,#000);cursor:pointer}
+.m10-fc b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#fff;color:var(--primary);display:grid;place-items:center;font-size:.78rem}
+.m10-fc.on{display:flex;animation:m10entra .3s ease}
+@media (max-width:720px){.m10-fc{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:14px}}
+#pgFc{white-space:nowrap}
+.dlg-acts.m10-acts{flex-wrap:wrap;gap:8px}
+.fc-l{display:grid;gap:10px;margin:14px 0;max-height:min(52vh,460px);overflow:auto}
+.fc-g{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.fc-gh{display:flex;align-items:center;gap:8px}
+.fc-gh div{flex:1;min-width:0}
+.fc-gh b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-gh small{font-size:.76rem;color:var(--ink-3);font-weight:700}
+.fc-gh button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:inherit;font:inherit;font-weight:900;cursor:pointer}
+.fc-gh button:disabled{opacity:.35}
+.fc-mi{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.fc-mi img,.fc-mi span{flex:none;width:44px;height:62px;border-radius:4px;background:#fff;object-fit:cover;box-shadow:0 2px 6px -2px rgba(0,0,0,.35)}
+.fc-mi span{display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#334}
+.fc-vacio{text-align:center;padding:18px 8px;color:var(--ink-3)}
+.fc-vacio b{display:block;font-size:2rem;margin-bottom:6px}
+.fc-pie{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fc-pie .muted{margin-right:auto}
+@media (max-width:720px){.fc-l{max-height:38vh}.fc-pie .muted{flex:1 1 100%}.fc-pie .btn{flex:1}}
+.toast{pointer-events:none}
+/* 12 · sin conexión */
+.m10-off{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:9px 14px;border-radius:999px;background:#111827;color:#fff;font-size:.82rem;font-weight:800;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+.m10-off.on{display:flex}
+.m10-off button{font:inherit;font-size:.78rem;font-weight:900;border:0;border-radius:999px;padding:5px 10px;background:#fff;color:#111827;cursor:pointer}
+.of-l{display:grid;gap:8px;margin:14px 0}
+.of-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.of-i div{flex:1;min-width:0}.of-i b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.of-i small{font-size:.74rem;color:var(--ink-3)}
+</style>
+<script id="m10-js">
+// ===== Mi biblioteca 10.0 =====
+// 1 encabezado prolijo · 3 portadas de libro con cinta · 4 movimiento · 7 Mi fotocopia · 12 portadas y descargas sin internet
+(function () {
+  const q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || document).querySelectorAll(s)];
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
+  const guardarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const escH = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- 1 · sombra del encabezado y de los filtros cuando quedan fijos ----------
+  let tick = 0;
+  function alBajar() { tick = 0; document.documentElement.classList.toggle("m10-baja", scrollY > 8); const t = q("#tools.m6-fija"), h = q(".hdr");
+    if (t && h) t.classList.toggle("m10-pega", t.getBoundingClientRect().top <= h.getBoundingClientRect().bottom + 1); }
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(alBajar); }, { passive: true });
+
+  // ---------- 3 y 4 · portadas: cinta de estado, carga suave, apaisadas y tamaño justo ----------
+  function cinta(m) { const arch = m.archivos || [], nov = arch.some((f) => f.actualizado || f.nuevo), nuevo = m.desde && new Date(m.desde).getTime() > Date.now() - 7 * 864e5;
+    if (nov) return ["nov", "Novedades"]; if (nuevo) return ["nuevo", "Nuevo"]; if (m.usado) return ["usado", "✓ Ya lo usé"]; if (arch.length || m.url) return ["sin", "Sin abrir"]; return null; }
+  function portadaLista(img) { const c = img.closest(".cover"); if (!c) return; c.classList.add("m10-ok"); if (img.naturalWidth > img.naturalHeight * 1.08) c.classList.add("m10-apaisada"); }
+  document.addEventListener("load", (e) => { const t = e.target; if (t.tagName === "IMG" && t.closest && t.closest("#grid .cover")) portadaLista(t); }, true);
+  document.addEventListener("error", (e) => { const t = e.target; if (t.tagName === "IMG" && t.closest && t.closest("#grid .cover")) setTimeout(() => { const c = t.closest(".cover"); if (c && (!t.isConnected || !t.naturalWidth)) c.classList.add("m10-ok"); }, 50); }, true);
+  function mejorarGrilla() {
+    const g = q("#grid"); if (!g || typeof materiales === "undefined") return; const lista = g.classList.contains("v-lista"), gestor = typeof modoGestor === "function" && modoGestor();
+    qa(".card", g).forEach((card, i) => {
+      const m = materiales.find((x) => x.id === card.dataset.id), cov = q(".cover", card); if (!m || !cov) return;
+      if (!gestor && !q(".m10-cinta", cov)) { const c = cinta(m); if (c) cov.insertAdjacentHTML("afterbegin", `<span class="m10-cinta ${c[0]}">${c[1]}</span>`); }
+      const img = q("img", cov); if (!img) { cov.classList.add("m10-ok"); return; }
+      if (lista && img.dataset.orig && typeof imgChica === "function" && !img.dataset.m10) { img.dataset.m10 = "1"; img.src = imgChica(img.dataset.orig, 220); }
+      if (i < 4) { img.loading = "eager"; img.setAttribute("fetchpriority", "high"); } img.decoding = "async";
+      if (img.complete && img.naturalWidth) portadaLista(img);
+    });
+  }
+  if (typeof pintar === "function") { const _p = pintar; pintar = function () { const r = _p.apply(this, arguments); try { mejorarGrilla(); } catch (e) { console.warn(e); } return r; }; }
+
+  // ---------- 4 · cada sección entra con un movimiento suave ----------
+  const SECC = ["#vLib", "#cal", "#herr", "#logros", "#extras"];
+  const mo = new MutationObserver((M) => M.forEach((m) => { const el = m.target; if (m.attributeName === "class" && m.oldValue && /\bhide\b/.test(m.oldValue) && !el.classList.contains("hide")) { el.classList.remove("m10-entra"); requestAnimationFrame(() => el.classList.add("m10-entra")); } }));
+  function observar() { SECC.forEach((s) => { const el = q(s); if (el && !el._m10) { el._m10 = 1; mo.observe(el, { attributes: true, attributeFilter: ["class"], attributeOldValue: true }); } }); }
+  observar(); document.addEventListener("animationend", (e) => { if (e.target.classList && e.target.classList.contains("m10-entra")) e.target.classList.remove("m10-entra"); });
+
+  // ---------- 7 · MI FOTOCOPIA: páginas de varios materiales en un solo PDF ----------
+  const FC_K = "cofre-fotocopia"; let FC = leer(FC_K, { items: [], bn: false }); if (!Array.isArray(FC.items)) FC = { items: [], bn: false };
+  const fcGuardar = () => { guardarLS(FC_K, FC); fcChip(); };
+  const fcPaginas = () => FC.items.reduce((a, it) => a + it.paginas.length, 0);
+  const chip = document.createElement("button"); chip.type = "button"; chip.className = "m10-fc"; chip.id = "fcChip"; chip.setAttribute("aria-label", "Abrir Mi fotocopia"); document.body.appendChild(chip);
+  function fcChip() { const n = fcPaginas(), enLib = q("#vLib") && !q("#vLib").classList.contains("hide"); chip.innerHTML = `🖨️ Mi fotocopia <b>${n}</b>`; chip.classList.toggle("on", !!n && enLib); }
+  // en "Elegí qué imprimir": botón para sumar la selección
+  const acts = q("#dlgPag .dlg-acts"); if (acts && !q("#pgFc")) { acts.classList.add("m10-acts"); q("#pgOk").insertAdjacentHTML("beforebegin", '<button class="btn btn-soft" id="pgFc" type="button" disabled title="Juntá páginas de distintos materiales y bajalas en un solo PDF">🖨️ Sumar a Mi fotocopia</button>'); }
+  if (typeof contarSel === "function") { const _c = contarSel; contarSel = function () { const r = _c.apply(this, arguments); const b = q("#pgFc"), n = typeof selector !== "undefined" && selector ? selector.sel.size : 0; if (b) b.disabled = !n; return r; }; }
+  function miniDe(i) { const c = q(`#pgGrid canvas[data-c="${i}"]`); if (!c || !c.classList.contains("ok")) return ""; try { const k = document.createElement("canvas"), w = 66, h = Math.round(c.height * w / c.width); k.width = w; k.height = h; k.getContext("2d").drawImage(c, 0, 0, w, h); return k.toDataURL("image/jpeg", 0.62); } catch (e) { return ""; } }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#pgFc"); if (!b || typeof selector === "undefined" || !selector) return;
+    const idx = [...selector.sel].sort((a, z) => a - z); if (!idx.length) return; const m = materiales.find((x) => x.id === selector.material) || { nombre: selector.material };
+    let it = FC.items.find((x) => x.material === selector.material && x.archivo === selector.archivo);
+    if (!it) { it = { material: selector.material, archivo: selector.archivo, nombre: m.nombre, paginas: [], mini: {} }; FC.items.push(it); }
+    idx.forEach((i) => { if (!it.paginas.includes(i)) it.paginas.push(i); if (!it.mini[i]) { const u = miniDe(i); if (u) it.mini[i] = u; } }); it.paginas.sort((a, z) => a - z);
+    const mk = Object.keys(it.mini); if (mk.length > 24) mk.slice(24).forEach((k) => delete it.mini[k]);
+    fcGuardar(); q("#dlgPag").close(); toast(`✓ Sumaste ${idx.length} ${idx.length === 1 ? "página" : "páginas"} a Mi fotocopia (${fcPaginas()} en total)`); if (typeof vibrar === "function") try { vibrar(); } catch (er) {} });
+  // diálogo
+  const dlg = document.createElement("dialog"); dlg.className = "dlg dlg-wide"; dlg.id = "dlgFc"; dlg.setAttribute("aria-labelledby", "fcTit"); document.body.appendChild(dlg);
+  function fcPintar() {
+    const n = fcPaginas(), L = FC.items;
+    dlg.innerHTML = `<div class="dlg-in"><div class="pg-head"><div><h2 id="fcTit">🖨️ Mi fotocopia</h2><p class="sub">Páginas de distintos materiales, juntas en un solo PDF listo para imprimir.</p></div><button class="icon-btn" type="button" data-fc="x" aria-label="Cerrar">✕</button></div>
+      ${L.length ? `<div class="fc-l">${L.map((it, i) => `<div class="fc-g"><div class="fc-gh"><div><b>${escH(it.nombre)}</b><small>${it.paginas.length} ${it.paginas.length === 1 ? "página" : "páginas"} · ${escH(typeof rangoTexto === "function" ? "págs. " + rangoTexto(it.paginas) : "")}</small></div>
+          <button type="button" data-fc="sube" data-i="${i}" aria-label="Subir" ${i ? "" : "disabled"}>↑</button><button type="button" data-fc="baja" data-i="${i}" aria-label="Bajar" ${i < L.length - 1 ? "" : "disabled"}>↓</button><button type="button" data-fc="quita" data-i="${i}" aria-label="Quitar">✕</button></div>
+          <div class="fc-mi">${it.paginas.slice(0, 24).map((p) => (it.mini && it.mini[p] ? `<img src="${it.mini[p]}" alt="Página ${p + 1}" title="Página ${p + 1}">` : `<span>${p + 1}</span>`)).join("")}</div></div>`).join("")}</div>
+        <label class="chk bn-op"><input type="checkbox" data-fc="bn" ${FC.bn ? "checked" : ""} /> <span><b>🖨 Blanco y negro para fotocopia.</b> Cuida que los colores claros no se pierdan y el archivo queda más liviano.</span></label>
+        <div class="dlg-acts fc-pie"><span class="muted">${n} ${n === 1 ? "página" : "páginas"} de ${L.length} ${L.length === 1 ? "material" : "materiales"} · con tu nombre y tu contraseña</span><button class="btn btn-ghost" type="button" data-fc="vaciar">Vaciar</button><button class="btn btn-primary" type="button" data-fc="bajar">⬇ Descargar mi fotocopia</button></div>`
+      : `<div class="fc-vacio"><b>🖨️</b>Todavía no sumaste páginas.<br>Abrí un material, tocá <b>🖨</b> al lado del archivo, elegí las páginas y tocá <b>“Sumar a Mi fotocopia”</b>.</div><div class="dlg-acts"><button class="btn btn-primary" type="button" data-fc="x">Entendido</button></div>`}</div>`;
+  }
+  function fcAbrir() { fcPintar(); if (!dlg.open) dlg.showModal(); }
+  chip.addEventListener("click", fcAbrir);
+  dlg.addEventListener("click", async (e) => { const b = e.target.closest("[data-fc]"); if (!b) { if (e.target === dlg) dlg.close(); return; } const a = b.dataset.fc, i = +b.dataset.i;
+    if (a === "x") return dlg.close(); if (a === "bn") { FC.bn = b.checked; return fcGuardar(); }
+    if (a === "sube" || a === "baja") { const j = a === "sube" ? i - 1 : i + 1; [FC.items[i], FC.items[j]] = [FC.items[j], FC.items[i]]; fcGuardar(); return fcPintar(); }
+    if (a === "quita") { FC.items.splice(i, 1); fcGuardar(); return fcPintar(); }
+    if (a === "vaciar") { FC.items = []; fcGuardar(); return fcPintar(); }
+    if (a === "bajar") return fcDescargar(b); });
+  async function fcDescargar(b) {
+    if (!FC.items.length) return; const items = FC.items.filter((it) => materiales.some((m) => m.id === it.material)); if (!items.length) { toast("Esos materiales ya no están en tu biblioteca."); return; }
+    const tamTot = items.reduce((a, it) => { const m = materiales.find((x) => x.id === it.material), f = m && (m.archivos || []).find((x) => x.nombre === it.archivo); return a + ((f && f.tam) || 0); }, 0);
+    if (typeof confirmarDatos === "function" && !(await confirmarDatos(tamTot))) return;
+    const st = estadoBoton(b); b.disabled = true; st.set("Preparando…");
+    try {
+      const libs = Promise.all([cargarScript(libPdf()), cargarScript(LIBS.qr)]), partes = [];
+      for (let i = 0; i < items.length; i++) { const it = items[i]; armando(true, `Buscando “${it.nombre}” (${i + 1} de ${items.length})`);
+        const r = await obtener(it.material, it.archivo, (t, p) => st.set(`${i + 1}/${items.length} · ${t}`, p)); if (!r.bytes) throw new Error(`“${it.nombre}” no se puede sumar a una fotocopia.`); partes.push({ it, r }); }
+      await libs; const { PDFDocument } = window.PDFLib, out = await PDFDocument.create(), clave = CLAVE_PDF.activa ? await miClave() : "", tapa = textoTapa(tapaGuardada()), cods = [];
+      for (let i = 0; i < partes.length; i++) { const { it, r } = partes[i]; let bytes = r.bytes, pags = it.paginas.length ? it.paginas : null;
+        if (FC.bn) { armando(true, `Pasando “${it.nombre}” a blanco y negro`); bytes = await convertirBN(r.bytes, pags, (k, n) => st.set(`Blanco y negro ${k}/${n}`, k / n)); }
+        armando(true, `Imprimiendo tu nombre en “${it.nombre}”`); st.set(`Personalizando ${i + 1}/${partes.length}`, (i + 1) / partes.length);
+        const per = await personalizar(bytes, r.licencia, FC.bn ? { clave: "", tapa: pags && pags[0] !== 0 ? "" : tapa } : { clave: "", tapa, paginas: pags });
+        const d = await PDFDocument.load(per); (await out.copyPages(d, d.getPageIndices())).forEach((p) => out.addPage(p)); if (r.licencia && r.licencia.codigo) cods.push(r.licencia.codigo); }
+      out.setTitle("Mi fotocopia · Cofre Didáctico"); out.setAuthor("Cofre Didáctico"); out.setCreator("Mi biblioteca · Cofre Didáctico"); out.setSubject(`Licencias ${cods.join(", ")}`);
+      if (CLAVE_PDF.activa && clave && typeof out.encrypt === "function") out.encrypt({ userPassword: CLAVE_PDF.modo === "abrir" ? clave : "", ownerPassword: claveAzar(), algorithm: "AES-128", permissions: { printing: "highResolution", modifying: false, copying: true, annotating: true, fillingForms: true, contentAccessibility: true, documentAssembly: false } });
+      const final = await out.save({ useObjectStreams: false }), n = out.getPageCount();
+      guardar(final, `Mi fotocopia - Cofre Didactico (${n} paginas)${FC.bn ? " B-N" : ""}.pdf`); armando(false); dlg.close();
+      toast(clave && CLAVE_PDF.modo === "abrir" ? `Tu fotocopia está lista ✓ Para abrirla, tu contraseña es ${clave}` : "Tu fotocopia está lista ✓");
+      if (clave && CLAVE_PDF.modo === "abrir" && store.get(CLAVE_VISTO) !== clave) setTimeout(() => tutorialClave(clave, true), 900);
+      try { festejo(); } catch (er) {} if (!window.__esAdmin) { items.forEach((it) => { sumarSemana(it.material); marcarDescargado(it.material, it.archivo); }); pintar(); }
+    } catch (err) { console.warn(err); if (err.limite) abrirLimite(err.material || items[0].material, err.limite, () => fcDescargar(b)); else toast(err.message || "No se pudo armar la fotocopia."); }
+    finally { st.fin(); armando(false); }
+  }
+
+  // ---------- 12 · descargas guardadas en este dispositivo (para abrirlas sin internet) ----------
+  const OF_MAX = 6, OF_BYTES = 160 * 1024 * 1024;
+  const ofDB = () => new Promise((ok, no) => { try { const r = indexedDB.open("cofre-sin-internet", 1); r.onupgradeneeded = () => r.result.createObjectStore("pdf", { keyPath: "nombre" }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
+  async function ofLista() { try { const db = await ofDB(); return await new Promise((ok) => { const r = db.transaction("pdf").objectStore("pdf").getAll(); r.onsuccess = () => ok((r.result || []).sort((a, z) => z.fecha - a.fecha)); r.onerror = () => ok([]); }); } catch (e) { return []; } }
+  async function ofGuardar(datos, nombre) { try { const blob = datos instanceof Blob ? datos : new Blob([datos], { type: "application/pdf" }); if (blob.size > 60 * 1024 * 1024) return;
+      const db = await ofDB(), L = await ofLista(); const tx = db.transaction("pdf", "readwrite"), s = tx.objectStore("pdf"); s.put({ nombre, fecha: Date.now(), tam: blob.size, blob });
+      let tot = blob.size, k = 1; L.filter((x) => x.nombre !== nombre).forEach((x) => { if (k >= OF_MAX || tot + x.tam > OF_BYTES) s.delete(x.nombre); else { k++; tot += x.tam; } }); } catch (e) {} }
+  if (typeof guardar === "function") { const _g = guardar; guardar = function (datos, nombre, tipo) { const r = _g.apply(this, arguments); if (!tipo || tipo === "application/pdf") ofGuardar(datos, nombre); return r; }; }
+  const of = document.createElement("dialog"); of.className = "dlg"; of.id = "dlgOff"; document.body.appendChild(of);
+  async function ofAbrir() { const L = await ofLista(), mb = (b) => (b / 1048576).toFixed(1).replace(".", ",") + " MB";
+    of.innerHTML = `<div class="dlg-in"><div class="pg-head"><div><h2>📥 En este dispositivo</h2><p class="sub">Tus últimas descargas quedan guardadas acá: las abrís aunque no haya internet en la escuela.</p></div><button class="icon-btn" type="button" data-of="x" aria-label="Cerrar">✕</button></div>
+      ${L.length ? `<div class="of-l">${L.map((x, i) => `<div class="of-i"><span aria-hidden="true">📄</span><div><b>${escH(x.nombre)}</b><small>${escH(new Date(x.fecha).toLocaleDateString("es-AR", { day: "numeric", month: "short" }))} · ${mb(x.tam)}</small></div><button class="btn btn-soft btn-sm" type="button" data-of="abrir" data-i="${i}">Abrir</button></div>`).join("")}</div><p class="muted" style="font-size:.78rem">Se guardan las últimas ${OF_MAX}. Siguen pidiendo tu contraseña, como siempre.</p>`
+        : `<div class="fc-vacio"><b>📥</b>Todavía no descargaste nada en este dispositivo.<br>Cuando descargues un material, va a quedar guardado acá.</div>`}
+      <div class="dlg-acts"><button class="btn btn-primary" type="button" data-of="x">Listo</button></div></div>`;
+    of._L = L; if (!of.open) of.showModal(); }
+  of.addEventListener("click", (e) => { const b = e.target.closest("[data-of]"); if (!b) { if (e.target === of) of.close(); return; } if (b.dataset.of === "x") return of.close();
+    const x = of._L && of._L[+b.dataset.i]; if (x) { const u = URL.createObjectURL(x.blob), a = document.createElement("a"); a.href = u; a.download = x.nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60e3); } });
+  const off = document.createElement("div"); off.className = "m10-off"; off.setAttribute("role", "status"); off.innerHTML = '<span>📡 Sin internet</span><button type="button">Ver mis descargas</button>'; document.body.appendChild(off);
+  off.querySelector("button").addEventListener("click", ofAbrir);
+  const red = () => off.classList.toggle("on", navigator.onLine === false); addEventListener("online", red); addEventListener("offline", red); red();
+  // atajos en el menú ☰
+  document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest(".m4-menu")) return; setTimeout(() => { const c = q("#m4Cuerpo"), ref = c && (q('[data-m4="logros"]', c) || q('[data-m4="tema"]', c)); if (!c || !ref || q("[data-m10]", c)) return;
+    const it = (a, ic, t, s) => `<button type="button" class="m4-it" data-m10="${a}"><span class="m4-ic" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+    const ic = (k, e) => (typeof m8svg === "function" ? m8svg(k) : e);
+    ref.insertAdjacentHTML("afterend", it("fotocopia", ic("printer", "🖨️"), "Mi fotocopia", fcPaginas() ? `${fcPaginas()} páginas listas para bajar juntas` : "Juntá páginas de varios materiales") + it("offline", ic("download", "📥"), "En este dispositivo", "Tus descargas, también sin internet")); }, 0); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-m10]"); if (!b) return; const v = q(".m4-velo"); if (v) v.click(); setTimeout(b.dataset.m10 === "fotocopia" ? fcAbrir : ofAbrir, 260); });
+
+  // ---------- arranque ----------
+  if (typeof mostrar === "function") { const _m = mostrar; mostrar = function () { const r = _m.apply(this, arguments); try { observar(); fcChip(); mejorarGrilla(); } catch (e) {} return r; }; }
+  if (typeof libTab === "function") { const _t = libTab; libTab = function () { const r = _t.apply(this, arguments); try { fcChip(); } catch (e) {} return r; }; }
+  fcChip(); alBajar(); try { mejorarGrilla(); } catch (e) {}
+  window.m10 = { fcAbrir, ofAbrir, FC: () => FC };
+})();
+</script>
+
 </body>
 </html>
