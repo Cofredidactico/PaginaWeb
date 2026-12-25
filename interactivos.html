@@ -288,7 +288,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em;l
   .tabs-i{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;padding-right:16px;scrollbar-width:none;}
   .tab-i{flex:0 0 auto;padding:10px 14px;font-size:.93rem;min-height:48px;}
   .barra-i select{flex:1 1 130px;}
-  .tema-i{grid-template-columns:1fr;}.tema-i-img{min-height:0;height:150px;}.tema-i-bd{padding:16px;}
+  .tema-i{grid-template-columns:1fr;}.tema-i-img{min-height:0;height:150px;}.tema-i-img.ap{height:auto;aspect-ratio:1200/630;}.tema-i-bd{padding:16px;}
   .jts{grid-template-columns:1fr 1fr;}.jt{padding:8px 9px;font-size:.84rem;gap:7px;}
   .bloque-hd h3{font-size:1.2rem;}.bloque-i{margin-bottom:32px;}
 }
@@ -1036,7 +1036,7 @@ function tJuego(t,j){
 }
 function tTema(t){
   const ab = _v.abiertos[t.id] || _v.q, L = ab ? t.juegos : t.juegos.slice(0,8), mixto = t.juegos.some(j => accI(t, j.a) !== 'codigo'), p = t.prot && promoI(t);
-  return `<article class="tema-i" style="${fondo(t)}"><div class="tema-i-img">${t.img ? `<img src="${h(imgOpt(t.img,500))}" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='${h(_imgAbs(urlOk(t.img)))}'">` : ''}</div><div class="tema-i-bd"><h4>${h(t.tema)}</h4><p>${[t.f, NIVELES[t.ciclo] ? NIVELES[t.ciclo].replace(/^\S+\s/,'') : '', t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'), p ? 'todo gratis hasta el ' + fechaI(p) : !t.prot ? 'todo gratis' : ''].filter(Boolean).map(h).join(', ')}</p>
+  return `<article class="tema-i" style="${fondo(t)}"><div class="tema-i-img${t.gimg ? ' ap' : ''}">${(t.gimg||t.img) ? `${t.gimg ? `<picture><source media="(max-width:700px)" srcset="${h(imgOpt(String(t.gimg).replace(/tapa\.jpg$/,'og.jpg'),800))}">` : ''}<img src="${h(imgOpt(t.gimg||t.img,500))}" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};if(this.previousElementSibling)this.previousElementSibling.remove();this.src='${h(_imgAbs(urlOk(t.gimg||t.img)))}'">${t.gimg ? '</picture>' : ''}` : ''}</div><div class="tema-i-bd"><h4>${h(t.tema)}</h4><p>${[t.f, NIVELES[t.ciclo] ? NIVELES[t.ciclo].replace(/^\S+\s/,'') : '', t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'), p ? 'todo gratis hasta el ' + fechaI(p) : !t.prot ? 'todo gratis' : ''].filter(Boolean).map(h).join(', ')}</p>
     <div class="jts">${L.map(j => `<a class="jt" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><i aria-hidden="true">${h(j.ic)}</i><span>${h(j.n)}${t.prot && !promoI(t) && mixto ? { libre:'<em>Gratis</em>', correo:'<em>Con tu correo</em>', codigo:'' }[accI(t, j.a)] : ''}</span></a>`).join('')}</div>
     <div class="tema-i-pie">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">🗺️ Jugar el recorrido</a>` : ''}${t.juegos.length > 8 && !_v.q ? `<button type="button" data-abre="${h(t.id)}">${ab ? 'Ver menos' : 'Ver los ' + t.juegos.length}</button>` : ''}${t.pp ? `<a href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? compra(t).replace('class="cua" ','') : ''}</div></div></article>`;
 }
