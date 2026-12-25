@@ -1951,6 +1951,33 @@ body.in-detail .m8-regalo{display:none}
 /* "Esta semana" ya está en la fila "Para esta semana": se evita el salto de la página y la repetición */
 #semana{display:none!important}
 </style><!--/PRO-HEAD-->
+<script>
+/* «Probalo gratis»: si el material tiene un pasapalabra o juegos publicados, se muestran en su ficha.
+   Lee plataformas/catalogo.json, que el panel actualiza solo en cada publicación. Si no hay nada para ese material, no aparece nada. */
+window.CofreProbalo=(function(){
+  var pedido=null, css='.cpb{--a:#7B61FF;--b:#2196F3;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 22px;padding:14px;border-radius:18px;border:1.5px solid var(--a);border-color:color-mix(in srgb,var(--a) 55%,transparent);background:color-mix(in srgb,var(--a) 12%,transparent);color:inherit;text-align:left}.cpb.sin{grid-template-columns:minmax(0,1fr)}.cpb-i{display:block;width:92px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b))}.cpb-i img{width:100%;height:100%;object-fit:cover;display:block}.cpb h3{font-size:1.06rem;line-height:1.25;margin:0 0 4px;font-weight:800;color:inherit}.cpb p{margin:0 0 11px;font-size:.92rem;line-height:1.45;opacity:.86;color:inherit}.cpb-b{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.cpb-b a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:.96rem;text-decoration:none;color:inherit}.cpb-b a.go{background:#6A4DF5;color:#fff;border-radius:13px;padding:0 18px}.cpb-b a.go:hover{background:#5a3de6}.cpb-b a:not(.go){text-decoration:underline;text-underline-offset:3px}.cpb a:focus-visible{outline:3px solid #6A4DF5;outline-offset:3px;border-radius:13px}@media(max-width:420px){.cpb{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px}.cpb-i{width:72px}.cpb-b a.go{width:100%;justify-content:center}}';
+  var hoy=function(){ return window.__cdHoy||Date.now(); }, dia=function(d,h){ return Date.parse(d+'T'+(h||'00:00:00')+'-03:00'); };
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function url(u){ return /^https:\/\//i.test(u||'')?u:''; }
+  function traer(base){ if(!pedido) pedido=fetch(base+'plataformas/catalogo.json?v='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); return pedido; }
+  function acceso(t,a){ var g=t.gratis; if(!t.prot||(g&&g.h&&hoy()<=dia(g.h,'23:59:59')&&(!g.d||hoy()>=dia(g.d)))) return 'libre'; return a||'codigo'; }
+  function igual(a,b){ var n=function(u){ return String(u||'').split(/[?#]/)[0].replace(/\/+$/,'').toLowerCase(); }; return !!a&&!!b&&n(a)===n(b); }
+  function tarjeta(t,p){
+    var J=(t.juegos||[]).filter(function(j){ return url(j.u); }), pp=url(t.pp), hub=url(t.hub), aP=pp?acceso(t,t.ppa):'', libres=J.filter(function(j){ return acceso(t,j.a)!=='codigo'; }), nom=t.tema||t.t, tit, txt, u, btn, otro='';
+    var jj=J.length?J.length+(J.length===1?' juego':' juegos'):'';
+    if(pp&&aP!=='codigo'){ u=pp; tit='Probalo gratis: el pasapalabra de '+nom; txt=aP==='correo'?'Dejás tu correo y jugás. Sirve para conocer el tema antes de llevarte el material.':'Un rosco de la A a la Z para jugar en pantalla, sin instalar nada.'; btn='▶ Jugar gratis'; if(hub&&jj) otro='<a href="'+esc(hub)+'" data-j="hub">Ver '+(J.length===1?'el juego':'los '+jj)+'</a>'; }
+    else if(libres.length){ u=hub||url(libres[0].u); tit='Probalo gratis: juegos de '+nom; txt=libres.length===J.length?jj+' para jugar en pantalla, sin instalar nada.':(libres.length===1?'Un juego':libres.length+' juegos')+' gratis de '+J.length+'. El resto se abre con el código del cuadernillo.'; btn='▶ Jugar gratis'; }
+    else if(t.pr&&(pp||hub)){ u=pp||hub; tit='Probá una parte gratis'; txt='Este material viene con '+(pp&&jj?'pasapalabra y '+jj:pp?'un pasapalabra':jj)+' para jugar en pantalla. Se completa con el código del cuadernillo.'; btn='▶ Probar'; }
+    else return '';
+    var im=url(t.img), c=t.col||[], ok=function(x){ return /^#[0-9a-f]{3,8}$/i.test(x||''); };
+    return '<section class="cpb'+(im?'':' sin')+'"'+(ok(c[0])?' style="--a:'+c[0]+';--b:'+(ok(c[1])?c[1]:c[0])+'"':'')+' aria-label="Juegos de este material">'+(im?'<a class="cpb-i" href="'+esc(u)+'" data-j="img" tabindex="-1" aria-hidden="true"><img src="'+esc(im)+'" alt="" loading="lazy" onerror="this.parentNode.parentNode.classList.add(\'sin\');this.parentNode.remove()"></a>':'')+'<div><h3>'+esc(tit)+'</h3><p>'+esc(txt)+'</p><div class="cpb-b"><a class="go" href="'+esc(u)+'" data-j="jugar">'+btn+'</a>'+otro+'</div></div></section>';
+  }
+  return function(z,p,base){ if(!z||!p) return; traer(base||'').then(function(cat){ if(!cat||!Array.isArray(cat.temas)||!z.isConnected) return;
+      var h=cat.temas.filter(function(t){ return (t.prod?t.prod===p.id:igual(t.tienda,p.link)||igual(t.tienda,p.linkHotmart))&&(!t.desde||hoy()>=dia(t.desde)); }).slice(0,2).map(function(t){ return tarjeta(t,p); }).join(''); if(!h) return;
+      if(!document.getElementById('cpb-css')){ var s=document.createElement('style'); s.id='cpb-css'; s.textContent=css; document.head.appendChild(s); } z.innerHTML=h;
+      z.addEventListener('click',function(e){ var a=e.target.closest('a[data-j]'); if(a&&window.umami) umami.track('producto-probar-juego',{id:p.id,boton:a.dataset.j}); }); }); };
+})();
+</script>
 </head>
 <body>
 
@@ -3482,7 +3509,7 @@ function renderDetalle(p){
               <div class="testi-author">
                 <span class="testi-name">${t.nombre||'Docente'}</span>
                 ${t.ciudad ? `<span class="testi-city">· ${t.ciudad}</span>` : ''}
-                <span class="testi-verified">✓ Verificada</span>
+                ${t.origen && t.origen !== 'biblioteca' && !t.verificada ? '' : '<span class="testi-verified">✓ Verificada</span>'}
               </div>
             </div>
           </div>`).join('')}
@@ -3541,6 +3568,9 @@ function renderDetalle(p){
         <button class="btn btn-ghost btn-lg btn-placa" data-id="${p.id}" onclick="abrirPlaca(this.dataset.id)" data-umami-event="placa-abrir" data-umami-event-id="${p.id}">📲 Crear placa para Instagram</button>
       </div>
 
+      <!-- Juegos publicados de este material -->
+      <div id="detail-juegos"></div>
+
       <!-- Sellos de confianza (#18) -->
       <div class="trust">
         <span>⚡ <b>Descarga inmediata</b></span>
@@ -3553,6 +3583,8 @@ function renderDetalle(p){
       ${testHtmlNew}
     </div>
   `;
+  // «Probalo gratis»: solo si hay un pasapalabra o juegos publicados de este material
+  if (window.CofreProbalo) window.CofreProbalo($('#detail-juegos'), p, '');
   // Combos sugeridos: full-width debajo de la ficha
   const detail = $('#detail-content');
   if (relHtml){

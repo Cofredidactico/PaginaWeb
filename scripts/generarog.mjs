@@ -8,6 +8,7 @@
 */
 import fs from 'fs';
 import path from 'path';
+import { execSync } from 'child_process';
 
 const BASE = 'https://cofredidactico.com.ar/';
 const ROOT = path.resolve(process.cwd());
@@ -35,6 +36,33 @@ const productos = (data.productos || []).filter(p => p && p.id && p.activo);
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 for (const f of fs.readdirSync(OUT_DIR)) { if (f.endsWith('.html')) fs.unlinkSync(path.join(OUT_DIR, f)); }
+
+// «Probalo gratis»: la página lee sola el catálogo de juegos publicados
+const PROBALO = `/* «Probalo gratis»: si el material tiene un pasapalabra o juegos publicados, se muestran en su ficha.
+   Lee plataformas/catalogo.json, que el panel actualiza solo en cada publicación. Si no hay nada para ese material, no aparece nada. */
+window.CofreProbalo=(function(){
+  var pedido=null, css='.cpb{--a:#7B61FF;--b:#2196F3;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 22px;padding:14px;border-radius:18px;border:1.5px solid var(--a);border-color:color-mix(in srgb,var(--a) 55%,transparent);background:color-mix(in srgb,var(--a) 12%,transparent);color:inherit;text-align:left}.cpb.sin{grid-template-columns:minmax(0,1fr)}.cpb-i{display:block;width:92px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b))}.cpb-i img{width:100%;height:100%;object-fit:cover;display:block}.cpb h3{font-size:1.06rem;line-height:1.25;margin:0 0 4px;font-weight:800;color:inherit}.cpb p{margin:0 0 11px;font-size:.92rem;line-height:1.45;opacity:.86;color:inherit}.cpb-b{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.cpb-b a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:.96rem;text-decoration:none;color:inherit}.cpb-b a.go{background:#6A4DF5;color:#fff;border-radius:13px;padding:0 18px}.cpb-b a.go:hover{background:#5a3de6}.cpb-b a:not(.go){text-decoration:underline;text-underline-offset:3px}.cpb a:focus-visible{outline:3px solid #6A4DF5;outline-offset:3px;border-radius:13px}@media(max-width:420px){.cpb{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px}.cpb-i{width:72px}.cpb-b a.go{width:100%;justify-content:center}}';
+  var hoy=function(){ return window.__cdHoy||Date.now(); }, dia=function(d,h){ return Date.parse(d+'T'+(h||'00:00:00')+'-03:00'); };
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function url(u){ return /^https:\\/\\//i.test(u||'')?u:''; }
+  function traer(base){ if(!pedido) pedido=fetch(base+'plataformas/catalogo.json?v='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); return pedido; }
+  function acceso(t,a){ var g=t.gratis; if(!t.prot||(g&&g.h&&hoy()<=dia(g.h,'23:59:59')&&(!g.d||hoy()>=dia(g.d)))) return 'libre'; return a||'codigo'; }
+  function igual(a,b){ var n=function(u){ return String(u||'').split(/[?#]/)[0].replace(/\\/+$/,'').toLowerCase(); }; return !!a&&!!b&&n(a)===n(b); }
+  function tarjeta(t,p){
+    var J=(t.juegos||[]).filter(function(j){ return url(j.u); }), pp=url(t.pp), hub=url(t.hub), aP=pp?acceso(t,t.ppa):'', libres=J.filter(function(j){ return acceso(t,j.a)!=='codigo'; }), nom=t.tema||t.t, tit, txt, u, btn, otro='';
+    var jj=J.length?J.length+(J.length===1?' juego':' juegos'):'';
+    if(pp&&aP!=='codigo'){ u=pp; tit='Probalo gratis: el pasapalabra de '+nom; txt=aP==='correo'?'Dejás tu correo y jugás. Sirve para conocer el tema antes de llevarte el material.':'Un rosco de la A a la Z para jugar en pantalla, sin instalar nada.'; btn='▶ Jugar gratis'; if(hub&&jj) otro='<a href="'+esc(hub)+'" data-j="hub">Ver '+(J.length===1?'el juego':'los '+jj)+'</a>'; }
+    else if(libres.length){ u=hub||url(libres[0].u); tit='Probalo gratis: juegos de '+nom; txt=libres.length===J.length?jj+' para jugar en pantalla, sin instalar nada.':(libres.length===1?'Un juego':libres.length+' juegos')+' gratis de '+J.length+'. El resto se abre con el código del cuadernillo.'; btn='▶ Jugar gratis'; }
+    else if(t.pr&&(pp||hub)){ u=pp||hub; tit='Probá una parte gratis'; txt='Este material viene con '+(pp&&jj?'pasapalabra y '+jj:pp?'un pasapalabra':jj)+' para jugar en pantalla. Se completa con el código del cuadernillo.'; btn='▶ Probar'; }
+    else return '';
+    var im=url(t.img), c=t.col||[], ok=function(x){ return /^#[0-9a-f]{3,8}$/i.test(x||''); };
+    return '<section class="cpb'+(im?'':' sin')+'"'+(ok(c[0])?' style="--a:'+c[0]+';--b:'+(ok(c[1])?c[1]:c[0])+'"':'')+' aria-label="Juegos de este material">'+(im?'<a class="cpb-i" href="'+esc(u)+'" data-j="img" tabindex="-1" aria-hidden="true"><img src="'+esc(im)+'" alt="" loading="lazy" onerror="this.parentNode.parentNode.classList.add(\\'sin\\');this.parentNode.remove()"></a>':'')+'<div><h3>'+esc(tit)+'</h3><p>'+esc(txt)+'</p><div class="cpb-b"><a class="go" href="'+esc(u)+'" data-j="jugar">'+btn+'</a>'+otro+'</div></div></section>';
+  }
+  return function(z,p,base){ if(!z||!p) return; traer(base||'').then(function(cat){ if(!cat||!Array.isArray(cat.temas)||!z.isConnected) return;
+      var h=cat.temas.filter(function(t){ return (t.prod?t.prod===p.id:igual(t.tienda,p.link)||igual(t.tienda,p.linkHotmart))&&(!t.desde||hoy()>=dia(t.desde)); }).slice(0,2).map(function(t){ return tarjeta(t,p); }).join(''); if(!h) return;
+      if(!document.getElementById('cpb-css')){ var s=document.createElement('style'); s.id='cpb-css'; s.textContent=css; document.head.appendChild(s); } z.innerHTML=h;
+      z.addEventListener('click',function(e){ var a=e.target.closest('a[data-j]'); if(a&&window.umami) umami.track('producto-probar-juego',{id:p.id,boton:a.dataset.j}); }); }); };
+})();`;
 
 const HOY = new Date().toISOString().slice(0,10);
 let n = 0;
@@ -113,7 +141,7 @@ for (const p of productos) {
     ${fotos.length > 1 ? `<div class="gal-n" aria-hidden="true"><span id="galN">1</span> / ${fotos.length}</div><div class="gal-th">${fotos.map((f, k) => `<a href="#f${k + 1}" data-k="${k}" class="${k ? '' : 'on'}" aria-label="Ver página ${k + 1}"><img src="${esc(imgOpt(f, 140))}" alt="" width="56" height="70" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}</div>`;
   const incluyeHtml = lista.length ? `<section class="blk"><h2>¿Qué incluye?</h2><ul class="inc">${lista.map(t => `<li>${ic('check')}<span>${esc(t)}</span></li>`).join('')}</ul></section>` : '';
   const largaHtml = parrafos.length ? `<section class="blk"><h2>Sobre este material</h2>${parrafos.length > 2 ? `<details class="mas"><summary><p>${esc(parrafos[0])}</p><span class="vm">Ver más</span></summary>${parrafos.slice(1).map(t => `<p>${esc(t)}</p>`).join('')}</details>` : parrafos.map(t => `<p>${esc(t)}</p>`).join('')}</section>` : (!lista.length && p.descripcionLarga ? `<section class="blk"><h2>Sobre este material</h2><p>${esc(p.descripcionLarga)}</p></section>` : '');
-  const testsHtml = tests.length ? `<section class="blk"><h2>Lo que dicen las seños</h2><div class="tests">${tests.slice(0, 4).map(t => `<blockquote>${Number(t.estrellas) ? `<div class="est">${Array.from({ length: 5 }, (_, k) => ic('star', k < Number(t.estrellas) ? 'llena' : '')).join('')}</div>` : ''}<p>“${esc(t.texto || t)}”</p>${t.nombre ? `<cite>— ${esc(t.nombre)}</cite>` : ''}</blockquote>`).join('')}</div></section>` : '';
+  const testsHtml = tests.length ? `<section class="blk"><h2>Lo que dicen las seños</h2><div class="tests">${tests.slice(0, 4).map(t => `<blockquote>${Number(t.estrellas) ? `<div class="est">${Array.from({ length: 5 }, (_, k) => ic('star', k < Number(t.estrellas) ? 'llena' : '')).join('')}</div>` : ''}<p>“${esc(t.texto || t)}”</p>${t.nombre || t.ciudad ? `<cite>— ${esc([t.nombre || 'Docente', t.ciudad].filter(Boolean).join(', '))}</cite>` : ''}</blockquote>`).join('')}</div></section>` : '';
   // "Completá con…": misma fecha/mes o misma temática
   const mismaEpoca = (o) => (o.meses || []).some(m => (p.meses || []).includes(m));
   const rel = productos.filter(o => o.id !== p.id).map(o => ({ o, s: (mismaEpoca(o) ? 3 : 0) + (o.tematica === p.tematica ? 1 : 0) + (o.acceso === 'gratis' ? -1 : 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 4).map(x => x.o);
@@ -250,6 +278,7 @@ for (const p of productos) {
       ${meta.length ? `<div class="meta">${meta.map(([k, t]) => `<span>${ic(k)}${t}</span>`).join('')}</div>` : ''}
       ${precioHtml}
       <a class="btn buy" id="cta" href="${esc(compraUrl)}" ${ext} data-umami-event="comprar-landing" data-umami-event-id="${esc(p.id)}">${ctaCompra}</a>
+      <div id="juegos" style="margin-top:16px"></div>
       <div class="trust"><div>${ic('bolt')}Descarga inmediata</div><div>${ic('lock')}Pago seguro</div><div>${ic('user')}Hecho por docente</div></div>
       ${incluyeHtml}
       ${largaHtml}
@@ -275,6 +304,10 @@ for (const p of productos) {
   b.addEventListener('click',function(){ var t=h.getAttribute('data-theme')==='light'?'dark':'light'; h.setAttribute('data-theme',t); try{localStorage.setItem('tema',t)}catch(e){} pintar(); }); pintar();
 })();
 </script>
+<script>
+${PROBALO}
+CofreProbalo(document.getElementById('juegos'), ${JSON.stringify({ id: p.id, link: p.link || '', linkHotmart: p.linkHotmart || '' }).replace(/</g, '\\u003c')}, '../');
+</script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="52b78f4b-a423-415e-bea9-beb9a2424bcc"></script>
 </body>
 </html>
@@ -290,13 +323,22 @@ const fijas = [
   { u: BASE + 'interactivos.html', p: '0.7' },
   { u: BASE + 'herramientas.html', p: '0.6' }
 ];
+// Pasapalabras y juegos publicados (los escribe el panel en plataformas/catalogo.json)
+let juegos = [];
+try {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'plataformas', 'catalogo.json'), 'utf8'));
+  for (const t of cat.temas || []) for (const u of [t.pp, t.hub, ...(t.juegos || []).map(j => j.u)]) if (/^https:\/\//.test(u || '') && !juegos.some(x => x.u === u)) juegos.push({ u, f: String(t.pub || '').slice(0, 10) || HOY });
+} catch {}
 const urls = fijas.map(f => `  <url><loc>${f.u}</loc><lastmod>${HOY}</lastmod><changefreq>weekly</changefreq><priority>${f.p}</priority></url>`)
-  .concat(productos.map(p => `  <url><loc>${BASE}p/${p.id}.html</loc><lastmod>${HOY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`));
+  .concat(productos.map(p => `  <url><loc>${BASE}p/${p.id}.html</loc><lastmod>${HOY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`))
+  .concat(juegos.map(x => `  <url><loc>${esc(x.u)}</loc><lastmod>${x.f}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+// el guardado automático solo suma la carpeta /p: el mapa del sitio se deja listo acá para que viaje en el mismo envío
+if (process.env.GITHUB_ACTIONS) { try { execSync('git add sitemap.xml', { cwd: ROOT }); } catch {} }
 
-console.log(`Generadas ${n} páginas de producto en /p/ + sitemap.xml con ${fijas.length + productos.length} URLs`);
+console.log(`Generadas ${n} páginas de producto en /p/ + sitemap.xml con ${fijas.length + productos.length + juegos.length} URLs`);

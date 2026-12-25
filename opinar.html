@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contanos cómo te fue · Cofre Didáctico</title>
+<meta name="description" content="Dejá tu opinión sobre un material de Cofre Didáctico y ayudá a otras docentes a elegir.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0f1624">
+<meta property="og:site_name" content="Cofre Didáctico">
+<meta property="og:title" content="¿Cómo te fue con el material?">
+<meta property="og:description" content="Contalo en un minuto y ayudá a otras docentes a elegir.">
+<meta property="og:image" content="https://cofredidactico.com.ar/preview.png">
+<script>try{var t=localStorage.getItem('tema');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pri:#4BA3F5;--acc:#FF8A4C;--ok:#2FBF71;--bg:#0f1624;--card:#18233a;--line:#3a4a68;--ink:#EEF3FA;--ink2:#B4C0D3;--star:#F5B301;--mal:#FF9C8F}
+  [data-theme=light]{--pri:#1877d2;--acc:#d9531e;--bg:#FBF7F0;--card:#fff;--line:#cfc6b8;--ink:#12233A;--ink2:#4C5D70;--star:#c98500;--mal:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--pri)}
+  .top{display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:800 1.05rem Outfit,sans-serif;text-decoration:none}.brand span{color:var(--acc)}.brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+  .ib{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+  main{max-width:620px;margin:0 auto;padding:26px 16px 70px}
+  h1{font:800 clamp(1.7rem,6.5vw,2.3rem)/1.12 Outfit,sans-serif;margin:0 0 8px;text-wrap:balance}
+  .lead{color:var(--ink2);margin:0 0 24px}
+  form{display:grid;gap:20px}
+  label,legend{font-weight:700;font-size:.98rem;padding:0}
+  .op{font-weight:400;color:var(--ink2);font-size:.9rem}
+  input[type=text],select,textarea{display:block;width:100%;margin-top:7px;font:500 1rem/1.5 Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-height:50px}
+  textarea{min-height:130px;resize:vertical}
+  :is(input,select,textarea,button,a):focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+  .mat{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin-top:10px}.mat img{width:62px;height:78px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.mat b{font-size:.98rem}.mat[hidden]{display:none}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .est{display:flex;gap:4px;margin-top:5px}.est label{cursor:pointer;font-size:2.35rem;line-height:1;padding:4px 5px;color:var(--line);transition:color .12s}.est input{position:absolute;opacity:0;width:1px;height:1px}.est label.on{color:var(--star)}.est input:focus-visible+span{outline:3px solid var(--pri);outline-offset:3px;border-radius:8px}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:460px){.dos{grid-template-columns:1fr}}
+  .ok{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:.96rem;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}.ok input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ok)}
+  .err{color:var(--mal);font-weight:700;margin:0}.err:empty{display:none}
+  .env{display:grid;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;font:800 1.04rem Inter,sans-serif;padding:15px 20px;border-radius:16px;border:0;cursor:pointer;min-height:54px}
+  .wa{background:#128C4B;color:#fff}.wa:hover{background:#0f7a41}.ma{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+  .nota{font-size:.9rem;color:var(--ink2);margin:0}
+  .fin{text-align:center;padding:26px 0}.fin h2{font:800 1.6rem Outfit,sans-serif;margin:0 0 8px}.fin p{color:var(--ink2);margin:0 0 16px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="logo.png" alt="" width="34" height="34">Cofre <span>Didáctico</span></a><button class="ib" type="button" id="tema" aria-label="Cambiar a modo claro u oscuro">◐</button></header>
+<main>
+  <div id="pide">
+    <h1>¿Cómo te fue con el material?</h1>
+    <p class="lead">Contalo con sinceridad: lo que te gustó y lo que mejorarías. Ayuda a otras docentes a elegir y a mí a hacerlo mejor.</p>
+    <form id="f" novalidate>
+      <div><label for="m">¿Qué material usaste?</label><select id="m"><option value="">Elegí el material</option></select><div class="mat" id="mat" hidden><img alt="" id="mi"><b id="mn"></b></div></div>
+      <fieldset><legend>¿Cuántas estrellas le ponés?</legend><div class="est" id="est"></div></fieldset>
+      <div><label for="t">Contanos cómo lo usaste</label><textarea id="t" maxlength="600" placeholder="Por ejemplo: con qué grado, qué actividad funcionó mejor, qué le cambiarías"></textarea></div>
+      <div class="dos"><div><label for="n">Tu nombre o inicial <span class="op">(opcional)</span></label><input type="text" id="n" maxlength="40" autocomplete="given-name"></div><div><label for="c">Tu ciudad <span class="op">(opcional)</span></label><input type="text" id="c" maxlength="60" autocomplete="address-level2"></div></div>
+      <label class="ok"><input type="checkbox" id="p"><span>Pueden publicar mi opinión en la web de Cofre Didáctico, con el nombre y la ciudad que escribí arriba.</span></label>
+      <p class="err" id="e" role="alert"></p>
+      <div class="env"><button class="btn wa" type="submit" data-via="whatsapp">Enviar por WhatsApp</button><button class="btn ma" type="submit" data-via="correo">Enviar por correo</button><p class="nota">Se abre tu WhatsApp o tu correo con el mensaje escrito, y vos lo enviás. Esta página no guarda nada.</p></div>
+    </form>
+  </div>
+  <div class="fin" id="fin" hidden tabindex="-1"><h2>¡Gracias! 💙</h2><p>Si ya mandaste el mensaje, listo. Si no se abrió, probá de nuevo.</p><button class="btn ma" type="button" id="otra" style="margin:0 auto 14px">Volver al mensaje</button><p><a href="./#catalogo">Ver todos los materiales</a></p></div>
+</main>
+<script>
+(function(){
+  var $=function(i){ return document.getElementById(i); }, Q=new URLSearchParams(location.search), P=[], est=0, WA='5491165298256', MA='cofredidacticoo@gmail.com';
+  $('est').innerHTML=[1,2,3,4,5].map(function(k){ return '<label><input type="radio" name="est" value="'+k+'" aria-label="'+k+(k===1?' estrella':' estrellas')+'"><span aria-hidden="true">★</span></label>'; }).join('');
+  function pinta(){ [].forEach.call($('est').children,function(l,i){ l.classList.toggle('on',i<est); l.firstChild.checked=i+1===est; }); }
+  $('est').addEventListener('change',function(e){ est=+e.target.value; pinta(); $('e').textContent=''; });
+  if(/^[1-5]$/.test(Q.get('e')||'')){ est=+Q.get('e'); pinta(); }
+  function mat(){ var p=P.filter(function(x){ return x.id===$('m').value; })[0]; $('mat').hidden=!p; if(p){ $('mn').textContent=p.nombre; $('mi').src=/^https?:/.test(p.imagen||'')?p.imagen:String(p.imagen||'').replace(/^\/PaginaWeb\//,'').replace(/^\//,''); } }
+  fetch('productos.json').then(function(r){ return r.json(); }).then(function(d){ P=(d.productos||[]).filter(function(p){ return p&&p.id&&p.activo; }).sort(function(a,b){ return a.nombre.localeCompare(b.nombre,'es'); }); P.forEach(function(p){ var o=document.createElement('option'); o.value=p.id; o.textContent=p.nombre; $('m').appendChild(o); }); if(Q.get('m')&&P.some(function(p){ return p.id===Q.get('m'); })) $('m').value=Q.get('m'); mat(); var L=(d.config||{}).links||{}, w=/wa\.me\/(\d{8,15})/.exec(L.whatsapp||''); if(w) WA=w[1]; if(/@/.test(L.email||'')) MA=L.email; }).catch(function(){ $('e').textContent='No se pudo cargar la lista de materiales. Escribí el nombre en tu opinión.'; });
+  $('m').addEventListener('change',function(){ mat(); $('e').textContent=''; });
+  function linea(t){ return String(t||'').replace(/\s+/g,' ').trim(); }
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var via=(e.submitter&&e.submitter.dataset.via)||'whatsapp', p=P.filter(function(x){ return x.id===$('m').value; })[0], t=$('t').value.replace(/\n{2,}/g,'\n').trim();
+    if(!p&&P.length){ $('e').textContent='Elegí qué material usaste.'; return $('m').focus(); }
+    if(!est&&t.length<4){ $('e').textContent='Poné las estrellas o escribí unas palabras.'; return $('t').focus(); }
+    $('e').textContent=''; var L=['Opinión para Cofre Didáctico','Material: '+(p?p.nombre+' ['+p.id+']':'(ver abajo)')]; if(est) L.push('Estrellas: '+est+' de 5'); if(t) L.push('Opinión: '+t); if(linea($('n').value)) L.push('Nombre: '+linea($('n').value)); if(linea($('c').value)) L.push('Ciudad: '+linea($('c').value)); L.push('¿Se puede publicar?: '+($('p').checked?'Sí':'No'));
+    var m=encodeURIComponent(L.join('\n')); if(window.umami) umami.track('opinion-enviar',{material:p?p.id:'',via:via});
+    if(via==='correo') location.href='mailto:'+MA+'?subject='+encodeURIComponent('Mi opinión: '+(p?p.nombre:'un material'))+'&body='+m; else window.open('https://wa.me/'+WA+'?text='+m,'_blank','noopener');
+    $('pide').hidden=true; $('fin').hidden=false; $('fin').focus(); });
+  $('otra').addEventListener('click',function(){ $('fin').hidden=true; $('pide').hidden=false; });
+  $('tema').addEventListener('click',function(){ var h=document.documentElement, t=h.getAttribute('data-theme')==='light'?'dark':'light'; h.setAttribute('data-theme',t); try{ localStorage.setItem('tema',t); }catch(x){} });
+})();
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="52b78f4b-a423-415e-bea9-beb9a2424bcc"></script>
+</body>
+</html>

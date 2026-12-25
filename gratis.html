@@ -885,7 +885,7 @@ async function suscribirse(e){
   }
   msg.style.color = 'var(--green)';
   $('#nl-form').reset();
-  if (window.umami) umami.track('newsletter-suscripcion-gratis', { email });
+  if (window.umami) umami.track('newsletter-suscripcion-gratis'); // sin datos personales
   return false;
 }
 
