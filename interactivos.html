@@ -245,6 +245,54 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em;l
 .chip-i .count{margin-left:6px;font-size:.72rem;background:var(--bg-2);padding:1px 7px;border-radius:99px;color:var(--ink-3);}
 .chip-i.on .count{background:rgba(255,255,255,.18);color:#fff;}
 
+/* ─── Interactivos por tipo: pestañas, filtros, pasapalabras y juegos ─── */
+.tabs-i[hidden],.barra-i[hidden],.tipos-i[hidden],.filtros-i[hidden],.grid-i[hidden]{display:none!important;}
+.tabs-i{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
+.tab-i{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;font-family:var(--f-display);font-weight:800;font-size:1rem;color:var(--ink);transition:border-color .2s,background .2s;min-height:52px;}
+.tab-i:hover{border-color:var(--purple);}
+.tab-i[aria-selected="true"]{background:var(--purple);border-color:var(--purple);color:#fff;}
+.tab-i .n{font-size:.78rem;border-radius:99px;padding:2px 9px;background:var(--bg-2);color:var(--ink-2);}
+.tab-i[aria-selected="true"] .n{background:rgba(255,255,255,.24);color:#fff;}
+.barra-i{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.barra-i input,.barra-i select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:700 .95rem var(--f-body,Nunito),sans-serif;min-height:46px;}
+.barra-i input{flex:1 1 220px;min-width:0;}.barra-i select{flex:0 1 230px;min-width:0;}
+.barra-i input:focus-visible,.barra-i select:focus-visible,.tab-i:focus-visible,.jt:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+.tipos-i{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:12px;scrollbar-width:thin;}
+.tipos-i .chip-i{flex:0 0 auto;white-space:nowrap;}
+.bloque-i{margin:0 0 44px;}
+.bloque-hd{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 16px;}
+.bloque-hd h3{font-family:var(--f-display);font-size:1.45rem;font-weight:800;color:var(--ink);line-height:1.15;}
+.bloque-hd p{color:var(--ink-3);font-size:.95rem;margin-top:4px;}
+.bloque-hd button{flex:0 0 auto;color:var(--purple);font-weight:800;font-size:.95rem;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;}
+.card-i a.btn-play{text-decoration:none;}
+.card-i-media.pp img{object-position:50% 12%;}
+.card-i-media .ic-g{position:absolute;inset:0;display:grid;place-items:center;font-size:4.2rem;}
+.card-i-media.pp .card-i-tag{top:auto;bottom:12px;}.card-i-media.pp .card-i-play,.card-i-media.pp .card-i-overlay{display:none;}
+.card-i-foot .cua{font-weight:800;font-size:.85rem;color:var(--purple);text-decoration:underline;text-underline-offset:3px;}
+.temas-i{display:grid;gap:18px;}
+.tema-i{display:grid;grid-template-columns:200px minmax(0,1fr);background:var(--card);border:1px solid rgba(26,39,68,.07);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--s-1);}
+.tema-i-img{position:relative;min-height:190px;background:linear-gradient(160deg,var(--c1),var(--c2));}
+.tema-i-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;}
+.tema-i-bd{padding:20px 22px;min-width:0;}
+.tema-i-bd h4{font-family:var(--f-display);font-size:1.3rem;font-weight:800;color:var(--ink);line-height:1.2;}
+.tema-i-bd>p{color:var(--ink-3);font-size:.92rem;margin:4px 0 14px;}
+.jts{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;}
+.jt{display:flex;align-items:center;gap:9px;background:var(--bg-3);border:1.5px solid transparent;border-radius:14px;padding:9px 11px;font-weight:800;font-size:.9rem;line-height:1.2;color:var(--ink);text-decoration:none;min-height:48px;}
+.jt:hover{border-color:var(--purple);}
+.jt i{font-style:normal;font-size:1.3rem;flex:0 0 auto;}.jt span{min-width:0;flex:1;}.jt em{display:block;width:max-content;margin-top:3px;font-style:normal;font-size:.72rem;font-weight:800;color:#0B6B37;background:#D6F5E2;border-radius:99px;padding:2px 7px;}
+.tema-i-pie{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+.tema-i-pie a,.tema-i-pie button{font-weight:800;font-size:.92rem;color:var(--purple);text-decoration:underline;text-underline-offset:4px;padding:6px 0;}
+.tema-i-pie a.btn-play{background:linear-gradient(135deg,var(--purple),#5E3FE0);color:#fff;text-decoration:none;border-radius:10px;padding:11px 16px;}
+.nota-i{color:var(--ink-3);font-size:.92rem;margin:0 0 16px;max-width:70ch;}
+@media(max-width:700px){
+  .tabs-i{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;padding-right:16px;scrollbar-width:none;}
+  .tab-i{flex:0 0 auto;padding:10px 14px;font-size:.93rem;min-height:48px;}
+  .barra-i select{flex:1 1 130px;}
+  .tema-i{grid-template-columns:1fr;}.tema-i-img{min-height:0;height:150px;}.tema-i-bd{padding:16px;}
+  .jts{grid-template-columns:1fr 1fr;}.jt{padding:8px 9px;font-size:.84rem;gap:7px;}
+  .bloque-hd h3{font-size:1.2rem;}.bloque-i{margin-bottom:32px;}
+}
+
 /* ─── Cómo funciona ─── */
 .como{
   background:linear-gradient(180deg,var(--card),var(--bg-2));
@@ -635,12 +683,12 @@ body.has-iab-bar .hdr{top:48px;}
         <div class="como-step">01</div>
         <div class="como-em">🖱️</div>
         <h3>Elegí un recurso</h3>
-        <p>Filtrá por nivel o temática y hacé clic en el que te interese.</p>
+        <p>Filtrá por efeméride, ciclo o tipo de juego y tocá el que te interese.</p>
       </div>
       <div class="como-card reveal">
         <div class="como-step">02</div>
         <div class="como-em">⏱️</div>
-        <h3>Probalo unos segundos</h3>
+        <h3>Probalo en el momento</h3>
         <p>La plataforma se abre acá mismo. Sin descargas, sin registros.</p>
       </div>
       <div class="como-card reveal">
@@ -659,11 +707,19 @@ body.has-iab-bar .hdr{top:48px;}
     <div class="sec-hd">
       <div class="sec-badge">🎮 Catálogo interactivo</div>
       <h2 class="sec-h">Recursos <em>para probar ya</em></h2>
-      <p class="sec-sub">Cada recurso abre directamente acá. Probalo unos segundos, después decidís si lo querés completo.</p>
+      <p class="sec-sub">Elegí qué querés usar: cuadernillos interactivos, pasapalabras o juegos de cada efeméride. Se prueban sin instalar nada.</p>
     </div>
 
+    <div class="tabs-i" id="tabs-i" role="tablist" aria-label="Tipo de recurso" hidden></div>
+    <div class="barra-i" id="barra-i" hidden>
+      <input type="search" id="bus-i" placeholder="Buscar tema o juego…" aria-label="Buscar tema o juego">
+      <select id="efe-i" aria-label="Efeméride"></select>
+      <select id="cic-i" aria-label="Ciclo"></select>
+    </div>
+    <div class="tipos-i" id="tipos-i" hidden></div>
     <div class="filtros-i" id="filtros"></div>
 
+    <div id="extra-i" hidden></div>
     <div class="grid-i" id="grid-i">
       <div class="card-i"><div class="card-i-media skel" style="aspect-ratio:16/10;"></div><div class="card-i-bd"><div class="skel" style="height:14px;margin-bottom:8px;"></div><div class="skel" style="height:32px;"></div></div></div>
       <div class="card-i"><div class="card-i-media skel" style="aspect-ratio:16/10;"></div><div class="card-i-bd"><div class="skel" style="height:14px;margin-bottom:8px;"></div><div class="skel" style="height:32px;"></div></div></div>
@@ -754,6 +810,7 @@ function _imgAbs(ruta){
   return base + String(ruta).replace(/^\//,'');
 }
 function imgOpt(ruta, w){
+  if (/^data:image\//.test(ruta || '')) return ruta;
   const abs = _imgAbs(ruta); if (!abs) return '';
   const host = abs.replace(/^https?:\/\//i,'');
   return 'https://wsrv.nl/?url=' + encodeURIComponent(host) + '&w=' + (w||600) + '&output=webp&q=80&we';
@@ -761,7 +818,7 @@ function imgOpt(ruta, w){
 
 fetch('productos.json?v=' + Math.floor(Date.now() / 60000))
   .then(r => r.json())
-  .then(data => { /* lo último que subiste aparece primero */ if (data && Array.isArray(data.productos)) data.productos = data.productos.slice().reverse(); _data = data; aplicarConfig(); render(); autoAbrir(); })
+  .then(async data => { /* lo último que subiste aparece primero */ if (data && Array.isArray(data.productos)) data.productos = data.productos.slice().reverse(); _data = data; await catCargar(); aplicarConfig(); render(); autoAbrir(); })
   .catch(err => {
     console.error('Error cargando productos.json', err);
     $('#grid-i').innerHTML = '<div class="empty"><div class="empty-em">⚠️</div><h3>No pudimos cargar los recursos</h3><p>Probá refrescando en unos segundos.</p></div>';
@@ -821,6 +878,7 @@ function aplicarConfig(){
 }
 
 function render(){
+  if (catHay()) return catRender();
   const items = listarInteractivos();
 
   if (!items.length){
@@ -854,7 +912,11 @@ function render(){
     return;
   }
 
-  $('#grid-i').innerHTML = filtrados.map((x,i) => {
+  $('#grid-i').innerHTML = filtrados.map(tarjeta).join('');
+  initReveal();
+}
+
+function tarjeta(x){
     const ribbon = x.etiqueta === 'nuevo' ? `<div class="card-i-ribbon">🔥 Nuevo</div>` : '';
     const acceso = x.acceso === 'gratis'
       ? `<div class="card-i-tag gratis">🎁 Gratis</div>`
@@ -883,10 +945,113 @@ function render(){
           </div>
         </div>
       </div>`;
-  }).join('');
-
-  initReveal();
 }
+
+
+// ═════════ CATÁLOGO DE PASAPALABRAS Y JUEGOS ═════════
+// Lo escribe el panel solo, cada vez que se publica: plataformas/catalogo.json.
+// Si todavía no existe, la página se ve igual que siempre.
+let _cat = null;
+const _v = { ver:'todo', efe:'', cic:'', tipo:'', q:'', abiertos:{} };
+const MESES_I = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const hoyI = () => window.__cdHoy || Date.now();
+const h = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urlOk = u => /^(https?:\/\/|data:image\/)/i.test(u || '') || /^[\w./-]+$/.test(u || '') ? u : '#';
+const llano = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]+/g,' ').trim();
+async function catCargar(){
+  try { const r = await fetch('plataformas/catalogo.json?v=' + Math.floor(Date.now() / 60000)); if (r.ok) _cat = await r.json(); } catch(e){ _cat = null; }
+  // los que se abren otro día todavía no aparecen
+  if (_cat && Array.isArray(_cat.temas)) _cat.temas = _cat.temas.filter(t => !t.desde || hoyI() >= Date.parse(t.desde + 'T00:00:00-03:00'));
+  const p = new URLSearchParams(location.search);
+  if (['cuadernillos','pasapalabras','juegos'].includes(p.get('ver'))) _v.ver = p.get('ver');
+  if (p.get('juego')) { _v.ver = 'juegos'; _v.tipo = p.get('juego'); }
+  if (p.get('ciclo') && NIVELES[p.get('ciclo')]) _v.cic = p.get('ciclo');
+  if (p.get('efemeride')) _v.efePedida = llano(p.get('efemeride'));
+}
+function catHay(){ return !!(_cat && Array.isArray(_cat.temas) && _cat.temas.length); }
+
+// «Plataforma Interactiva - José de San Martín» y «San Martín» son la misma efeméride
+const _VACIAS = new Set(('dia dias de del la las el los y en por para a al plataforma interactiva interactivo general jose miguel nacional mundial primer segundo ciclo con aniversario pasapalabra juegos rosco argentina argentino ' + MESES_I.join(' ')).split(' '));
+function raiz(t){ return [...new Set(llano(t).split(' ').filter(w => w && !/^\d+$/.test(w) && !_VACIAS.has(w)))]; }
+function limpio(t){ return String(t || '').replace(/^plataforma\s+interactiva\s*[-–:]?\s*/i,'').replace(/^\d+\s+de\s+\w+\s*[-–:]\s*/i,'').replace(/\s*\(.*\)\s*$/,'').trim(); }
+function efemerides(cua){
+  const G = [];
+  const add = (nombre, mes, o) => { const k = raiz(nombre); if (!k.length) k.push(llano(nombre)); let g = G.find(x => (!x.mes || !mes || x.mes === mes) && (k.every(w => x.k.includes(w)) || x.k.every(w => k.includes(w)))); if (!g) { g = { id: k.join('-'), t: limpio(nombre), mes: mes || 0, k }; G.push(g); } if (!g.mes && mes) g.mes = mes; o._efe = g.id; };
+  _cat.temas.forEach(t => add(t.tema || t.t, t.mes, t));
+  cua.forEach(x => add(x.nombre, x._mes, x));
+  return G.sort((a,b) => (a.mes || 13) - (b.mes || 13) || a.t.localeCompare(b.t,'es'));
+}
+function catRender(){
+  const meses = {}; (_data.productos || []).forEach(p => { meses[p.id] = (p.meses || [])[0] || 0; });
+  const cua = listarInteractivos().map(x => Object.assign(x, { _mes: meses[x.id] || 0 }));
+  const E = efemerides(cua);
+  if (_v.efePedida) { const g = E.find(x => llano(x.t).includes(_v.efePedida) || x.id === _v.efePedida); if (g) _v.efe = g.id; _v.efePedida = ''; }
+  const cicOk = c => !_v.cic || !c || c === _v.cic || c === 'multinivel', q = llano(_v.q), busca = (...t) => !q || llano(t.join(' ')).includes(q);
+  const base = o => (!_v.efe || o._efe === _v.efe);
+  const C = cua.filter(x => base(x) && cicOk(x.nivelGrupo) && busca(x.nombre, x.tematica, x.descripcion));
+  const P = _cat.temas.filter(t => t.pp && base(t) && cicOk(t.ciclo) && busca(t.t, t.tema, 'pasapalabra'));
+  const J = _cat.temas.filter(t => (t.juegos || []).length && base(t) && cicOk(t.ciclo)).map(t => Object.assign({}, t, { juegos: t.juegos.filter(j => (!_v.tipo || j.k === _v.tipo) && busca(t.t, t.tema, j.n)) })).filter(t => t.juegos.length);
+  const nJ = J.reduce((n,t) => n + t.juegos.length, 0);
+
+  const T = [['todo','✨','Todo',C.length + P.length + nJ],['cuadernillos','📘','Cuadernillos interactivos',C.length],['pasapalabras','🔤','Pasapalabras',P.length],['juegos','🎲','Juegos',nJ]];
+  $('#tabs-i').hidden = false; $('#barra-i').hidden = false; $('#filtros').hidden = true;
+  $('#tabs-i').innerHTML = T.map(t => `<button type="button" class="tab-i" role="tab" data-ver="${t[0]}" aria-selected="${_v.ver === t[0]}">${t[1]} ${t[2]} <span class="n">${t[3]}</span></button>`).join('');
+  const cic = [...new Set(cua.map(x => x.nivelGrupo).concat(_cat.temas.map(t => t.ciclo)).filter(c => NIVELES[c] && c !== 'multinivel'))].sort();
+  $('#efe-i').innerHTML = `<option value="">Todas las efemérides</option>` + E.map(g => `<option value="${h(g.id)}"${g.id === _v.efe ? ' selected' : ''}>${h(g.t)}${g.mes ? ' (' + MESES_I[g.mes] + ')' : ''}</option>`).join('');
+  $('#cic-i').innerHTML = `<option value="">Todos los ciclos</option>` + cic.map(c => `<option value="${c}"${c === _v.cic ? ' selected' : ''}>${NIVELES[c].replace(/^\S+\s/,'')}</option>`).join('');
+
+  const tipos = {}; _cat.temas.forEach(t => (t.juegos || []).forEach(j => { const x = tipos[j.k] = tipos[j.k] || { n:j.n, ic:j.ic, c:0 }; x.c++; }));
+  const tp = $('#tipos-i'), sl = tp.scrollLeft; tp.hidden = _v.ver !== 'juegos';
+  tp.innerHTML = `<button type="button" class="chip-i ${_v.tipo ? '' : 'on'}" data-tipo="">Todos los juegos</button>` + Object.keys(tipos).map(k => `<button type="button" class="chip-i ${_v.tipo === k ? 'on' : ''}" data-tipo="${h(k)}">${h(tipos[k].ic)} ${h(tipos[k].n)}</button>`).join(''); tp.scrollLeft = sl;
+
+  const uno = _v.ver !== 'todo', X = $('#extra-i'), G = $('#grid-i'); X.hidden = false; G.hidden = true; G.innerHTML = '';
+  const cab = (t, d, ver, n, max) => uno ? '' : `<div class="bloque-hd"><div><h3>${t}</h3><p>${d}</p></div>${n > max ? `<button type="button" data-ver="${ver}">Ver los ${n}</button>` : ''}</div>`;
+  const prot = L => L.some(t => t.prot && !promoI(t)) ? `<p class="nota-i">🔑 Los que vienen con un cuadernillo se abren con el código que está en su portada.${L.some(t => t.prot && t.pr) ? ' Sin código podés probar una parte.' : ''}</p>` : '';
+  let out = '';
+  if ((_v.ver === 'todo' || _v.ver === 'cuadernillos') && C.length) out += `<div class="bloque-i">${cab('Cuadernillos interactivos','Las actividades del cuadernillo, para resolver en pantalla.','cuadernillos',C.length,3)}<div class="grid-i">${(uno ? C : C.slice(0,3)).map(tarjeta).join('')}</div></div>`;
+  if ((_v.ver === 'todo' || _v.ver === 'pasapalabras') && P.length) out += `<div class="bloque-i">${cab('Pasapalabras','El rosco de cada efeméride, de la A a la Z.','pasapalabras',P.length,3)}${uno ? prot(P) : ''}<div class="grid-i">${(uno ? P : P.slice(0,3)).map(tPasa).join('')}</div></div>`;
+  if ((_v.ver === 'todo' || _v.ver === 'juegos') && J.length) out += `<div class="bloque-i">${cab('Juegos','Trivia, sopa de letras, bingo, aventuras y más, con las palabras de cada tema.','juegos',J.length,2)}${uno ? prot(J) : ''}${_v.tipo ? `<div class="grid-i">${J.map(t => t.juegos.map(j => tJuego(t,j)).join('')).join('')}</div>` : `<div class="temas-i">${(uno ? J : J.slice(0,2)).map(tTema).join('')}</div>`}</div>`;
+  X.innerHTML = out || `<div class="empty"><div class="empty-em">🔍</div><h3>No hay recursos con esa búsqueda</h3><p>Probá con otra efeméride o <button type="button" data-limpia style="color:var(--purple);font-weight:800;text-decoration:underline;">quitá los filtros</button>.</p></div>`;
+  $$('.reveal', X).forEach(e => e.classList.add('in'));
+  const u = new URLSearchParams(); if (_v.ver !== 'todo') u.set('ver', _v.ver); if (_v.tipo) u.set('juego', _v.tipo); if (_v.efe) u.set('efemeride', _v.efe); if (_v.cic) u.set('ciclo', _v.cic);
+  if (!new URLSearchParams(location.search).get('probar')) try { history.replaceState({}, document.title, location.pathname + (u.toString() ? '?' + u : '')); } catch(e){}
+}
+const cicTx = c => NIVELES[c] ? `<span class="chip-meta">${NIVELES[c]}</span>` : '';
+// acceso de cada recurso: gratis, gratis por unos días, con correo o con el código del cuadernillo
+const promoI = t => { const g = t.gratis; return g && g.h && hoyI() <= Date.parse(g.h + 'T23:59:59-03:00') && (!g.d || hoyI() >= Date.parse(g.d + 'T00:00:00-03:00')) ? g.h : ''; };
+const accI = (t, a) => !t.prot || promoI(t) ? 'libre' : a || 'codigo';
+const fechaI = d => { const p = String(d).split('-'); return +p[2] + ' de ' + MESES_I[+p[1]]; };
+const etq = (t, a) => { const x = accI(t, a), p = promoI(t); return x === 'libre' ? `<div class="card-i-tag gratis">🎁 Gratis${t.prot && p ? ' hasta el ' + h(fechaI(p)) : ''}</div>` : x === 'correo' ? `<div class="card-i-tag gratis">✉️ Gratis con tu correo</div>` : `<div class="card-i-tag pago">🔑 ${t.pr ? 'Probalo gratis' : 'Con el cuadernillo'}</div>`; };
+const compra = t => t.tienda ? `<a class="cua" href="${h(urlOk(t.tienda))}" target="_blank" rel="noopener" data-ev="juego-cuadernillo" data-tema="${h(t.tema)}">Ver cuadernillo</a>` : '<span></span>';
+const fondo = t => `--c1:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[0]) ? t.col[0] : '#7B61FF'};--c2:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[1]) ? t.col[1] : '#2196F3'}`;
+function tPasa(t){
+  return `<div class="card-i"><a class="card-i-media pp" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}" aria-label="Jugar ${h(t.t)}">${etq(t, t.ppa)}${t.img ? `<img src="${h(imgOpt(t.img,600))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${h(_imgAbs(urlOk(t.img)))}'">` : '<div class="ic-g" aria-hidden="true">🔤</div>'}<div class="card-i-overlay"></div><div class="card-i-play" aria-hidden="true">▶</div></a>
+    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}${t.f ? `<span class="chip-meta">📅 ${h(t.f)}</span>` : ''}</div><h3 class="card-i-tt">${h(t.t)}</h3><p class="card-i-de">Definiciones de la A a la Z para jugar en equipos o en casa.</p>
+    <div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">▶ Jugar</a></div></div></div>`;
+}
+function tJuego(t,j){
+  const og = urlOk(j.img || String(j.u).replace(/\/?$/,'/og.jpg'));
+  return `<div class="card-i"><a class="card-i-media" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}" aria-label="Jugar ${h(j.n)} de ${h(t.tema)}">${etq(t, j.a)}<div class="ic-g" aria-hidden="true">${h(j.ic)}</div><img style="position:relative" src="${h(j.img ? og : imgOpt(og,600))}" alt="" loading="lazy" onerror="this.remove()"></a>
+    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}</div><h3 class="card-i-tt">${h(j.n)}</h3><p class="card-i-de">${h(t.tema)}</p><div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}">▶ Jugar</a></div></div></div>`;
+}
+function tTema(t){
+  const ab = _v.abiertos[t.id] || _v.q, L = ab ? t.juegos : t.juegos.slice(0,8), mixto = t.juegos.some(j => accI(t, j.a) !== 'codigo'), p = t.prot && promoI(t);
+  return `<article class="tema-i" style="${fondo(t)}"><div class="tema-i-img">${t.img ? `<img src="${h(imgOpt(t.img,500))}" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='${h(_imgAbs(urlOk(t.img)))}'">` : ''}</div><div class="tema-i-bd"><h4>${h(t.tema)}</h4><p>${[t.f, NIVELES[t.ciclo] ? NIVELES[t.ciclo].replace(/^\S+\s/,'') : '', t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'), p ? 'todo gratis hasta el ' + fechaI(p) : !t.prot ? 'todo gratis' : ''].filter(Boolean).map(h).join(', ')}</p>
+    <div class="jts">${L.map(j => `<a class="jt" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><i aria-hidden="true">${h(j.ic)}</i><span>${h(j.n)}${t.prot && !promoI(t) && mixto ? { libre:'<em>Gratis</em>', correo:'<em>Con tu correo</em>', codigo:'' }[accI(t, j.a)] : ''}</span></a>`).join('')}</div>
+    <div class="tema-i-pie">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">🗺️ Jugar el recorrido</a>` : ''}${t.juegos.length > 8 && !_v.q ? `<button type="button" data-abre="${h(t.id)}">${ab ? 'Ver menos' : 'Ver los ' + t.juegos.length}</button>` : ''}${t.pp ? `<a href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? compra(t).replace('class="cua" ','') : ''}</div></div></article>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ver],[data-tipo],[data-abre],[data-limpia],[data-ev]'); if (!b) return; const d = b.dataset;
+  if (d.ev) { if (window.umami) umami.track(d.ev, { juego: d.juego || '', tema: d.tema || '' }); return; }
+  if (d.ver) { _v.ver = d.ver; if (d.ver !== 'juegos') _v.tipo = ''; const deBloque = !b.classList.contains('tab-i'); catRender(); if (deBloque) $('#tabs-i').scrollIntoView({ block:'start', behavior:'smooth' }); else { const t = $(`.tab-i[data-ver="${d.ver}"]`); t.focus({ preventScroll:true }); t.scrollIntoView({ block:'nearest', inline:'center' }); } if (window.umami) umami.track('interactivos-pestana', { ver: d.ver }); }
+  else if ('tipo' in d) { _v.tipo = d.tipo; catRender(); }
+  else if (d.abre) { _v.abiertos[d.abre] = !_v.abiertos[d.abre]; catRender(); }
+  else { Object.assign(_v, { efe:'', cic:'', tipo:'', q:'' }); $('#bus-i').value = ''; catRender(); }
+});
+$('#tabs-i').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const L = $$('.tab-i'), i = L.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); L[(i + (e.key === 'ArrowRight' ? 1 : L.length - 1)) % L.length].click(); });
+$('#efe-i').addEventListener('change', e => { _v.efe = e.target.value; catRender(); });
+$('#cic-i').addEventListener('change', e => { _v.cic = e.target.value; catRender(); });
+{ let t = null; $('#bus-i').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { _v.q = e.target.value; catRender(); }, 180); }); }
 
 function setF(k, v){
   if (k === 'acceso') _filtroAcceso = v;
