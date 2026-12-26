@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Recursos Interactivos — Cofre Didáctico</title>
 <meta name="description" content="Plataformas interactivas para usar en el aula. Probalas directamente desde el navegador." />
-<meta name="theme-color" content="#1A2744" />
+<meta name="theme-color" content="#0D47A1" />
 <meta property="og:title" content="Recursos Interactivos — Cofre Didáctico" />
 <meta property="og:description" content="Plataformas interactivas. Probalas acá mismo, jugá completo gratis o sumalas a tu aula." />
 <meta property="og:type" content="website" />
@@ -27,9 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://wsrv.nl" crossorigin />
 <link rel="dns-prefetch" href="https://wsrv.nl" />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" /></noscript>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=ElgranviajeCofd%20&display=swap" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Luckiest+Guy&display=swap" />
 
 <style>
 /* ═════════════════════════════════════════════════════════
@@ -593,7 +591,7 @@ body.has-iab-bar .hdr{top:48px;}
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="52b78f4b-a423-415e-bea9-beb9a2424bcc"></script>
 <script>
-(function(){try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+(function(){try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','light');}}catch(e){}})();
 // Fix navegador interno de Instagram/Facebook (IAB): zoom, viewport y ancho
 (function(){
   var ua = navigator.userAgent || '';
@@ -642,8 +640,61 @@ body.has-iab-bar .hdr{top:48px;}
 })();
 </script>
 <link rel="stylesheet" href="movil.css?v=1" />
+<style id="i28">
+/* ===== Interactivos · mismo diseño que los juegos ===== */
+html{--az:#0D47A1;--cel:#EAF2FC;--tin:#12233F;--sua:#435778;--pap:#fff;--fon:#DDF0FC;--fon2:#F1F7FD;--bor:#D3E2F3;--ama:linear-gradient(#FFE27A,#FFC93C);--som:0 10px 28px rgba(18,35,63,.12)}
+html[data-theme=dark]{--az:#9CC8FF;--cel:#22304F;--tin:#F2F6FD;--sua:#B9C7DF;--pap:#18233D;--fon:#0F1930;--fon2:#121D36;--bor:#2F4166;--som:0 10px 28px rgba(0,0,0,.4)}
+html body.i28{background:linear-gradient(var(--fon),var(--fon2) 900px)!important;color:var(--tin);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}html body.i28::before,html body.i28::after{display:none!important}
+.i28 h1,.i28 h2,.i28 h3,.i28 h4{font-family:Fredoka,sans-serif;color:var(--tin);letter-spacing:0;text-wrap:balance}
+.i28 :is(a,button,select,input,summary):focus-visible{outline:4px solid #FFC93C!important;outline-offset:2px}
+.i28 .ico-i{width:1.35em;height:1.35em;vertical-align:-.32em;display:inline-block;object-fit:contain;flex:0 0 auto;margin:0;filter:none;position:static}
+/* cabecera */
+.i28 .hdr.hdr{background:var(--pap);border-bottom:2px solid var(--bor);backdrop-filter:none;box-shadow:none}.i28 .hdr .nav{gap:4px;background:none;border:0;box-shadow:none}
+.i28 .hdr .nav a.nav{background:none}.i28 .hdr .nav a{font:600 16px/1 Fredoka,sans-serif!important;color:var(--tin)!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:14px!important;padding:0 14px!important;min-height:44px;display:inline-flex;align-items:center;transform:none!important}.i28 .hdr .nav a:hover{background:var(--cel)!important}.i28 .hdr .nav a.active{background:#0D47A1!important;color:#fff!important}
+.i28 .brand span{font-family:Fredoka,sans-serif;color:var(--tin)}.i28 .brand strong{color:var(--az)!important;background:none!important;-webkit-text-fill-color:currentColor!important}.i28 .theme-toggle{background:var(--cel)!important;border:0!important;border-radius:14px!important;width:44px;height:44px;font-size:20px;box-shadow:none!important}
+@media(max-width:760px){.i28 .hdr .nav a{display:none!important}}
+/* viaje */
+.i28 .viaje-i{padding:22px 20px 0;background:none}.i28 .viaje-in{border-radius:30px;box-shadow:0 18px 40px rgba(13,60,122,.24)}
+/* catálogo */
+.i28 .sec{background:none!important;padding:42px 0 20px}.i28 .sec::before,.i28 .sec::after{display:none!important}.i28 .cat-hd{max-width:760px;margin:0 0 22px}.i28 .cat-hd h1{margin:0 0 8px;font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.06}.i28 .cat-hd p{margin:0;font-size:18px;line-height:1.5;font-weight:600;color:var(--sua);max-width:60ch}
+.i28 .tabs-i{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px 14px;background:none;border:0;box-shadow:none;flex-wrap:nowrap}.i28 .tabs-i[hidden],.i28 .tipos-i[hidden],.i28 .barra-i[hidden]{display:none}.i28 .tabs-i::-webkit-scrollbar{display:none}
+.i28 .tab-i{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 18px;border:0;border-radius:18px;background:var(--pap);color:var(--tin);font:600 17px/1 Fredoka,sans-serif;box-shadow:0 3px 0 var(--bor);transform:none}.i28 .tab-i .n{font:800 14px/1 Nunito,sans-serif;background:var(--cel);color:var(--tin);border-radius:9px;padding:5px 8px}.i28 .tab-i[aria-selected=true]{background:#0D47A1;color:#fff;box-shadow:0 3px 0 #07306F}.i28 .tab-i[aria-selected=true] .n{background:rgba(255,255,255,.2);color:#fff}
+.i28 .barra-i{display:grid;grid-template-columns:1fr auto auto;gap:10px;background:none;border:0;padding:0;margin:0 0 24px;box-shadow:none}.i28 .barra-i input,.i28 .barra-i select{min-height:54px;border:2px solid var(--bor);border-radius:18px;background-color:var(--pap);color:var(--tin);font:700 16.5px Nunito,sans-serif;padding:0 18px;width:100%;box-shadow:none;box-sizing:border-box}.i28 .barra-i input::placeholder{color:var(--sua);opacity:1}.i28 .barra-i select{padding-right:42px;max-width:270px}
+.i28 .tipos-i{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:2px}.i28 .chip-i{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 15px;border:0;border-radius:15px;background:var(--pap);color:var(--tin);font:600 15.5px/1 Fredoka,sans-serif;box-shadow:0 2px 0 var(--bor);transform:none}.i28 .chip-i.on{background:#0D47A1!important;color:#fff!important}
+.i28 .bloque-i{margin:0 0 44px}.i28 .bloque-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 16px;border:0;padding:0}.i28 .bloque-hd h3{margin:0;font-size:clamp(23px,2.8vw,30px);font-weight:700;line-height:1.1}.i28 .bloque-hd p{margin:4px 0 0;color:var(--sua);font-size:17px;font-weight:600}.i28 .bloque-hd button{flex:0 0 auto;min-height:46px;padding:0 18px;border:0;border-radius:15px;background:var(--pap);color:var(--az);font:600 16px Fredoka,sans-serif;box-shadow:0 3px 0 var(--bor)}
+.i28 .grid-i{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.i28 .card-i{background:var(--pap)!important;border:0!important;border-radius:26px!important;box-shadow:var(--som)!important;overflow:hidden;display:flex;flex-direction:column;transform:none!important;transition:box-shadow .2s!important}.i28 .card-i::before,.i28 .card-i::after,.i28 .card-i-overlay{display:none!important}.i28 .card-i:hover{box-shadow:0 14px 34px rgba(18,35,63,.2)!important}
+.i28 .card-i-media{position:relative;aspect-ratio:16/10;border-radius:0!important;background-color:#CBE8FA;overflow:hidden;display:block}.i28 .card-i-media img:not(.ico-i){width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:none!important}.i28 .card-i-media.pp img:not(.ico-i){object-fit:cover;object-position:50% 34%}
+.i28 .card-i-play{opacity:0;transition:opacity .2s;background:#FFC93C!important;color:#4A2C00!important;box-shadow:0 4px 0 #C98A12!important}.i28 .card-i:hover .card-i-play{opacity:1}
+.i28 .card-i-tag{left:12px!important;right:auto!important;top:12px!important;bottom:auto!important;background:#fff!important;color:#12233F!important;border:0!important;border-radius:12px!important;padding:7px 11px!important;font:600 14.5px/1 Fredoka,sans-serif!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 3px 10px rgba(18,35,63,.24)!important;display:inline-flex!important;align-items:center;gap:6px;transform:none!important}.i28 .card-i-tag.gratis{background:#1E8A4E!important;color:#fff!important}
+.i28 .card-i-media.pp .card-i-tag{left:auto!important;right:12px!important;top:auto!important;bottom:12px!important}.i28 .card-i-ribbon{left:auto!important;right:12px!important;top:12px!important;background:#FFC93C!important;color:#4A2C00!important;border-radius:12px!important;padding:7px 11px!important;font:600 14.5px/1 Fredoka,sans-serif!important;letter-spacing:0!important;text-transform:none!important;transform:none!important;box-shadow:0 3px 10px rgba(18,35,63,.24)!important}
+.i28 .card-i-bd{padding:18px 20px 20px!important;display:flex;flex-direction:column;gap:8px;flex:1}.i28 .card-i-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0}.i28 .chip-meta{background:none!important;border:0!important;padding:0!important;color:var(--sua)!important;font:700 15px/1.2 Nunito,sans-serif!important}.i28 .chip-meta+.chip-meta::before{content:"·";margin:0 6px 0 0}
+.i28 .card-i-tt{margin:0!important;font-size:21px!important;font-weight:600!important;line-height:1.16!important}.i28 .card-i-de{margin:0!important;color:var(--sua)!important;font-size:16px!important;line-height:1.42!important;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.i28 .card-i-foot{margin-top:auto!important;padding-top:10px!important;border:0!important;display:flex;align-items:center;justify-content:space-between;gap:12px}.i28 .price{font:700 21px Fredoka,sans-serif!important;color:var(--tin)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.i28 .btn-play{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px!important;border:0!important;border-radius:17px!important;background:var(--ama)!important;color:#4A2C00!important;font:600 18px/1 Fredoka,sans-serif!important;box-shadow:0 4px 0 #C98A12!important;text-decoration:none;transform:none!important;letter-spacing:0!important}.i28 .btn-play:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #C98A12!important}.i28 .btn-play::before,.i28 .btn-play::after{display:none!important}
+.i28 .cua,.i28 .tema-i-pie a:not(.btn-play),.i28 .tema-i-pie button{color:var(--az)!important;font:600 16px/1.15 Fredoka,sans-serif!important;text-decoration:none;background:var(--cel)!important;border:0!important;border-radius:16px!important;min-height:50px;padding:0 17px!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:none!important;text-align:center}
+/* tema con sus juegos */
+.i28 .temas-i{display:grid;gap:22px}.i28 .tema-i{display:grid;grid-template-columns:minmax(250px,32%) 1fr;background:var(--pap)!important;border:0!important;border-radius:28px!important;box-shadow:var(--som)!important;overflow:hidden;min-height:0}.i28 .tema-i::before{display:none!important}.i28 .tema-i-img{position:relative;border-radius:0!important;background:#CBE8FA!important;min-height:100%;height:auto;overflow:hidden}.i28 .tema-i-img img:not(.ico-i){width:100%;height:100%;object-fit:cover;object-position:50% 0;position:absolute;inset:0;border-radius:0;padding:0}
+.i28 .tema-i-bd{padding:26px 28px 28px!important}.i28 .tema-i h4{margin:0;font-size:clamp(25px,2.6vw,32px);font-weight:700;line-height:1.08}.i28 .tema-i-bd>p{margin:5px 0 18px;font-size:17px;font-weight:700;color:var(--sua)}
+.i28 .jts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}.i28 .jt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;min-height:104px;padding:14px 8px 11px;border:0!important;border-radius:20px!important;background:var(--cel)!important;color:var(--tin)!important;font:600 15.5px/1.14 Fredoka,sans-serif!important;text-decoration:none;box-shadow:none!important;transform:none!important;transition:background .15s}.i28 .jt:hover{background:#D3E5F8!important}html[data-theme=dark] .i28 .jt:hover{background:#2F4166!important}.i28 .jt i{font-style:normal;font-size:30px;line-height:1;background:none;width:auto;height:auto}.i28 .jt em{display:block;font:700 13px Nunito,sans-serif;color:var(--sua)}
+.i28 .tema-i-pie{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:0;padding:0;margin:0}
+.i28 .nota-i{background:var(--pap);border:0;border-radius:18px;color:var(--tin);font-weight:700}.i28 .empty{color:var(--sua);background:var(--pap);border-radius:26px;border:0}
+/* cómo funciona */
+.i28 .como.como{padding:30px 0 54px}.i28 .como h2{margin:0 0 18px;font-size:clamp(23px,2.8vw,30px);font-weight:700}.i28 .como ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:p}.i28 .como li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:start}.i28 .como li::before{content:counter(p);grid-row:1/3;width:52px;height:52px;border-radius:18px;background:#0D47A1;color:#fff;font:400 26px/54px "Luckiest Guy",Fredoka,sans-serif;text-align:center}.i28 .como li b{font:600 19px/1.2 Fredoka,sans-serif;color:var(--tin)}.i28 .como li span{font-size:16px;line-height:1.42;font-weight:600;color:var(--sua)}
+.i28 .avisa{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:38px;padding:22px 26px;border-radius:26px;background:var(--pap);box-shadow:var(--som)}.i28 .avisa p{margin:0;font:600 20px/1.25 Fredoka,sans-serif;color:var(--tin)}.i28 .avisa a{flex:0 0 auto;min-height:52px;display:inline-flex;align-items:center;padding:0 24px;border-radius:18px;background:#0D47A1;color:#fff;font:600 17.5px Fredoka,sans-serif;text-decoration:none}
+.i28 footer{background:#0B2E66!important}.i28 footer :is(a,span,.ft-btn-label){font-family:Nunito,sans-serif}.i28 .bottom-nav{background:var(--pap)!important;border-top:2px solid var(--bor)!important;box-shadow:0 -6px 20px rgba(18,35,63,.1)!important}.i28 .bottom-nav a{color:var(--sua)!important;font-weight:800}.i28 .bottom-nav a.active{color:var(--az)!important}.i28 .bottom-nav a.active .bn-ico{background:var(--cel)!important}.i28 .to-top{background:#0D47A1!important;color:#fff!important}
+.i28 .modal-cover .btn-primary{background:var(--ama)!important;color:#4A2C00!important;box-shadow:0 5px 0 #C98A12!important}
+@media(max-width:1000px){.i28 .grid-i{grid-template-columns:repeat(2,minmax(0,1fr))}.i28 .jts{grid-template-columns:repeat(3,minmax(0,1fr))}.i28 .como ol{grid-template-columns:1fr}}
+@media(max-width:760px){.i28 .viaje-i{padding:14px 14px 0}.i28 .sec{padding:30px 0 10px}.i28 .cat-hd p{font-size:17px}.i28 .tabs-i{margin:0 -16px 12px;padding:3px 16px}.i28 .barra-i{grid-template-columns:1fr 1fr}.i28 .barra-i input{grid-column:1/-1}.i28 .barra-i select{max-width:none;padding-left:14px;font-size:16px}.i28 .tipos-i{margin:0 -16px 18px;padding:2px 16px}
+ .i28 .grid-i{grid-template-columns:1fr!important;gap:16px}.i28 .grid-i .card-i{display:grid!important;grid-template-columns:38% 1fr!important;grid-column:auto!important}.i28 .grid-i .card-i-media{aspect-ratio:auto!important;height:100%;min-height:190px}.i28 .card-i-bd{padding:15px 16px 16px!important}.i28 .card-i-tt{font-size:19px!important}.i28 .card-i-de{font-size:15.5px!important}.i28 .card-i-foot{flex-wrap:wrap}.i28 .card-i-foot .btn-play{flex:1 1 auto}.i28 .card-i-foot .cua{flex:1 1 auto}.i28 .card-i-tag{left:8px!important;top:8px!important;font-size:13.5px!important;padding:6px 9px!important}.i28 .card-i-ribbon{display:none!important}.i28 .card-i-play{display:none!important}
+ .i28 .tema-i{grid-template-columns:1fr}.i28 .tema-i-img{min-height:0;aspect-ratio:800/420}.i28 .tema-i-bd{padding:20px 16px 20px!important}.i28 .jts{gap:8px}.i28 .jt{min-height:96px;font-size:14.5px!important;padding:12px 5px 9px}.i28 .tema-i-pie{display:grid;grid-template-columns:1fr 1fr}.i28 .tema-i-pie .btn-play{grid-column:1/-1;min-height:58px}.i28 .avisa{flex-direction:column;align-items:stretch;text-align:center}.i28 .avisa a{justify-content:center}.i28 .bloque-hd p{font-size:16px}}
+.i28 .viaje-tx h2{font-family:"Luckiest Guy",Fredoka,sans-serif!important;font-weight:400;color:#fff!important}.i28 .bloque-hd button{text-decoration:none!important}
+@media(min-width:761px){.i28 .grid-i .card-i-media{aspect-ratio:1/1}.i28 .card-i-media img:not(.ico-i){object-position:50% 30%}.i28 .card-i.jgo .card-i-media{aspect-ratio:1200/630}
+ .i28 .bloque-i .grid-i:has(>.card-i:only-child){grid-template-columns:1fr}.i28 .bloque-i .grid-i>.card-i:only-child{display:grid;grid-template-columns:minmax(250px,32%) 1fr}.i28 .bloque-i .grid-i>.card-i:only-child .card-i-media{aspect-ratio:auto;min-height:330px}.i28 .bloque-i .grid-i>.card-i:only-child .card-i-bd{justify-content:center;padding:28px 30px!important}.i28 .bloque-i .grid-i>.card-i:only-child .card-i-tt{font-size:clamp(25px,2.6vw,32px)!important}.i28 .bloque-i .grid-i>.card-i:only-child .card-i-foot{margin-top:10px!important;justify-content:flex-start;flex-direction:row-reverse;justify-content:flex-end}}
+.i28 .bloque-hd button{background:var(--pap)!important;color:var(--az)!important;border:0!important}
+</style>
 </head>
-<body>
+<body class="i28">
 
 <!-- Header -->
 
@@ -656,11 +707,11 @@ body.has-iab-bar .hdr{top:48px;}
       <span>Cofre <strong>Didáctico</strong></span>
     </a>
     <nav class="nav">
-      <a href="index.html#catalogo" class="nav-pill nav-pill-blue">📚 Catálogo</a>
-      <a href="interactivos.html" class="active hide-mobile">🎮 Interactivos</a>
-      <a href="gratis.html" class="nav-pill nav-pill-green">🎁 Gratis</a>
-      <a href="index.html#newsletter" class="btn btn-ghost btn-sm hide-xs">📧 Newsletter</a>
-      <a href="herramientas.html">🧰 Aula</a>
+      <a href="index.html#catalogo" class="nav-pill nav-pill-blue">Catálogo</a>
+      <a href="interactivos.html" class="active hide-mobile">Interactivos</a>
+      <a href="gratis.html" class="nav-pill nav-pill-green">Gratis</a>
+      <a href="index.html#newsletter" class="btn btn-ghost btn-sm hide-xs">Newsletter</a>
+      <a href="herramientas.html">Aula</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema" onclick="cambiarTema()">🌙</button>
     </nav>
   </div>
@@ -679,76 +730,12 @@ body.has-iab-bar .hdr{top:48px;}
   </div>
 </section>
 
-<!-- Hero -->
-<section class="hero-i">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="hero-badge">🎮 Plataformas interactivas</div>
-      <h1>Recursos para <em>jugar y aprender</em> en el aula</h1>
-      <p class="lead">Plataformas didácticas que tus estudiantes pueden usar desde cualquier dispositivo. Probá cada una directamente acá, y si te gusta, jugá completo gratis o sumala a tu aula.</p>
-      <div class="hero-cta">
-        <a href="#grid-i" class="btn btn-primary btn-lg">Ver recursos ↓</a>
-        <a href="index.html#newsletter" class="btn btn-ghost btn-lg">📧 Avisame de nuevos</a>
-      </div>
-      <div class="hero-points">
-        <div class="hero-pt"><span class="pt-em">⚡</span>Probá al instante</div>
-        <div class="hero-pt"><span class="pt-em">📱</span>Cualquier dispositivo</div>
-        <div class="hero-pt"><span class="pt-em">🆓</span>Algunos gratis</div>
-      </div>
-    </div>
-    <div class="mock" aria-hidden="true">
-      <div class="mock-screen">
-        <div class="mock-screen-bd">
-          <div class="mock-blob">
-            <div class="mock-card"><span></span></div>
-            <div class="mock-card"><span></span></div>
-            <div class="mock-card"><span></span></div>
-            <div class="mock-card"><span></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="mock-base"></div>
-    </div>
-  </div>
-</section>
-
-<!-- Cómo funciona -->
-<section class="sec como">
-  <div class="wrap">
-    <div class="sec-hd" style="text-align:center;">
-      <div class="sec-badge">✨ Así funciona</div>
-      <h2 class="sec-h">3 pasos para <em>probar</em> y usar en clase</h2>
-    </div>
-    <div class="como-grid">
-      <div class="como-card reveal">
-        <div class="como-step">01</div>
-        <div class="como-em">🖱️</div>
-        <h3>Elegí un recurso</h3>
-        <p>Filtrá por efeméride, ciclo o tipo de juego y tocá el que te interese.</p>
-      </div>
-      <div class="como-card reveal">
-        <div class="como-step">02</div>
-        <div class="como-em">⏱️</div>
-        <h3>Probalo en el momento</h3>
-        <p>La plataforma se abre acá mismo. Sin descargas, sin registros.</p>
-      </div>
-      <div class="como-card reveal">
-        <div class="como-step">03</div>
-        <div class="como-em">🚀</div>
-        <h3>Jugá completo o llevátelo</h3>
-        <p>Si es gratis, te llevamos a la versión completa. Si es de pago, sumalo a tu aula.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Grid -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-hd">
-      <div class="sec-badge">🎮 Catálogo interactivo</div>
-      <h2 class="sec-h">Recursos <em>para probar ya</em></h2>
-      <p class="sec-sub">Elegí qué querés usar: cuadernillos interactivos, pasapalabras o juegos de cada efeméride. Se prueban sin instalar nada.</p>
+    <div class="cat-hd">
+      <h1>Juegos y plataformas para aprender en el aula</h1>
+      <p>Elegí una efeméride y jugá ahora, en el celular, la tablet o la computadora. Muchos son gratis y ninguno pide instalar nada.</p>
     </div>
 
     <div class="tabs-i" id="tabs-i" role="tablist" aria-label="Tipo de recurso" hidden></div>
@@ -769,6 +756,19 @@ body.has-iab-bar .hdr{top:48px;}
   </div>
 </section>
 
+<!-- Cómo funciona -->
+<section class="sec como">
+  <div class="wrap">
+    <h2>Cómo se usan</h2>
+    <ol>
+      <li><b>Elegí un recurso</b><span>Buscá por efeméride, por ciclo o por tipo de juego.</span></li>
+      <li><b>Probalo en el momento</b><span>Se abre acá mismo, sin descargas ni registros.</span></li>
+      <li><b>Llevalo a tu aula</b><span>Los gratis se juegan completos. Los demás vienen con su cuadernillo.</span></li>
+    </ol>
+    <div class="avisa"><p>¿Querés enterarte cuando sale un juego nuevo?</p><a href="index.html#newsletter">Avisame por correo</a></div>
+  </div>
+</section>
+
 <!-- Footer (igual que el index) -->
 <footer>
   <div class="ft-main">
@@ -780,8 +780,8 @@ body.has-iab-bar .hdr{top:48px;}
         </a>
         <nav class="ft-nav-links">
           <a href="index.html#catalogo">Catálogo</a>
-          <a href="gratis.html">🎁 Gratis</a>
-          <a href="interactivos.html">🎮 Interactivos</a>
+          <a href="gratis.html">Gratis</a>
+          <a href="interactivos.html">Interactivos</a>
           <a href="index.html#por-que">Nosotros</a>
           <a href="index.html#faq">FAQ</a>
           <a href="index.html#newsletter">Newsletter</a>
@@ -833,9 +833,10 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const NIVELES = {
   'inicial':'🧸 Inicial', '1ciclo':'1️⃣ 1° Ciclo',
   '2ciclo':'2️⃣ 2° Ciclo', 'secundaria':'🎒 Secundaria',
-  'multinivel':'🌎 Multinivel'
+  'multinivel':'🌎 Multinivel', 'dosciclos':'🎒 1.º a 6.º grado'
 };
 
+const niv = c => String(NIVELES[c] || c || '').replace(/^\S+\s/,'');
 let _data = null;
 let _filtroNivel = 'todos';
 let _filtroAcceso = 'todos';
@@ -857,8 +858,16 @@ function imgOpt(ruta, w){
   return 'https://wsrv.nl/?url=' + encodeURIComponent(host) + '&w=' + (w||600) + '&output=webp&q=80&we';
 }
 
+// Dibujos de Cofre Didáctico en lugar de los emojis
+const ICOS = {"🚀": "cohete", "📚": "libros", "🎮": "teclado", "🎁": "regalo", "📧": "sobre", "🧰": "cofre", "🌙": "luna", "⚡": "rayo", "🆓": "regalo", "✨": "brillos", "⏱️": "reloj", "❤️": "corazon", "↩️": "vuelve", "⏱": "reloj", "🎉": "fiesta", "🧸": "regalo", "1️⃣": "uno", "2️⃣": "dos", "🎒": "mochila", "🌎": "globo", "⚠️": "megafono", "📸": "cuadro", "🎵": "nota", "🧵": "une", "📘": "libro", "✉️": "sobre", "🛍️": "bolsa", "🔥": "fuego", "💎": "moneda", "🔍": "lupa", "🔤": "abc", "🎲": "dado", "🔑": "llave", "📅": "calen", "🗺️": "mapa", "💙": "corazonc", "🛒": "bolsa", "☀️": "sol", "🎈": "globo", "🔎": "lupa", "✏️": "lapiz", "🔀": "mezcla", "🃏": "carta", "🔗": "une", "📝": "texto", "✅": "si", "🏆": "trofeo", "🎱": "bolilla", "🗝️": "llave", "🕵️": "detective", "🧺": "canasta", "🎭": "teatro", "🧩": "pieza", "📜": "rollo", "🧭": "brujula", "🐉": "corona"};
+{ const L = Object.keys(ICOS).sort((a,b) => b.length - a.length), R = new RegExp('(' + L.map(e => e + (/\uFE0F$/.test(e) ? '' : '\uFE0F?')).join('|') + ')', 'g');
+  const pasa = n => { if (n.nodeType === 1 && /^(SCRIPT|STYLE|SELECT|TEXTAREA)$/.test(n.tagName)) return; const A = []; if (n.nodeType === 3) A.push(n); else if (n.nodeType === 1) { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while (x = w.nextNode()) if (!x.parentElement.closest('script,style,select,textarea')) A.push(x); }
+    A.forEach(t => { R.lastIndex = 0; if (!t.parentNode || !R.test(t.data)) return; const f = document.createDocumentFragment(); let i = 0; R.lastIndex = 0; for (const m of t.data.matchAll(R)) { f.append(t.data.slice(i, m.index)); const im = new Image(); im.className = 'ico-i'; im.alt = ''; im.width = im.height = 24; im.loading = 'lazy'; im.src = 'plataformas/icos/' + (ICOS[m[1]] || ICOS[m[1].replace(/\uFE0F/g,'')]) + '.svg'; f.append(im); i = m.index + m[0].length; } f.append(t.data.slice(i)); t.replaceWith(f); }); };
+  document.addEventListener('DOMContentLoaded', () => { pasa(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(pasa))).observe(document.body, { childList:true, subtree:true }); }); }
+
+// si falla la lista de cuadernillos, los juegos se muestran igual
 fetch('productos.json?v=' + Math.floor(Date.now() / 60000))
-  .then(r => r.json())
+  .then(r => r.ok ? r.json() : null).catch(() => null).then(d => d || { productos:[] })
   .then(async data => { /* lo último que subiste aparece primero */ if (data && Array.isArray(data.productos)) data.productos = data.productos.slice().reverse(); _data = data; await catCargar(); aplicarConfig(); render(); autoAbrir(); })
   .catch(err => {
     console.error('Error cargando productos.json', err);
@@ -963,8 +972,8 @@ function tarjeta(x){
       ? `<div class="card-i-tag gratis">🎁 Gratis</div>`
       : `<div class="card-i-tag pago mv-no">💎 De pago</div>`;
     const meta = [];
-    if (x.nivelGrupo) meta.push(`<span class="chip-meta">${NIVELES[x.nivelGrupo]||x.nivelGrupo}</span>`);
-    if (x.tematica)   meta.push(`<span class="chip-meta mv-no">📚 ${({efemerides:'Efemérides',lengua:'Prácticas del Lenguaje',literatura:'Prácticas del Lenguaje',matematica:'Matemática',ciencias:'Ciencias',juegos:'Juegos',laminas:'Láminas'})[x.tematica]||x.tematica}</span>`);
+    if (x.nivelGrupo) meta.push(`<span class="chip-meta">${niv(x.nivelGrupo)}</span>`);
+    if (x.tematica)   meta.push(`<span class="chip-meta mv-no">${({efemerides:'Efemérides',lengua:'Prácticas del Lenguaje',literatura:'Prácticas del Lenguaje',matematica:'Matemática',ciencias:'Ciencias',juegos:'Juegos',laminas:'Láminas'})[x.tematica]||x.tematica}</span>`);
     const precio = x.acceso === 'gratis'
       ? `<span class="price gratis">¡Gratis!</span>`
       : (x.precio ? `<span class="price">$${(x.precio).toLocaleString('es-AR')}</span>` : '');
@@ -978,11 +987,11 @@ function tarjeta(x){
         </div>
         <div class="card-i-bd">
           ${meta.length?`<div class="card-i-meta">${meta.join('')}</div>`:''}
-          <h3 class="card-i-tt">${x.nombre}</h3>
+          <h3 class="card-i-tt">${limpio(x.nombre)}</h3>
           <p class="card-i-de">${x.descripcion||''}</p>
           <div class="card-i-foot">
             ${precio || '<span></span>'}
-            <button class="btn-play" onclick="abrirModal('${x.id}')">▶ Probar</button>
+            <button class="btn-play" onclick="abrirModal('${x.id}')">Probar</button>
           </div>
         </div>
       </div>`;
@@ -1000,7 +1009,7 @@ const h = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;'
 const urlOk = u => /^(https?:\/\/|data:image\/)/i.test(u || '') || /^[\w./-]+$/.test(u || '') ? u : '#';
 const llano = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ]+/g,' ').trim();
 async function catCargar(){
-  try { const r = await fetch('plataformas/catalogo.json?v=' + Math.floor(Date.now() / 60000)); if (r.ok) _cat = await r.json(); } catch(e){ _cat = null; }
+  try { const r = await fetch('plataformas/catalogo.json?v=' + Math.floor(Date.now() / 60000)); if (r.ok) _cat = await r.json(); (_cat && _cat.temas || []).forEach(t => { if (t.n2) t.ciclo = 'dosciclos'; }); } catch(e){ _cat = null; }
   // los que se abren otro día todavía no aparecen
   if (_cat && Array.isArray(_cat.temas)) _cat.temas = _cat.temas.filter(t => !t.desde || hoyI() >= Date.parse(t.desde + 'T00:00:00-03:00'));
   try { viajePinta(); } catch(e){}
@@ -1035,14 +1044,14 @@ function catRender(){
   const cua = listarInteractivos().map(x => Object.assign(x, { _mes: meses[x.id] || 0 }));
   const E = efemerides(cua);
   if (_v.efePedida) { const g = E.find(x => llano(x.t).includes(_v.efePedida) || x.id === _v.efePedida); if (g) _v.efe = g.id; _v.efePedida = ''; }
-  const cicOk = c => !_v.cic || !c || c === _v.cic || c === 'multinivel', q = llano(_v.q), busca = (...t) => !q || llano(t.join(' ')).includes(q);
+  const cicOk = c => !_v.cic || !c || c === _v.cic || c === 'multinivel' || (c === 'dosciclos' && /^[12]ciclo$/.test(_v.cic)), q = llano(_v.q), busca = (...t) => !q || llano(t.join(' ')).includes(q);
   const base = o => (!_v.efe || o._efe === _v.efe);
   const C = cua.filter(x => base(x) && cicOk(x.nivelGrupo) && busca(x.nombre, x.tematica, x.descripcion));
   const P = _cat.temas.filter(t => t.pp && base(t) && cicOk(t.ciclo) && busca(t.t, t.tema, 'pasapalabra'));
   const J = _cat.temas.filter(t => (t.juegos || []).length && base(t) && cicOk(t.ciclo)).map(t => Object.assign({}, t, { juegos: t.juegos.filter(j => (!_v.tipo || j.k === _v.tipo) && busca(t.t, t.tema, j.n)) })).filter(t => t.juegos.length);
   const nJ = J.reduce((n,t) => n + t.juegos.length, 0);
 
-  const T = [['todo','✨','Todo',C.length + P.length + nJ],['cuadernillos','📘','Cuadernillos interactivos',C.length],['pasapalabras','🔤','Pasapalabras',P.length],['juegos','🎲','Juegos',nJ]];
+  const T = [['todo','🧰','Todo',C.length + P.length + nJ],['cuadernillos','📘','Cuadernillos interactivos',C.length],['pasapalabras','🔤','Pasapalabras',P.length],['juegos','🎲','Juegos',nJ]];
   $('#tabs-i').hidden = false; $('#barra-i').hidden = false; $('#filtros').hidden = true;
   $('#tabs-i').innerHTML = T.map(t => `<button type="button" class="tab-i" role="tab" data-ver="${t[0]}" aria-selected="${_v.ver === t[0]}">${t[1]} ${t[2]} <span class="n">${t[3]}</span></button>`).join('');
   const cic = [...new Set(cua.map(x => x.nivelGrupo).concat(_cat.temas.map(t => t.ciclo)).filter(c => NIVELES[c] && c !== 'multinivel'))].sort();
@@ -1065,7 +1074,7 @@ function catRender(){
   const u = new URLSearchParams(); if (_v.ver !== 'todo') u.set('ver', _v.ver); if (_v.tipo) u.set('juego', _v.tipo); if (_v.efe) u.set('efemeride', _v.efe); if (_v.cic) u.set('ciclo', _v.cic);
   if (!new URLSearchParams(location.search).get('probar')) try { history.replaceState({}, document.title, location.pathname + (u.toString() ? '?' + u : '')); } catch(e){}
 }
-const cicTx = c => NIVELES[c] ? `<span class="chip-meta">${NIVELES[c]}</span>` : '';
+const cicTx = c => NIVELES[c] ? `<span class="chip-meta">${niv(c)}</span>` : '';
 // acceso de cada recurso: gratis, gratis por unos días, con correo o con el código del cuadernillo
 const promoI = t => { const g = t.gratis; return g && g.h && hoyI() <= Date.parse(g.h + 'T23:59:59-03:00') && (!g.d || hoyI() >= Date.parse(g.d + 'T00:00:00-03:00')) ? g.h : ''; };
 const accI = (t, a) => !t.prot || promoI(t) ? 'libre' : a || 'codigo';
@@ -1075,19 +1084,19 @@ const compra = t => t.tienda ? `<a class="cua" href="${h(urlOk(t.tienda))}" targ
 const fondo = t => `--c1:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[0]) ? t.col[0] : '#7B61FF'};--c2:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[1]) ? t.col[1] : '#2196F3'}`;
 function tPasa(t){
   return `<div class="card-i"><a class="card-i-media pp" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}" aria-label="Jugar ${h(t.t)}">${etq(t, t.ppa)}${t.img ? `<img src="${h(imgOpt(t.img,600))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${h(_imgAbs(urlOk(t.img)))}'">` : '<div class="ic-g" aria-hidden="true">🔤</div>'}<div class="card-i-overlay"></div><div class="card-i-play" aria-hidden="true">▶</div></a>
-    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}${t.f ? `<span class="chip-meta">📅 ${h(t.f)}</span>` : ''}</div><h3 class="card-i-tt">${h(t.t)}</h3><p class="card-i-de">Definiciones de la A a la Z para jugar en equipos o en casa.</p>
-    <div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">▶ Jugar</a></div></div></div>`;
+    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}${t.f ? `<span class="chip-meta">${h(t.f)}</span>` : ''}</div><h3 class="card-i-tt">${h(t.t)}</h3><p class="card-i-de">Definiciones de la A a la Z para jugar en equipos o en casa.</p>
+    <div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Jugar</a></div></div></div>`;
 }
 function tJuego(t,j){
   const og = urlOk(j.img || String(j.u).replace(/\/?$/,'/og.jpg'));
   return `<div class="card-i jgo"><a class="card-i-media" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}" aria-label="Jugar ${h(j.n)} de ${h(t.tema)}">${etq(t, j.a)}<div class="ic-g" aria-hidden="true">${h(j.ic)}</div><img style="position:relative" src="${h(j.img ? og : imgOpt(og,600))}" alt="" loading="lazy" onerror="this.remove()"></a>
-    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}</div><h3 class="card-i-tt">${h(j.n)}</h3><p class="card-i-de">${h(t.tema)}</p><div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}">▶ Jugar</a></div></div></div>`;
+    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}</div><h3 class="card-i-tt">${h(j.n)}</h3><p class="card-i-de">${h(t.tema)}</p><div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}">Jugar</a></div></div></div>`;
 }
 function tTema(t){
   const ab = _v.abiertos[t.id] || _v.q, L = ab ? t.juegos : t.juegos.slice(0,8), mixto = t.juegos.some(j => accI(t, j.a) !== 'codigo'), p = t.prot && promoI(t);
   return `<article class="tema-i" style="${fondo(t)}"><div class="tema-i-img${t.gimg ? ' ap' : ''}">${(t.gimg||t.img) ? `${t.gimg ? `<picture><source media="(max-width:700px)" srcset="${h(imgOpt(String(t.gimg).replace(/tapa\.jpg$/,'og.jpg'),800))}">` : ''}<img src="${h(imgOpt(t.gimg||t.img,500))}" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};if(this.previousElementSibling)this.previousElementSibling.remove();this.src='${h(_imgAbs(urlOk(t.gimg||t.img)))}'">${t.gimg ? '</picture>' : ''}` : ''}</div><div class="tema-i-bd"><h4>${h(t.tema)}</h4><p>${[t.f, NIVELES[t.ciclo] ? NIVELES[t.ciclo].replace(/^\S+\s/,'') : '', t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'), p ? 'todo gratis hasta el ' + fechaI(p) : !t.prot ? 'todo gratis' : ''].filter(Boolean).map(h).join(', ')}</p>
     <div class="jts">${L.map(j => `<a class="jt" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><i aria-hidden="true">${h(j.ic)}</i><span>${h(j.n)}${t.prot && !promoI(t) && mixto ? { libre:'<em>Gratis</em>', correo:'<em>Con tu correo</em>', codigo:'' }[accI(t, j.a)] : ''}</span></a>`).join('')}</div>
-    <div class="tema-i-pie">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">🗺️ Jugar el recorrido</a>` : ''}${t.juegos.length > 8 && !_v.q ? `<button type="button" data-abre="${h(t.id)}">${ab ? 'Ver menos' : 'Ver los ' + t.juegos.length}</button>` : ''}${t.pp ? `<a href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? compra(t).replace('class="cua" ','') : ''}</div></div></article>`;
+    <div class="tema-i-pie">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">Jugar el recorrido</a>` : ''}${t.juegos.length > 8 && !_v.q ? `<button type="button" data-abre="${h(t.id)}">${ab ? 'Ver menos' : 'Ver los ' + t.juegos.length}</button>` : ''}${t.pp ? `<a href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? compra(t).replace('class="cua" ','') : ''}</div></div></article>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-ver],[data-tipo],[data-abre],[data-limpia],[data-ev]'); if (!b) return; const d = b.dataset;
