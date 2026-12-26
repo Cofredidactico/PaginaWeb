@@ -614,6 +614,7 @@ body.has-iab-bar .hdr{top:48px;}
   if(document.body) build(); else document.addEventListener('DOMContentLoaded', build);
 })();
 </script>
+<link rel="stylesheet" href="movil.css?v=1" />
 </head>
 <body>
 
@@ -920,10 +921,10 @@ function tarjeta(x){
     const ribbon = x.etiqueta === 'nuevo' ? `<div class="card-i-ribbon">🔥 Nuevo</div>` : '';
     const acceso = x.acceso === 'gratis'
       ? `<div class="card-i-tag gratis">🎁 Gratis</div>`
-      : `<div class="card-i-tag pago">💎 De pago</div>`;
+      : `<div class="card-i-tag pago mv-no">💎 De pago</div>`;
     const meta = [];
     if (x.nivelGrupo) meta.push(`<span class="chip-meta">${NIVELES[x.nivelGrupo]||x.nivelGrupo}</span>`);
-    if (x.tematica)   meta.push(`<span class="chip-meta">📚 ${x.tematica}</span>`);
+    if (x.tematica)   meta.push(`<span class="chip-meta mv-no">📚 ${({efemerides:'Efemérides',lengua:'Prácticas del Lenguaje',literatura:'Prácticas del Lenguaje',matematica:'Matemática',ciencias:'Ciencias',juegos:'Juegos',laminas:'Láminas'})[x.tematica]||x.tematica}</span>`);
     const precio = x.acceso === 'gratis'
       ? `<span class="price gratis">¡Gratis!</span>`
       : (x.precio ? `<span class="price">$${(x.precio).toLocaleString('es-AR')}</span>` : '');
@@ -1012,7 +1013,7 @@ function catRender(){
   if ((_v.ver === 'todo' || _v.ver === 'pasapalabras') && P.length) out += `<div class="bloque-i">${cab('Pasapalabras','El rosco de cada efeméride, de la A a la Z.','pasapalabras',P.length,3)}${uno ? prot(P) : ''}<div class="grid-i">${(uno ? P : P.slice(0,3)).map(tPasa).join('')}</div></div>`;
   if ((_v.ver === 'todo' || _v.ver === 'juegos') && J.length) out += `<div class="bloque-i">${cab('Juegos','Trivia, sopa de letras, bingo, aventuras y más, con las palabras de cada tema.','juegos',J.length,2)}${uno ? prot(J) : ''}${_v.tipo ? `<div class="grid-i">${J.map(t => t.juegos.map(j => tJuego(t,j)).join('')).join('')}</div>` : `<div class="temas-i">${(uno ? J : J.slice(0,2)).map(tTema).join('')}</div>`}</div>`;
   X.innerHTML = out || `<div class="empty"><div class="empty-em">🔍</div><h3>No hay recursos con esa búsqueda</h3><p>Probá con otra efeméride o <button type="button" data-limpia style="color:var(--purple);font-weight:800;text-decoration:underline;">quitá los filtros</button>.</p></div>`;
-  $$('.reveal', X).forEach(e => e.classList.add('in'));
+  $$('.reveal', X).forEach(e => e.classList.add('in')); initReveal();
   const u = new URLSearchParams(); if (_v.ver !== 'todo') u.set('ver', _v.ver); if (_v.tipo) u.set('juego', _v.tipo); if (_v.efe) u.set('efemeride', _v.efe); if (_v.cic) u.set('ciclo', _v.cic);
   if (!new URLSearchParams(location.search).get('probar')) try { history.replaceState({}, document.title, location.pathname + (u.toString() ? '?' + u : '')); } catch(e){}
 }
@@ -1031,7 +1032,7 @@ function tPasa(t){
 }
 function tJuego(t,j){
   const og = urlOk(j.img || String(j.u).replace(/\/?$/,'/og.jpg'));
-  return `<div class="card-i"><a class="card-i-media" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}" aria-label="Jugar ${h(j.n)} de ${h(t.tema)}">${etq(t, j.a)}<div class="ic-g" aria-hidden="true">${h(j.ic)}</div><img style="position:relative" src="${h(j.img ? og : imgOpt(og,600))}" alt="" loading="lazy" onerror="this.remove()"></a>
+  return `<div class="card-i jgo"><a class="card-i-media" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}" aria-label="Jugar ${h(j.n)} de ${h(t.tema)}">${etq(t, j.a)}<div class="ic-g" aria-hidden="true">${h(j.ic)}</div><img style="position:relative" src="${h(j.img ? og : imgOpt(og,600))}" alt="" loading="lazy" onerror="this.remove()"></a>
     <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}</div><h3 class="card-i-tt">${h(j.n)}</h3><p class="card-i-de">${h(t.tema)}</p><div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}">▶ Jugar</a></div></div></div>`;
 }
 function tTema(t){
@@ -1211,8 +1212,14 @@ pintarIconoTema();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('serviceworker.js').catch(function(){});});}
 </script>
 <button class="to-top" id="to-top" type="button" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-<nav class="bottom-nav" aria-label="Navegación principal"><a href="index.html#catalogo"><span class="bn-ico">🛍️</span>Catálogo</a><a href="gratis.html"><span class="bn-ico">🎁</span>Gratis</a><a href="interactivos.html" class="active"><span class="bn-ico">🎮</span>Interactivos</a>
-  <a href="herramientas.html"><span class="bn-ico">🧰</span>Aula</a><a href="index.html"><span class="bn-ico">🏠</span>Inicio</a></nav>
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <a href="index.html#catalogo"><span class="bn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>Catálogo</a>
+  <a href="gratis.html"><span class="bn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3.5 8 4.5 8.5 8 12 8zm0 0s1.5-4.5 4-3.5-.5 3.5-4 3.5z"/></svg></span>Gratis</a>
+  <a href="interactivos.html" class="active" aria-current="page"><span class="bn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4M15.5 12h.01M18 14h.01"/></svg></span>Interactivos</a>
+  <a href="herramientas.html"><span class="bn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>Aula</a>
+  <a href="index.html?buscar=1"><span class="bn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Buscar</a>
+</nav>
 <script>(function(){var t=document.getElementById("to-top");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>600);},{passive:true});})();</script>
+<script defer src="movil.js?v=1"></script>
 </body>
 </html>
