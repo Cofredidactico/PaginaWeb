@@ -29,6 +29,7 @@
 <link rel="dns-prefetch" href="https://wsrv.nl" />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" /></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&text=ElgranviajeCofd%20&display=swap" media="print" onload="this.media='all'" />
 
 <style>
 /* ═════════════════════════════════════════════════════════
@@ -245,6 +246,32 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em;l
 .chip-i .count{margin-left:6px;font-size:.72rem;background:var(--bg-2);padding:1px 7px;border-radius:99px;color:var(--ink-3);}
 .chip-i.on .count{background:rgba(255,255,255,.18);color:#fff;}
 
+/* ─── El gran viaje de Cofre ─── */
+.viaje-i{padding:22px 24px 0;}
+.viaje-in{position:relative;max-width:1200px;margin:0 auto;border-radius:28px;overflow:hidden;background:#0B3C7A;color:#fff;box-shadow:0 20px 44px -14px rgba(11,60,122,.5);}
+.viaje-ar img{width:100%;height:420px;object-fit:cover;object-position:100% 50%;}
+.viaje-tx{position:absolute;inset:0;width:64%;padding:0 17% 0 52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;background:linear-gradient(90deg,#0B3C7A 60%,rgba(11,60,122,0));}
+.viaje-tx h2{font:400 clamp(2.5rem,4.6vw,3.9rem)/.98 'Luckiest Guy','Outfit',sans-serif;letter-spacing:.01em;color:#fff;text-wrap:balance;}
+.viaje-tx p{margin:0;font-size:1.12rem;line-height:1.5;font-weight:600;color:#E4F0FF;}
+.viaje-bt{display:flex;gap:12px;flex-wrap:wrap;}
+.viaje-bt a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:0 26px;border-radius:18px;font:800 1.12rem 'Outfit','Nunito',sans-serif;}
+.viaje-go{background:#FFC93C;color:#1B1530;box-shadow:0 5px 0 #C98A12;}
+.viaje-go:active{transform:translateY(4px);box-shadow:0 1px 0 #C98A12;}
+.viaje-app{background:#1E5597;color:#fff;padding:0 22px 0 16px!important;}
+.viaje-app:hover{background:#2867B2;}
+.viaje-app svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.viaje-bt a:focus-visible{outline:4px solid #FFE27A;outline-offset:3px;}
+.viaje-tx .viaje-es{font-size:.98rem;color:#FFE6A6;}
+@media(max-width:760px){
+  .viaje-i{padding:14px 16px 0;}
+  .viaje-in{border-radius:24px;}
+  .viaje-ar img{height:auto;aspect-ratio:900/600;object-position:50% 20%;}
+  .viaje-tx{position:static;width:auto;padding:18px 18px 22px;background:none;gap:12px;}
+  .viaje-tx h2{font-size:clamp(2rem,9.6vw,2.7rem);}
+  .viaje-tx p{font-size:1.02rem;}
+  .viaje-bt{width:100%;display:grid;gap:12px;margin-top:4px;}
+}
+@media(max-width:360px){.viaje-ar img{aspect-ratio:900/430;}.viaje-tx{padding:14px 16px 20px;gap:10px;}}
 /* ─── Interactivos por tipo: pestañas, filtros, pasapalabras y juegos ─── */
 .tabs-i[hidden],.barra-i[hidden],.tipos-i[hidden],.filtros-i[hidden],.grid-i[hidden]{display:none!important;}
 .tabs-i{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
@@ -639,6 +666,19 @@ body.has-iab-bar .hdr{top:48px;}
   </div>
 </header>
 
+<!-- El gran viaje de Cofre -->
+<section class="viaje-i" aria-labelledby="viaje-t">
+  <div class="viaje-in">
+    <picture class="viaje-ar"><source media="(max-width:760px)" srcset="plataformas/viaje/portada-c.webp" width="900" height="720"><img src="plataformas/viaje/portada.webp" width="1760" height="660" alt="Cofre viaja en globo sobre el mapa de la Argentina" fetchpriority="high"></picture>
+    <div class="viaje-tx">
+      <h2 id="viaje-t">El gran viaje de Cofre</h2>
+      <p>Subite al globo y recorré la historia argentina. Cada efeméride es un destino con juegos, un pasapalabra y un tesoro para encontrar.</p>
+      <div class="viaje-bt"><a class="viaje-go" id="viaje-go" href="plataformas/viaje/" data-ev="viaje-jugar">Jugar gratis</a><a class="viaje-app" href="plataformas/viaje/?instalar=1" data-ev="viaje-instalar-boton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>Instalar como app</a></div>
+      <p class="viaje-es" id="viaje-es" hidden></p>
+    </div>
+  </div>
+</section>
+
 <!-- Hero -->
 <section class="hero-i">
   <div class="wrap hero-grid">
@@ -963,11 +1003,19 @@ async function catCargar(){
   try { const r = await fetch('plataformas/catalogo.json?v=' + Math.floor(Date.now() / 60000)); if (r.ok) _cat = await r.json(); } catch(e){ _cat = null; }
   // los que se abren otro día todavía no aparecen
   if (_cat && Array.isArray(_cat.temas)) _cat.temas = _cat.temas.filter(t => !t.desde || hoyI() >= Date.parse(t.desde + 'T00:00:00-03:00'));
+  try { viajePinta(); } catch(e){}
   const p = new URLSearchParams(location.search);
   if (['cuadernillos','pasapalabras','juegos'].includes(p.get('ver'))) _v.ver = p.get('ver');
   if (p.get('juego')) { _v.ver = 'juegos'; _v.tipo = p.get('juego'); }
   if (p.get('ciclo') && NIVELES[p.get('ciclo')]) _v.cic = p.get('ciclo');
   if (p.get('efemeride')) _v.efePedida = llano(p.get('efemeride'));
+}
+// cómo viene «El gran viaje de Cofre»: destinos abiertos y lo que ya jugó en este dispositivo
+function viajePinta(){
+  let g = null; try { g = JSON.parse(localStorage.getItem('cofre-viaje') || 'null'); } catch(e){}
+  const n = g && g.tes ? Object.keys(g.tes).length : 0, ab = _cat ? _cat.temas.filter(t => t.hub).length : 0, e = $('#viaje-es');
+  if (g && g.his) $('#viaje-go').textContent = 'Seguir el viaje';
+  e.textContent = n ? `Ya encontraste ${n} ${n === 1 ? 'tesoro' : 'tesoros'}.` : ab ? `${ab === 1 ? 'Ya se abrió el primer destino' : 'Ya hay ' + ab + ' destinos abiertos'} y vienen más.` : ''; e.hidden = !e.textContent;
 }
 function catHay(){ return !!(_cat && Array.isArray(_cat.temas) && _cat.temas.length); }
 
