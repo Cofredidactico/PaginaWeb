@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Mi personaje | El gran viaje de Cofre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>html,body{margin:0;height:100%;background:#CDE7FC}body{font-family:Nunito,system-ui,sans-serif}#pj{min-height:100dvh}body>*:not(#pj),#pj>*:not(.pj-vest){display:none!important}</style></head><body><div id="pj"></div>
+<script>
+// abre el vestidor de los juegos: usa el mismo motor que ya está publicado, así siempre tiene toda la ropa
+(function(){ var av=function(m){ if(parent!==window) parent.postMessage(m,'*'); else if(m!=='cofre-vestidor-listo') location.replace('./'); }, j=new URLSearchParams(location.search).get('j')||'', W='https://cofredidactico.com.ar/plataformas/', falla=function(){ av('cofre-vestidor-error'); };
+if(j.indexOf(W)!==0) return falla(); if(location.hostname==='cofredidactico.com.ar') j=j.slice(29);
+fetch(j).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(h){ var m=/\.\.\/motor\/(pj-[\w]+\.js)/.exec(h); if(!m) throw 0; var s=document.createElement('script'); s.src=(location.hostname==='cofredidactico.com.ar'?'/plataformas/':W)+'motor/'+m[1]; s.onerror=falla; s.onload=function(){ try{ abre(); }catch(e){ console.warn(e); falla(); } }; document.head.appendChild(s); }).catch(falla);
+function abre(){ try{ sessionStorage.setItem('pjsq:viaje-vestidor','1'); }catch(e){} var c=document.getElementById('pj'), it=['Globo','Cofre','Mapa','Farol','Mate','Bandera','Campana','Poncho'].map(function(p,i){ return {p:p,d:'Palabra '+(i+1),l:p[0]}; }); PJ.jugar(c,{id:'viaje-vestidor',tipo:'memo',titulo:'El gran viaje de Cofre',tema:'El gran viaje de Cofre',items:it,palabras:it}); var n=0, t=setInterval(function(){ var b=c.querySelector('.pj-yo-f'); if(b){ clearInterval(t); b.click(); var v=c.querySelector('.pj-vest'); if(!v) return falla(); av('cofre-vestidor-listo'); var o=setInterval(function(){ if(!c.querySelector('.pj-vest')){ clearInterval(o); setTimeout(function(){ av('cofre-vestidor-fin'); },620); } },150); } else if(++n>50){ clearInterval(t); falla(); } },100); }
+})();
+</script></body></html>
