@@ -68,7 +68,8 @@
           "texto": "El cuadernillo está pensado de manera muy didáctica y visual. Me encantó la variedad de propuestas y la calidad de las imágenes. ¡Un recurso completo y listo para usar!” — Docente de Nivel Primario"
         }
       ],
-      "mostrarEnInteractivos": false
+      "mostrarEnInteractivos": false,
+      "resumen": "Ocho clases sobre los hechos del 18 al 25 de Mayo, con fundamentación y actividades para imprimir."
     },
     {
       "nombre": "Plataforma Interactiva - Revolución de Mayo",
@@ -91,7 +92,8 @@
       "link": "https://cofredidactico.empretienda.com.ar/novedades/plataforma-interactiva-revolucion-de-mayo",
       "activo": true,
       "destacado": false,
-      "mostrarEnInteractivos": true
+      "mostrarEnInteractivos": true,
+      "resumen": "Juegos y actividades en pantalla para aprender la Revolución de Mayo."
     },
     {
       "nombre": "Día de la Escarapela",
@@ -134,7 +136,8 @@
         {
           "id": "revolucion-mayo"
         }
-      ]
+      ],
+      "resumen": "Secuencia para conocer este símbolo patrio, con lectura, escritura y juegos."
     },
     {
       "nombre": "Plataforma Interactiva - Día de la Escarapela",
@@ -156,7 +159,8 @@
       "link": "https://cofredidactico.empretienda.com.ar/novedades/plataforma-interactiva-dia-de-la-escarapela",
       "activo": true,
       "destacado": false,
-      "mostrarEnInteractivos": true
+      "mostrarEnInteractivos": true,
+      "resumen": "Juegos por niveles de dificultad para conocer este símbolo patrio."
     },
     {
       "nombre": "Moldeo, Trazo y Busco",
@@ -180,7 +184,8 @@
       "destacado": false,
       "previews": [
         "images/preview-moldeo-trazo-y-busco-1780888608693.jpg"
-      ]
+      ],
+      "resumen": "Los números del 1 al 9 con masa, trazos y búsqueda visual."
     },
     {
       "nombre": "Ambiente alfabetizador de Mesa",
@@ -206,7 +211,8 @@
         "images/preview-ambiente-alfabetizador-de-mesa-1780888696800.jpg",
         "images/preview-ambiente-alfabetizador-de-mesa-1780888699538.jpg",
         "images/preview-ambiente-alfabetizador-de-mesa-1780888702932.jpg"
-      ]
+      ],
+      "resumen": "Abecedarios, números y días de la semana para tener siempre a mano."
     },
     {
       "nombre": "Abecedario Silábico",
@@ -227,7 +233,8 @@
       "formato": "PDF-A4-Color",
       "link": "https://drive.google.com/file/d/1ezr9YIUiCKrtvJ_IBhZYbrO96OFzzctH/view?usp=drive_link",
       "activo": true,
-      "destacado": false
+      "destacado": false,
+      "resumen": "Todas las letras con sus sílabas, para acompañar la lectoescritura."
     },
     {
       "nombre": "Flipbook 24 de Marzo",
@@ -248,7 +255,8 @@
       "formato": "PDF-A4-Color",
       "link": "https://drive.google.com/drive/folders/1P4NJ694yP5rQDNTbLkUITJnVaS7cNhNC",
       "activo": true,
-      "destacado": false
+      "destacado": false,
+      "resumen": "Explica el 24 de marzo a los chicos, con un librito recortable para armar."
     },
     {
       "nombre": "Caperucita Roja",
@@ -276,7 +284,8 @@
         "images/preview-caperucita-roja-1780883762847.jpg",
         "images/preview-caperucita-roja-1780883766628.jpg",
         "images/preview-caperucita-roja-1780883770110.jpg"
-      ]
+      ],
+      "resumen": "El cuento con pictogramas, para trabajar comprensión lectora y vocales."
     },
     {
       "nombre": "El Hombrecito de Jengibre",
@@ -304,7 +313,8 @@
         "images/preview-el-hombrecito-de-jengibre-1780883689133.jpg",
         "images/preview-el-hombrecito-de-jengibre-1780883691799.jpg",
         "images/preview-el-hombrecito-de-jengibre-1780883696211.jpg"
-      ]
+      ],
+      "resumen": "El cuento con pictogramas, con actividades de lengua y matemática."
     },
     {
       "nombre": "Canciones y Poemas",
@@ -332,7 +342,8 @@
         "images/preview-canciones-y-poemas-1780883928139.jpg",
         "images/preview-canciones-y-poemas-1780883930364.jpg",
         "images/preview-canciones-y-poemas-1780883932584.jpg"
-      ]
+      ],
+      "resumen": "Actividades con «Cucú cantaba la rana» para el lenguaje y la memoria."
     },
     {
       "nombre": "Cuadernillo de Vocales",
@@ -358,7 +369,8 @@
       "destacado": false,
       "previews": [
         "images/preview-cuadernillo-de-vocales-1780884482628.jpg"
-      ]
+      ],
+      "resumen": "Cada vocal con trazos, adivinanzas y palabras con imagen."
     },
     {
       "nombre": "Mis Primeros Números (1 al 10)",
@@ -383,7 +395,8 @@
       "destacado": false,
       "previews": [
         "images/preview-mis-primeros-numeros-1-al-10-1780884051626.jpg"
-      ]
+      ],
+      "resumen": "Los números del 1 al 10 con rimas, trazos e imágenes."
     },
     {
       "nombre": "Pack Abecedario Argentino",
@@ -409,7 +422,8 @@
       "previews": [
         "images/preview-pack-abecedario-argentino-1780885203706.jpg",
         "images/preview-pack-abecedario-argentino-1780885206558.jpg"
-      ]
+      ],
+      "resumen": "Cuatro abecedarios para el aula, con sílabas, imágenes y todas las letras."
     },
     {
       "nombre": "Día Nacional de la Memoria por la Verdad y la Justicia",
@@ -441,7 +455,8 @@
         "images/preview-dia-nacional-de-la-memoria-por-la-verdad-y-la-justicia-1780885022597.jpg",
         "images/preview-dia-nacional-de-la-memoria-por-la-verdad-y-la-justicia-1780885026064.jpg",
         "images/preview-dia-nacional-de-la-memoria-por-la-verdad-y-la-justicia-1780885029075.jpg"
-      ]
+      ],
+      "resumen": "Infografías y actividades de reflexión para trabajar la fecha con respeto."
     },
     {
       "nombre": "Día Mundial del Agua",
@@ -472,7 +487,8 @@
         "images/preview-dia-mundial-del-agua-1780884922316.jpg",
         "images/preview-dia-mundial-del-agua-1780884928862.jpg",
         "images/preview-dia-mundial-del-agua-1780884932713.jpg"
-      ]
+      ],
+      "resumen": "Infografía, ciclo del agua para armar y juegos sobre cómo cuidarla."
     },
     {
       "nombre": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
@@ -505,7 +521,8 @@
         "images/preview-dia-del-veterano-y-de-los-caidos-en-la-guerra-de-malvinas-1780882263476.jpg",
         "images/preview-dia-del-veterano-y-de-los-caidos-en-la-guerra-de-malvinas-1780882266005.jpg",
         "images/preview-dia-del-veterano-y-de-los-caidos-en-la-guerra-de-malvinas-1780882268630.jpg"
-      ]
+      ],
+      "resumen": "Texto accesible y actividades para recordar el 2 de abril con respeto."
     },
     {
       "nombre": "Pasapalabra Malvinas",
@@ -531,7 +548,8 @@
       "previews": [
         "images/preview-pasapalabra-malvinas-1780884783640.jpg",
         "images/preview-pasapalabra-malvinas-1780884786757.jpg"
-      ]
+      ],
+      "resumen": "Rosco completo para la clase, con hoja para completar y respuestas con imágenes."
     },
     {
       "nombre": "Día Mundial de la Salud",
@@ -564,7 +582,8 @@
         "images/preview-dia-mundial-de-la-salud-1780788737399.jpg",
         "images/preview-dia-mundial-de-la-salud-1780788739792.jpg",
         "images/preview-dia-mundial-de-la-salud-1780788742226.jpg"
-      ]
+      ],
+      "resumen": "Hábitos saludables con recortes, juegos y propuestas de reflexión."
     },
     {
       "nombre": "Pasapalabra Día Mundial de la Salud",
@@ -592,7 +611,8 @@
         "images/preview-pasapalabra-dia-mundial-de-la-salud-1780884663002.jpg",
         "images/preview-pasapalabra-dia-mundial-de-la-salud-1780884666795.jpg",
         "images/preview-pasapalabra-dia-mundial-de-la-salud-1780884670541.jpg"
-      ]
+      ],
+      "resumen": "Rosco completo sobre la salud, con tarjetas, imágenes y hoja de registro."
     },
     {
       "nombre": "Los Tres Cerditos",
@@ -619,7 +639,8 @@
         "images/preview-los-tres-cerditos-1780882586039.jpg",
         "images/preview-los-tres-cerditos-1780882590722.jpg",
         "images/preview-los-tres-cerditos-1780882593004.jpg"
-      ]
+      ],
+      "resumen": "El cuento en imprenta mayúscula y con pictogramas, con juegos de lectura."
     },
     {
       "nombre": "Día de las Américas",
@@ -644,7 +665,8 @@
       "destacado": false,
       "previews": [
         "images/preview-dia-de-las-americas-1780885504478.jpg"
-      ]
+      ],
+      "resumen": "Juego de pistas para descubrir países por sus comidas, músicas y costumbres."
     },
     {
       "nombre": "Día Mundial de la Tierra",
@@ -677,7 +699,8 @@
         "images/preview-dia-mundial-de-la-tierra-1780882719288.jpg",
         "images/preview-dia-mundial-de-la-tierra-1780882721922.jpg",
         "images/preview-dia-mundial-de-la-tierra-1780882724812.jpg"
-      ]
+      ],
+      "resumen": "Plan de clases y actividades para aprender a cuidar el planeta."
     },
     {
       "nombre": "Día del Libro",
@@ -710,7 +733,8 @@
         "images/preview-dia-del-libro-1780883858321.jpg",
         "images/preview-dia-del-libro-1780883860644.jpg",
         "images/preview-dia-del-libro-1780883865074.jpg"
-      ]
+      ],
+      "resumen": "Plan de clases con lectura, escritura y juegos de palabras."
     },
     {
       "nombre": "Día del Animal",
@@ -743,7 +767,8 @@
         "images/preview-dia-del-animal-1780883089367.jpg",
         "images/preview-dia-del-animal-1780883093269.jpg",
         "images/preview-dia-del-animal-1780883095914.jpg"
-      ]
+      ],
+      "resumen": "Secuencia para conocer los animales y dónde viven, con lectura y conteo."
     },
     {
       "nombre": "Plataforma Interactiva Día del Trabajador",
@@ -763,7 +788,8 @@
       "imagen": "images/plataforma-interactiva-dia-del-trabajador-1779321227687.jpg",
       "link": "https://cofredidactico.empretienda.com.ar/novedades/dia-del-trabajador-plataforma-interactiva",
       "activo": true,
-      "destacado": false
+      "destacado": false,
+      "resumen": "Siete juegos en pantalla para conocer los oficios."
     },
     {
       "nombre": "Pack Mundial",
@@ -781,7 +807,8 @@
       "imagen": "images/producto-1779331841013.jpg",
       "link": "https://drive.google.com/drive/folders/19CSBH5AERU0mqpa0om07QVeP7_SnqPBU?usp=sharing",
       "activo": true,
-      "destacado": false
+      "destacado": false,
+      "resumen": "Cartel de bienvenida, calendario, tablas y etiquetas para ambientar el aula."
     },
     {
       "id": "17-de-junio-martin-miguel-de-guemes",
@@ -814,7 +841,8 @@
         "images/preview-producto-1780100531213.jpg",
         "images/preview-producto-1780100534078.jpg",
         "images/preview-producto-1780100536918.jpg"
-      ]
+      ],
+      "resumen": "La figura de Güemes y la lucha por la independencia, para los más chicos."
     },
     {
       "id": "17-de-junio-martin-miguel-de-guemes-segundo-ciclo",
@@ -844,7 +872,8 @@
         "images/preview-producto-1780292532230.jpg",
         "images/preview-producto-1780292535596.jpg",
         "images/preview-producto-1780292538440.jpg"
-      ]
+      ],
+      "resumen": "Secuencia sobre la vida de Güemes, con infografía y comprensión lectora."
     },
     {
       "id": "20-de-junio-dia-de-la-bandera",
@@ -877,7 +906,8 @@
         "images/preview-20-de-junio-dia-de-la-bandera-1780608089506.jpg",
         "images/preview-20-de-junio-dia-de-la-bandera-1780608093679.jpg",
         "images/preview-20-de-junio-dia-de-la-bandera-1780608096556.jpg"
-      ]
+      ],
+      "resumen": "Belgrano y la creación de la bandera, con lectura, juegos y códigos."
     },
     {
       "id": "martin-miguel-de-guemes",
@@ -900,7 +930,8 @@
       ],
       "demoUrl": "https://cofredidactico.github.io/MiguelMartindeGuemes/",
       "mostrarEnInteractivos": true,
-      "previewSegundos": 90
+      "previewSegundos": 90,
+      "resumen": "Biografía, línea de tiempo y juegos en pantalla sobre la vida de Güemes."
     },
     {
       "id": "9-de-julio-dia-de-la-independencia",
@@ -932,7 +963,8 @@
         "images/preview-producto-1782661017748.png",
         "images/preview-producto-1782661020670.png",
         "images/preview-producto-1782661023211.png"
-      ]
+      ],
+      "resumen": "Infografía, comprensión lectora y juegos sobre la Independencia."
     },
     {
       "id": "17-de-agosto-san-martin",
@@ -965,7 +997,8 @@
         "images/preview-producto-1785103975399.png",
         "images/preview-producto-1785103977976.png",
         "images/preview-producto-1785103982177.png"
-      ]
+      ],
+      "resumen": "La vida y los valores de San Martín, con lectura, escritura y juegos."
     },
     {
       "id": "plataforma-interactiva-jose-de-san-martin",
@@ -1000,7 +1033,8 @@
         "images/preview-plataforma-interactiva-jose-de-san-martin-1785987003378.jpeg",
         "images/preview-plataforma-interactiva-jose-de-san-martin-1785987010537.jpeg",
         "images/preview-plataforma-interactiva-jose-de-san-martin-1785987020046.jpeg"
-      ]
+      ],
+      "resumen": "Biografía, línea de tiempo y juegos en pantalla sobre San Martín."
     },
     {
       "id": "los-suenos-del-sapo",
@@ -1031,7 +1065,8 @@
         "images/preview-producto-1785983512820.png",
         "images/preview-producto-1785983520474.png",
         "images/preview-producto-1785983523494.png"
-      ]
+      ],
+      "resumen": "El cuento en imprenta mayúscula y con pictogramas, con actividades de lectura."
     },
     {
       "id": "10-de-noviembre-dia-de-la-tradicion",
@@ -1064,7 +1099,8 @@
         "images/preview-producto-1793132343087.png",
         "images/preview-producto-1793132347524.png",
         "images/preview-producto-1793132351495.png"
-      ]
+      ],
+      "resumen": "El gaucho, el mate y la chacarera, con infografía, lectura y juegos."
     },
     {
       "id": "plataforma-dia-de-la-tradicion",
@@ -1095,7 +1131,8 @@
         "images/preview-producto-1793846069153.jpg",
         "images/preview-producto-1793846074515.jpg",
         "images/preview-producto-1793846093224.png"
-      ]
+      ],
+      "resumen": "Treinta juegos, seis misiones y álbum de figuritas sobre la tradición."
     },
     {
       "id": "hansel-y-gretel",
@@ -1137,7 +1174,8 @@
         "images/preview-hansel-y-gretel-1794234790191.png",
         "images/preview-hansel-y-gretel-1794234792601.png",
         "images/preview-hansel-y-gretel-1794234795508.png"
-      ]
+      ],
+      "resumen": "El cuento en imprenta mayúscula y con pictogramas, con lectura y escritura."
     },
     {
       "id": "20-de-noviembre-dia-de-la-soberania-nacional",
@@ -1171,7 +1209,8 @@
         "images/preview-producto-1794678359346.png",
         "images/preview-producto-1794678362071.png"
       ],
-      "etiqueta": "nuevo"
+      "etiqueta": "nuevo",
+      "resumen": "La Vuelta de Obligado con lectura, escritura y matemática."
     }
   ],
   "$schema": "Editá este archivo desde /admin o a mano. Cada producto se renderiza como una card en la home.",
