@@ -1017,6 +1017,8 @@ async function catCargar(){
   // los que se abren otro día todavía no aparecen
   if (_cat && Array.isArray(_cat.temas)) _cat.temas = _cat.temas.filter(t => !t.desde || hoyI() >= Date.parse(t.desde + 'T00:00:00-03:00'));
   try { viajePinta(); } catch(e){}
+  // las ediciones en inglés se suman a la lista con su aclaración
+  if (_cat && Array.isArray(_cat.temas)) _cat.temas = _cat.temas.concat((Array.isArray(_cat.en) ? _cat.en : []).filter(t => t && t.id && (!t.desde || hoyI() >= Date.parse(t.desde + 'T00:00:00-03:00'))).map(t => Object.assign({}, t, { t: t.t + ' (en inglés)' })));
   const p = new URLSearchParams(location.search);
   if (['cuadernillos','pasapalabras','juegos'].includes(p.get('ver'))) _v.ver = p.get('ver');
   if (p.get('juego')) { _v.ver = 'juegos'; _v.tipo = p.get('juego'); }
