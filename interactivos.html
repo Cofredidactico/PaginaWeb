@@ -695,6 +695,42 @@ html body.i28{background:linear-gradient(var(--fon),var(--fon2) 900px)!important
 /* la portada del Pasapalabra se ve entera */
 .i28 .card-i-media.pp .card-i-tag{z-index:2}.i28 .card-i-media.pp img:not(.ico-i){position:absolute!important;inset:0;margin:auto;width:auto!important;height:auto!important;max-width:86%;max-height:88%;object-fit:contain!important;border-radius:10px;box-shadow:0 12px 28px rgba(18,35,63,.3)}
 @media(max-width:760px){.i28 .card-i-media.pp img:not(.ico-i){max-width:86%;max-height:calc(100% - 64px);inset:12px 0 48px;border-radius:7px}.i28 .card-i-media.pp .card-i-tag{left:0!important;right:0!important;width:max-content;margin:0 auto!important;bottom:10px!important}}
+
+/* ===== Interactivos · filas que se deslizan, como el catálogo ===== */
+.i28 .viaje-i{padding:20px 24px 0}.i28 .viaje-in{border-radius:28px}.i28 .viaje-ar img{height:272px}.i28 .viaje-tx{gap:10px;width:62%;padding:0 14% 0 40px}.i28 .viaje-tx h2{font-size:clamp(34px,3.6vw,48px)}.i28 .viaje-tx p{font-size:17px;line-height:1.4}.i28 .viaje-bt a{min-height:50px;font-size:17px;border-radius:16px}.i28 .viaje-tx .viaje-es{font-size:15px}
+.i28 .sec{padding:34px 0 16px}.i28 .cat-hd{margin:0 0 18px}.i28 .cat-hd h1{font-size:clamp(28px,3.6vw,40px);margin:0 0 6px}.i28 .cat-hd p{font-size:17px}
+.i28 .tabs-i{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;margin:0 0 12px;padding:6px;background:var(--pap);border-radius:22px;box-shadow:var(--som)}
+.i28 .tab-i{min-width:0;justify-content:center;min-height:54px;padding:0 10px;background:none;box-shadow:none;border-radius:17px}.i28 .tab-i i{font-style:normal;display:flex;font-size:18px}.i28 .tab-i .ico-i{margin:0;vertical-align:0}.i28 .tab-i[aria-selected=true]{box-shadow:none}.i28 .tab-i:not([aria-selected=true]):hover{background:var(--cel)}
+.i28 .barra-i{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));margin:0 0 14px}.i28 .barra-i input,.i28 .barra-i select{min-width:0;min-height:52px;font-size:16px;border-radius:16px;padding:0 16px}.i28 .barra-i select{max-width:none;padding-right:34px;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23537' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 11px center}html[data-theme=dark] .i28 .barra-i select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9C7DF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}.i28 .barra-i select.on{border-color:#0D47A1;background-color:var(--cel)}
+.i28 .act-i{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.i28 .act-i[hidden]{display:none}.i28 .act-i button{max-width:100%;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#0D47A1;color:#fff;font:600 15.5px/1.1 Fredoka,sans-serif;cursor:pointer}.i28 .act-i span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.i28 .act-i u{text-decoration:none;font-size:13px}.i28 .act-i .lim{background:none;color:var(--az);text-decoration:underline;text-underline-offset:3px}
+.i28 .bloque-i{margin:26px 0 34px}.i28 .bloque-hd{align-items:center;margin:0 0 12px}.i28 .bloque-hd>div:first-child{min-width:0}.i28 .bloque-hd h2{margin:0;font:700 clamp(22px,2.4vw,28px)/1.12 Fredoka,sans-serif}.i28 .bloque-hd p{font-size:16px;line-height:1.35;margin:3px 0 0}
+.i28 .fl-b{flex:none;display:flex;gap:8px;align-items:center}.i28 .bloque-hd .fl{width:46px;min-height:46px;padding:0;display:grid;place-items:center;cursor:pointer}.i28 .fl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.i28 .fl:disabled{opacity:.38;cursor:default}.i28 .corta .fl{display:none}.i28 .bloque-hd .tod{background:var(--cel);box-shadow:none;cursor:pointer;white-space:nowrap}
+.i28 .fila-i{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px 24px 14px;margin:0 -24px;scroll-padding:0 24px}.i28 .fila-i::-webkit-scrollbar{display:none}.i28 .fila-i:focus-visible{outline:4px solid #FFC93C;outline-offset:-4px;border-radius:20px}.i28 .fila-i>*{flex:0 0 204px;scroll-snap-align:start}
+.i28 .po-i{min-width:0;display:flex;flex-direction:column;align-items:stretch}.i28 .po-l{display:block;width:100%;padding:0;margin:0;border:0;background:none;text-align:left;text-decoration:none;color:var(--tin);cursor:pointer;border-radius:20px;font:inherit}
+.i28 .po-m{position:relative;display:block;aspect-ratio:5/7;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--c1,#CBE8FA),var(--c2,#9CCBF0));box-shadow:0 8px 20px rgba(18,35,63,.16);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}.i28 .po-m img:not(.ico-i){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.i28 .po-m.cu img:not(.ico-i){object-fit:contain}.i28 .po-m.cu img.fo{object-fit:cover;filter:blur(24px) saturate(1.15);transform:scale(1.5)}
+@media(hover:hover){.i28 .po-l:hover .po-m{transform:translateY(-5px);box-shadow:0 16px 32px rgba(18,35,63,.26)}}.i28 .po-l:active .po-m{transform:scale(.98)}
+.i28 .po-g{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:56px}.i28 .po-e,.i28 .po-n{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);box-sizing:border-box;padding:6px 10px;border-radius:11px;background:#fff;color:#12233F;font:600 14px/1.1 Fredoka,sans-serif;box-shadow:0 3px 10px rgba(18,35,63,.3)}.i28 .po-e.gr{background:#1E8A4E;color:#fff}.i28 .po-n{bottom:auto;top:8px;background:#FFC93C;color:#4A2C00}
+.i28 .po-l h3{margin:11px 2px 0;font-size:17.5px;font-weight:600;line-height:1.18;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.i28 .po-d{margin:4px 2px 0;font-size:15px;line-height:1.3;font-weight:700;color:var(--sua)}.i28 .po-p{margin:3px 2px 0;font:700 18px/1.2 Fredoka,sans-serif;color:var(--tin)}.i28 .po-c{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;margin:0 2px;color:var(--az);font:600 15.5px/1.1 Fredoka,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.i28 .grid-i,.i28 .bloque-i .grid-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr))!important;gap:26px 20px}.i28 .grid-i.an{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important}.i28 .po-i.an .po-m{aspect-ratio:1200/630}.i28 .grid-i>.po-i{max-width:270px}.i28 .grid-i.an>.po-i{max-width:420px}
+.i28 .fila-i.ti{gap:12px}.i28 .fila-i.ti>*{flex-basis:132px}.i28 .ti-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:124px;padding:14px 8px;border:0;border-radius:20px;background:var(--pap);color:var(--tin);font:600 15.5px/1.14 Fredoka,sans-serif;text-align:center;box-shadow:0 5px 14px rgba(18,35,63,.1);cursor:pointer}.i28 .ti-i i{font-style:normal;font-size:36px;line-height:1}.i28 .ti-i:hover{background:var(--cel)}
+.i28 .mas-i{display:flex;margin:26px auto 0;min-height:52px;align-items:center;padding:0 26px;border:0;border-radius:17px;background:#0D47A1;color:#fff;font:600 17px Fredoka,sans-serif;cursor:pointer}
+.i28 .nota-i{margin:0 0 16px;padding:12px 16px;font-size:16px;line-height:1.4}.i28 .jt em{align-self:center;display:inline-block;margin:5px 0 0;padding:4px 9px;border-radius:9px;background:var(--pap)!important;color:var(--sua)!important;font:700 13.5px/1 Nunito,sans-serif}.i28 .jt span{display:flex;flex-direction:column;align-items:center}.i28 .jt em.gr{background:#1E8A4E!important;color:#fff!important}
+/* ficha de la efeméride */
+.i28 .hoja-i{border:0;padding:0;margin:auto;width:min(860px,calc(100vw - 32px));max-height:min(88vh,860px);overflow:auto;overscroll-behavior:contain;border-radius:28px;background:var(--pap);color:var(--tin);box-shadow:0 30px 80px rgba(8,20,45,.45)}.i28 .hoja-i::backdrop{background:rgba(9,20,44,.62)}.i28 .hoja-i[open]{animation:hojaI .28s cubic-bezier(.2,.85,.3,1)}@keyframes hojaI{from{transform:translateY(34px);opacity:0}}
+.i28 .ho-c{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;padding:16px 76px 16px 20px;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff}.i28 .ho-c::before{content:"";position:absolute;inset:0;background:rgba(8,20,45,.34)}.i28 .ho-c>*{position:relative}.i28 .ho-c img:not(.ico-i){width:76px;aspect-ratio:5/7;object-fit:cover;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.3);flex:none}.i28 .ho-c h2{margin:0;color:#fff;font:700 clamp(21px,3vw,30px)/1.1 Fredoka,sans-serif}.i28 .ho-c p{margin:5px 0 0;font-size:16px;font-weight:700;color:#fff}.i28 .ho-c .ho-x{position:absolute;right:16px;top:16px;width:46px;height:46px;border:0;border-radius:15px;background:#fff;color:#12233F;display:grid;place-items:center;cursor:pointer}.i28 .ho-x svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.i28 .ho-b{padding:20px 20px 26px}.i28 .ho-b h3{margin:22px 0 12px;font-size:21px;font-weight:600}.i28 .ho-a{display:flex;flex-wrap:wrap;gap:10px}.i28 .ho-s{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:17px;background:var(--cel);color:var(--az);font:600 17px/1.1 Fredoka,sans-serif;text-decoration:none;text-align:center}.i28 .ho-n{margin:14px 0 0;font-weight:700;color:var(--sua);font-size:15.5px}.i28 .ho-b .jts{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));margin:0}
+@media(max-width:760px){.i28 .viaje-i{padding:12px 16px 0}.i28 .viaje-in{border-radius:24px;min-height:0}.i28 .viaje-ar{position:absolute;inset:0}.i28 .viaje-ar img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:100% 30%}.i28 .viaje-tx{position:relative;width:auto;padding:16px 42% 16px 18px;gap:8px;background:linear-gradient(90deg,#0B3C7A 46%,rgba(11,60,122,.55) 66%,rgba(11,60,122,0) 88%)}.i28 .viaje-tx h2{font-size:clamp(25px,7.4vw,32px);line-height:1}.i28 .viaje-de{display:none}.i28 .viaje-tx .viaje-es{font-size:14.5px;line-height:1.3;order:2}.i28 .viaje-bt{order:3;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}.i28 .viaje-bt a{min-height:46px;padding:0 18px;font-size:16.5px;border-radius:15px;white-space:nowrap}.i28 .viaje-bt .viaje-app{width:46px;padding:0!important;font-size:0;gap:0}
+ .i28 .sec{padding:22px 0 6px}.i28 .cat-hd{margin:0 0 14px}.i28 .cat-hd h1{font-size:26px}.i28 .cat-hd p{font-size:16px;line-height:1.35}
+ html:not(#_) .i28 #tabs-i.tabs-i{grid-template-columns:1fr 1fr;margin:0 0 10px!important;padding:5px!important;gap:4px;border-radius:20px}.i28 .tab-i{min-height:48px;padding:0 6px;gap:7px;font-size:16px;border-radius:15px}.i28 .tab-i .n{padding:4px 7px;font-size:13px}
+ .i28 .barra-i.barra-i{display:grid!important;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr))!important;gap:8px;margin:0 0 12px}.i28 .barra-i.barra-i[hidden]{display:none!important}.i28 .barra-i input{grid-column:1/-1}.i28 .barra-i select{grid-column:auto!important;padding:0 24px 0 11px;font-size:16px;background-size:15px;background-position:right 8px center}
+ .i28 .bloque-i{margin:20px 0 26px}.i28 .bloque-hd{gap:10px;margin:0 0 10px}.i28 .bloque-hd p{font-size:15px}.i28 .fl{display:none!important}.i28 .bloque-hd .tod{min-height:44px;padding:0 14px;font-size:15px}
+ .i28 .fila-i{gap:13px;padding:4px 16px 12px;margin:0 -16px;scroll-padding:0 16px}.i28 .fila-i>*{flex-basis:clamp(140px,41vw,186px)}.i28 .fila-i.ti>*{flex-basis:112px}.i28 .ti-i{min-height:112px;font-size:14.5px}
+ .i28 .po-m{border-radius:17px}.i28 .po-l h3{font-size:16.5px}.i28 .po-d{font-size:14.5px}.i28 .grid-i,.i28 .bloque-i .grid-i{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 14px}.i28 .grid-i.an{grid-template-columns:1fr!important}
+ .i28 .hoja-i{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:88dvh}.i28 .ho-c{padding:14px 70px 14px 16px;gap:14px}.i28 .ho-c img:not(.ico-i){width:58px}.i28 .ho-b{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}.i28 .ho-a{display:grid;grid-template-columns:1fr 1fr}.i28 .ho-a .btn-play{grid-column:1/-1}.i28 .ho-s{padding:0 10px;font-size:16px}.i28 .ho-b .jts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1000px){.i28 .tab-i{font-size:15.5px;gap:6px}.i28 .barra-i{grid-template-columns:repeat(3,1fr)}.i28 .barra-i input{grid-column:1/-1}}
+@media(max-width:380px){.i28 .tab-i .n{display:none}.i28 .viaje-bt a.viaje-go{padding:0 13px}}
+@media(max-width:345px){.i28 .tab-i{font-size:14.5px;gap:5px}.i28 .barra-i select{font-size:14.5px;padding:0 20px 0 8px}.i28 .viaje-tx{padding-right:36%}}
+@media(prefers-reduced-motion:reduce){.i28 .hoja-i[open]{animation:none}.i28 .po-m{transition:none}}
 </style>
 <style>@media(min-width:761px){.card-i .card-i-tag{top:auto!important;left:auto!important;right:12px!important;bottom:12px!important}}</style>
 </head>
@@ -727,8 +763,8 @@ html body.i28{background:linear-gradient(var(--fon),var(--fon2) 900px)!important
     <picture class="viaje-ar"><source media="(max-width:760px)" srcset="plataformas/viaje/portada-c.webp" width="900" height="720"><img src="plataformas/viaje/portada.webp" width="1760" height="660" alt="Cofre viaja en globo sobre el mapa de la Argentina" fetchpriority="high"></picture>
     <div class="viaje-tx">
       <h2 id="viaje-t">El gran viaje de Cofre</h2>
-      <p>Subite al globo y recorré la historia argentina. Cada efeméride es un destino con juegos, un pasapalabra y un tesoro para encontrar.</p>
-      <div class="viaje-bt"><a class="viaje-go" id="viaje-go" href="plataformas/viaje/" data-ev="viaje-jugar">Jugar gratis</a><a class="viaje-app" href="plataformas/viaje/?instalar=1" data-ev="viaje-instalar-boton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>Instalar como app</a></div>
+      <p class="viaje-de">Subite al globo y recorré la historia argentina: cada efeméride es un destino con juegos y un tesoro.</p>
+      <div class="viaje-bt"><a class="viaje-go" id="viaje-go" href="plataformas/viaje/" data-ev="viaje-jugar">Jugar gratis</a><a class="viaje-app" href="plataformas/viaje/?instalar=1" data-ev="viaje-instalar-boton" aria-label="Instalar El gran viaje de Cofre como app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>Instalar</a></div>
       <p class="viaje-es" id="viaje-es" hidden></p>
     </div>
   </div>
@@ -738,24 +774,23 @@ html body.i28{background:linear-gradient(var(--fon),var(--fon2) 900px)!important
 <section class="sec">
   <div class="wrap">
     <div class="cat-hd">
-      <h1>Juegos y plataformas para aprender en el aula</h1>
-      <p>Elegí una efeméride y jugá ahora, en el celular, la tablet o la computadora. Muchos son gratis y ninguno pide instalar nada.</p>
+      <h1>Juegos y plataformas para aprender</h1>
+      <p>Se juegan en el celular, la tablet o la computadora, sin instalar nada.</p>
     </div>
 
     <div class="tabs-i" id="tabs-i" role="tablist" aria-label="Tipo de recurso" hidden></div>
     <div class="barra-i" id="barra-i" hidden>
       <input type="search" id="bus-i" placeholder="Buscar tema o juego…" aria-label="Buscar tema o juego">
       <select id="efe-i" aria-label="Efeméride"></select>
-      <select id="cic-i" aria-label="Ciclo"></select>
+      <select id="cic-i" aria-label="Grado"></select>
+      <select id="tip-i" aria-label="Juego"></select>
     </div>
-    <div class="tipos-i" id="tipos-i" hidden></div>
+    <div class="act-i" id="act-i" aria-live="polite" hidden></div>
     <div class="filtros-i" id="filtros"></div>
 
     <div id="extra-i" hidden></div>
     <div class="grid-i" id="grid-i">
-      <div class="card-i"><div class="card-i-media skel" style="aspect-ratio:16/10;"></div><div class="card-i-bd"><div class="skel" style="height:14px;margin-bottom:8px;"></div><div class="skel" style="height:32px;"></div></div></div>
-      <div class="card-i"><div class="card-i-media skel" style="aspect-ratio:16/10;"></div><div class="card-i-bd"><div class="skel" style="height:14px;margin-bottom:8px;"></div><div class="skel" style="height:32px;"></div></div></div>
-      <div class="card-i"><div class="card-i-media skel" style="aspect-ratio:16/10;"></div><div class="card-i-bd"><div class="skel" style="height:14px;margin-bottom:8px;"></div><div class="skel" style="height:32px;"></div></div></div>
+      <div class="po-i"><div class="po-m skel"></div></div><div class="po-i"><div class="po-m skel"></div></div><div class="po-i"><div class="po-m skel"></div></div><div class="po-i"><div class="po-m skel"></div></div>
     </div>
   </div>
 </section>
@@ -806,6 +841,9 @@ html body.i28{background:linear-gradient(var(--fon),var(--fon2) 900px)!important
 </footer>
 
 <!-- WhatsApp flotante deshabilitado — descomentar cuando el número esté listo -->
+
+<!-- Todos los juegos de una efeméride -->
+<dialog class="hoja-i" id="hoja-i" aria-labelledby="hoja-t"></dialog>
 
 <!-- ═════════ MODAL para iframe ═════════ -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tt">
@@ -971,34 +1009,8 @@ function render(){
 }
 
 function tarjeta(x){
-    const ribbon = x.etiqueta === 'nuevo' ? `<div class="card-i-ribbon">🔥 Nuevo</div>` : '';
-    const acceso = x.acceso === 'gratis'
-      ? `<div class="card-i-tag gratis">🎁 Gratis</div>`
-      : `<div class="card-i-tag pago mv-no">💎 De pago</div>`;
-    const meta = [];
-    if (x.nivelGrupo) meta.push(`<span class="chip-meta">${niv(x.nivelGrupo)}</span>`);
-    if (x.tematica)   meta.push(`<span class="chip-meta mv-no">${({efemerides:'Efemérides',lengua:'Prácticas del Lenguaje',literatura:'Prácticas del Lenguaje',matematica:'Matemática',ciencias:'Ciencias',juegos:'Juegos',laminas:'Láminas'})[x.tematica]||x.tematica}</span>`);
-    const precio = x.acceso === 'gratis'
-      ? `<span class="price gratis">¡Gratis!</span>`
-      : (x.precio ? `<span class="price">$${(x.precio).toLocaleString('es-AR')}</span>` : '');
-    return `
-      <div class="card-i reveal" data-id="${x.id}">
-        <div class="card-i-media" onclick="abrirModal('${x.id}')">
-          ${acceso}${ribbon}
-          <img src="${imgOpt(x.imagen,600)}" alt="${x.nombre}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${_imgAbs(x.imagen)}'" />
-          <div class="card-i-overlay"></div>
-          <div class="card-i-play" aria-hidden="true">▶</div>
-        </div>
-        <div class="card-i-bd">
-          ${meta.length?`<div class="card-i-meta">${meta.join('')}</div>`:''}
-          <h3 class="card-i-tt">${limpio(x.nombre)}</h3>
-          <p class="card-i-de">${x.descripcion||''}</p>
-          <div class="card-i-foot">
-            ${precio || '<span></span>'}
-            <button class="btn-play" onclick="abrirModal('${x.id}')">Probar</button>
-          </div>
-        </div>
-      </div>`;
+  const gr = x.acceso === 'gratis', im = h(x.imagen || '');
+  return `<article class="po-i" data-id="${h(x.id)}"><button type="button" class="po-l" onclick="abrirModal('${h(x.id)}')"><span class="po-m cu"><img class="fo" src="${imgOpt(x.imagen,60)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${_imgAbs(im)}'"><img src="${imgOpt(x.imagen,420)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${_imgAbs(im)}'">${gr ? '<em class="po-e gr">Gratis</em>' : '<em class="po-e">Probalo gratis</em>'}${x.etiqueta === 'nuevo' ? '<em class="po-n">Nuevo</em>' : ''}</span><h3>${h(limpio(x.nombre))}</h3></button><p class="po-d">${h(niv(x.nivelGrupo))}</p>${gr ? '' : `<p class="po-p">${x.precio ? '$' + Number(x.precio).toLocaleString('es-AR') : ''}</p>`}</article>`;
 }
 
 
@@ -1006,7 +1018,7 @@ function tarjeta(x){
 // Lo escribe el panel solo, cada vez que se publica: plataformas/catalogo.json.
 // Si todavía no existe, la página se ve igual que siempre.
 let _cat = null;
-const _v = { ver:'todo', efe:'', cic:'', tipo:'', q:'', abiertos:{} };
+const _v = { ver:'todo', efe:'', cic:'', tipo:'', q:'' };
 const MESES_I = ['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const hoyI = () => window.__cdHoy || Date.now();
 const h = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1045,79 +1057,103 @@ function efemerides(cua){
   cua.forEach(x => add(x.nombre, x._mes, x));
   return G.sort((a,b) => (a.mes || 13) - (b.mes || 13) || a.t.localeCompare(b.t,'es'));
 }
+const cuando = t => { const m = /(\d+)/.exec(t.f || ''); return (t.mes || 13) * 100 + (m ? +m[1] : 0); };
 function catRender(){
   const meses = {}; (_data.productos || []).forEach(p => { meses[p.id] = (p.meses || [])[0] || 0; });
   const cua = listarInteractivos().map(x => Object.assign(x, { _mes: meses[x.id] || 0 }));
   const E = efemerides(cua);
   if (_v.efePedida) { const g = E.find(x => llano(x.t).includes(_v.efePedida) || x.id === _v.efePedida); if (g) _v.efe = g.id; _v.efePedida = ''; }
   const cicOk = c => !_v.cic || !c || c === _v.cic || c === 'multinivel' || (c === 'dosciclos' && /^[12]ciclo$/.test(_v.cic)), q = llano(_v.q), busca = (...t) => !q || llano(t.join(' ')).includes(q);
-  const base = o => (!_v.efe || o._efe === _v.efe);
+  const base = o => (!_v.efe || o._efe === _v.efe), nuevo = (a,b) => String(b.pub || '').localeCompare(String(a.pub || ''));
   const C = cua.filter(x => base(x) && cicOk(x.nivelGrupo) && busca(x.nombre, x.tematica, x.descripcion));
-  const P = _cat.temas.filter(t => t.pp && base(t) && cicOk(t.ciclo) && busca(t.t, t.tema, 'pasapalabra'));
-  const J = _cat.temas.filter(t => (t.juegos || []).length && base(t) && cicOk(t.ciclo)).map(t => Object.assign({}, t, { juegos: t.juegos.filter(j => (!_v.tipo || j.k === _v.tipo) && busca(t.t, t.tema, j.n)) })).filter(t => t.juegos.length);
+  const P = _cat.temas.filter(t => t.pp && base(t) && cicOk(t.ciclo) && busca(t.t, t.tema, 'pasapalabra')).sort(nuevo);
+  const J = _cat.temas.filter(t => (t.juegos || []).length && base(t) && cicOk(t.ciclo)).map(t => Object.assign({}, t, { juegos: t.juegos.filter(j => (!_v.tipo || j.k === _v.tipo) && busca(t.t, t.tema, j.n)) })).filter(t => t.juegos.length).sort(nuevo);
   const nJ = J.reduce((n,t) => n + t.juegos.length, 0);
 
-  const T = [['todo','🧰','Todo',C.length + P.length + nJ],['cuadernillos','📘','Cuadernillos interactivos',C.length],['pasapalabras','🔤','Pasapalabras',P.length],['juegos','🎲','Juegos',nJ]];
+  const T = [['todo','🧰','Todo',C.length + P.length + nJ],['cuadernillos','📘','Cuadernillos',C.length],['pasapalabras','🔤','Pasapalabras',P.length],['juegos','🎲','Juegos',nJ]];
   $('#tabs-i').hidden = false; $('#barra-i').hidden = false; $('#filtros').hidden = true;
-  $('#tabs-i').innerHTML = T.map(t => `<button type="button" class="tab-i" role="tab" data-ver="${t[0]}" aria-selected="${_v.ver === t[0]}">${t[1]} ${t[2]} <span class="n">${t[3]}</span></button>`).join('');
+  $('#tabs-i').innerHTML = T.map(t => `<button type="button" class="tab-i" role="tab" data-ver="${t[0]}" aria-selected="${_v.ver === t[0]}"><i aria-hidden="true">${t[1]}</i><span>${t[2]}</span><b class="n">${t[3]}</b></button>`).join('');
   const cic = [...new Set(cua.map(x => x.nivelGrupo).concat(_cat.temas.map(t => t.ciclo)).filter(c => NIVELES[c] && c !== 'multinivel'))].sort();
-  $('#efe-i').innerHTML = `<option value="">Todas las efemérides</option>` + E.map(g => `<option value="${h(g.id)}"${g.id === _v.efe ? ' selected' : ''}>${h(g.t)}${g.mes ? ' (' + MESES_I[g.mes] + ')' : ''}</option>`).join('');
-  $('#cic-i').innerHTML = `<option value="">Todos los ciclos</option>` + cic.map(c => `<option value="${c}"${c === _v.cic ? ' selected' : ''}>${NIVELES[c].replace(/^\S+\s/,'')}</option>`).join('');
-
+  $('#efe-i').innerHTML = `<option value="">Efeméride</option>` + E.map(g => `<option value="${h(g.id)}"${g.id === _v.efe ? ' selected' : ''}>${h(g.t)}${g.mes ? ' (' + MESES_I[g.mes] + ')' : ''}</option>`).join('');
+  $('#cic-i').innerHTML = `<option value="">Grado</option>` + cic.map(c => `<option value="${c}"${c === _v.cic ? ' selected' : ''}>${niv(c)}</option>`).join('');
   const tipos = {}; _cat.temas.forEach(t => (t.juegos || []).forEach(j => { const x = tipos[j.k] = tipos[j.k] || { n:j.n, ic:j.ic, c:0 }; x.c++; }));
-  const tp = $('#tipos-i'), sl = tp.scrollLeft; tp.hidden = _v.ver !== 'juegos';
-  tp.innerHTML = `<button type="button" class="chip-i ${_v.tipo ? '' : 'on'}" data-tipo="">Todos los juegos</button>` + Object.keys(tipos).map(k => `<button type="button" class="chip-i ${_v.tipo === k ? 'on' : ''}" data-tipo="${h(k)}">${h(tipos[k].ic)} ${h(tipos[k].n)}</button>`).join(''); tp.scrollLeft = sl;
+  $('#tip-i').innerHTML = `<option value="">Juego</option>` + Object.keys(tipos).map(k => `<option value="${h(k)}"${_v.tipo === k ? ' selected' : ''}>${h(tipos[k].n)}</option>`).join('');
+  $$('.barra-i select').forEach(e => e.classList.toggle('on', !!e.value));
+
+  // qué filtros están puestos, con un toque para sacarlos
+  const F = [_v.efe && [ 'efe', (E.find(g => g.id === _v.efe) || {}).t ], _v.cic && ['cic', niv(_v.cic)], _v.tipo && ['tipo', (tipos[_v.tipo] || {}).n], _v.q && ['q', '«' + _v.q + '»']].filter(x => x && x[1]), A = $('#act-i');
+  A.hidden = !F.length; A.innerHTML = F.map(f => `<button type="button" data-saca="${f[0]}" aria-label="Quitar ${h(f[1])}"><span>${h(f[1])}</span><u aria-hidden="true">✕</u></button>`).join('') + (F.length > 1 ? '<button type="button" class="lim" data-limpia>Quitar todos</button>' : '');
 
   const uno = _v.ver !== 'todo', X = $('#extra-i'), G = $('#grid-i'); X.hidden = false; G.hidden = true; G.innerHTML = '';
-  const cab = (t, d, ver, n, max) => uno ? '' : `<div class="bloque-hd"><div><h3>${t}</h3><p>${d}</p></div>${n > max ? `<button type="button" data-ver="${ver}">Ver los ${n}</button>` : ''}</div>`;
   const prot = L => L.some(t => t.prot && !promoI(t)) ? `<p class="nota-i">🔑 Los que vienen con un cuadernillo se abren con el código que está en su portada.${L.some(t => t.prot && t.pr) ? ' Sin código podés probar una parte.' : ''}</p>` : '';
-  let out = '';
-  if ((_v.ver === 'todo' || _v.ver === 'cuadernillos') && C.length) out += `<div class="bloque-i">${cab('Cuadernillos interactivos','Las actividades del cuadernillo, para resolver en pantalla.','cuadernillos',C.length,3)}<div class="grid-i">${(uno ? C : C.slice(0,3)).map(tarjeta).join('')}</div></div>`;
-  if ((_v.ver === 'todo' || _v.ver === 'pasapalabras') && P.length) out += `<div class="bloque-i">${cab('Pasapalabras','El rosco de cada efeméride, de la A a la Z.','pasapalabras',P.length,3)}${uno ? prot(P) : ''}<div class="grid-i">${(uno ? P : P.slice(0,3)).map(tPasa).join('')}</div></div>`;
-  if ((_v.ver === 'todo' || _v.ver === 'juegos') && J.length) out += `<div class="bloque-i">${cab('Juegos','Trivia, sopa de letras, bingo, aventuras y más, con las palabras de cada tema.','juegos',J.length,2)}${uno ? prot(J) : ''}${_v.tipo ? `<div class="grid-i">${J.map(t => t.juegos.map(j => tJuego(t,j)).join('')).join('')}</div>` : `<div class="temas-i">${(uno ? J : J.slice(0,2)).map(tTema).join('')}</div>`}</div>`;
-  X.innerHTML = out || `<div class="empty"><div class="empty-em">🔍</div><h3>No hay recursos con esa búsqueda</h3><p>Probá con otra efeméride o <button type="button" data-limpia style="color:var(--purple);font-weight:800;text-decoration:underline;">quitá los filtros</button>.</p></div>`;
-  $$('.reveal', X).forEach(e => e.classList.add('in')); initReveal();
+  const TIT = { cuadernillos:['Cuadernillos interactivos','Las actividades del cuadernillo, para resolver en pantalla'], pasapalabras:['Pasapalabras','El rosco de cada efeméride, de la A a la Z'], juegos:['Juegos por efeméride','Hasta 19 juegos con las palabras de cada tema'], tipos:['Elegí un juego','El mismo juego en todas las efemérides'] };
+  // cada sección es una fila que se desliza; al entrar a una sección se ve la grilla completa
+  const fila = (k, L) => { if (!L.length) return ''; const mas = k !== 'tipos' && L.length > 2; return uno
+    ? `<div class="bloque-i"><div class="bloque-hd"><div><h2>${TIT[k][0]}</h2><p>${TIT[k][1]}</p></div></div>${k === 'cuadernillos' ? '' : prot(k === 'pasapalabras' ? P : J)}<div class="grid-i${_v.tipo ? ' an' : ''}">${L.slice(0, _v.max || 24).join('')}</div>${L.length > (_v.max || 24) ? `<button type="button" class="mas-i" data-mas>Ver más</button>` : ''}</div>`
+    : `<div class="bloque-i"><div class="bloque-hd"><div><h2>${TIT[k][0]}</h2><p>${TIT[k][1]}</p></div><div class="fl-b"><button type="button" class="fl" data-fl="-1" aria-label="Ver los anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="fl" data-fl="1" aria-label="Ver los siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>${mas ? `<button type="button" class="tod" data-ver="${k}">Ver todos</button>` : ''}</div></div><div class="fila-i${k === 'tipos' ? ' ti' : ''}" data-fila tabindex="0" role="group" aria-label="${TIT[k][0]}">${L.slice(0,14).join('')}</div></div>`; };
+  const ve = k => _v.ver === 'todo' || _v.ver === k; let out = '';
+  if (ve('juegos') && _v.tipo) { const L = J.flatMap(t => t.juegos.map(j => tJuego(t,j))); if (L.length) out = `<div class="bloque-i"><div class="bloque-hd"><div><h2>${h((tipos[_v.tipo] || {}).n)}</h2><p>${L.length === 1 ? 'En una efeméride' : 'En ' + L.length + ' efemérides'}</p></div></div>${prot(J)}<div class="grid-i an">${L.join('')}</div></div>`; }
+  else { if (ve('cuadernillos')) out += fila('cuadernillos', C.map(tarjeta)); if (ve('pasapalabras')) out += fila('pasapalabras', P.map(tPasa)); if (ve('juegos')) out += fila('juegos', J.map(tTema)); if (!uno && !_v.q && !_v.efe) out += fila('tipos', Object.keys(tipos).filter(k => k !== 'jefe').map(k => `<button type="button" class="ti-i" data-tipo="${h(k)}"><i aria-hidden="true">${h(tipos[k].ic)}</i><span>${h(tipos[k].n)}</span></button>`)); }
+  X.innerHTML = out || `<div class="empty"><div class="empty-em">🔍</div><h3>No hay recursos con esa búsqueda</h3><p>Probá con otra efeméride o quitá los filtros.</p><button type="button" class="mas-i" data-limpia>Quitar los filtros</button></div>`;
+  $$('[data-fila]', X).forEach(filaPrepara);
   const u = new URLSearchParams(); if (_v.ver !== 'todo') u.set('ver', _v.ver); if (_v.tipo) u.set('juego', _v.tipo); if (_v.efe) u.set('efemeride', _v.efe); if (_v.cic) u.set('ciclo', _v.cic);
-  if (!new URLSearchParams(location.search).get('probar')) try { history.replaceState({}, document.title, location.pathname + (u.toString() ? '?' + u : '')); } catch(e){}
+  if (!new URLSearchParams(location.search).get('probar') && !$('#hoja-i').open) try { history.replaceState({}, document.title, location.pathname + (u.toString() ? '?' + u : '')); } catch(e){}
 }
-const cicTx = c => NIVELES[c] ? `<span class="chip-meta">${niv(c)}</span>` : '';
+// las flechas aparecen solo si hay algo más para ver
+function filaPrepara(f){ const b = $$('.fl', f.parentNode), ve = () => { const m = f.scrollWidth - f.clientWidth; f.parentNode.classList.toggle('corta', m < 8); if (b[0]) { b[0].disabled = f.scrollLeft < 8; b[1].disabled = f.scrollLeft > m - 8; } }; let r = 0; f.addEventListener('scroll', () => { cancelAnimationFrame(r); r = requestAnimationFrame(ve); }, { passive:true }); f._ve = ve; ve(); }
+addEventListener('resize', () => $$('[data-fila]').forEach(f => f._ve && f._ve()));
 // acceso de cada recurso: gratis, gratis por unos días, con correo o con el código del cuadernillo
 const promoI = t => { const g = t.gratis; return g && g.h && hoyI() <= Date.parse(g.h + 'T23:59:59-03:00') && (!g.d || hoyI() >= Date.parse(g.d + 'T00:00:00-03:00')) ? g.h : ''; };
 const accI = (t, a) => !t.prot || promoI(t) ? 'libre' : a || 'codigo';
 const fechaI = d => { const p = String(d).split('-'); return +p[2] + ' de ' + MESES_I[+p[1]]; };
-const etq = (t, a) => { const x = accI(t, a), p = promoI(t); return x === 'libre' ? `<div class="card-i-tag gratis">🎁 Gratis${t.prot && p ? ' hasta el ' + h(fechaI(p)) : ''}</div>` : x === 'correo' ? `<div class="card-i-tag gratis">✉️ Gratis con tu correo</div>` : `<div class="card-i-tag pago">🔑 ${t.pr ? 'Probalo gratis' : 'Con el cuadernillo'}</div>`; };
+const etq = (t, a) => { const x = accI(t, a), p = promoI(t); return x === 'libre' ? `<em class="po-e gr">${t.prot && p ? 'Gratis hasta el ' + h(p.split('-').reverse().slice(0,2).map(Number).join('/')) : 'Gratis'}</em>` : x === 'correo' ? `<em class="po-e gr">Gratis con tu correo</em>` : `<em class="po-e">${t.pr ? 'Probalo gratis' : 'Con el cuadernillo'}</em>`; };
 const compra = t => t.tienda ? `<a class="cua" href="${h(urlOk(t.tienda))}" target="_blank" rel="noopener" data-ev="juego-cuadernillo" data-tema="${h(t.tema)}">Ver cuadernillo</a>` : '<span></span>';
 const fondo = t => `--c1:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[0]) ? t.col[0] : '#7B61FF'};--c2:${/^#[0-9a-f]{3,8}$/i.test((t.col||[])[1]) ? t.col[1] : '#2196F3'}`;
 // cada portada lleva su versión: cuando cambia, el navegador trae la nueva en lugar de la que tenía guardada
 const conV = (u, v, t) => { u = String(u || ''); if (!u || /[?&]v=/.test(u) || /^data:/.test(u)) return u; const x = v || (t && Date.parse(t.pub) || 0).toString(36); return x && x !== '0' ? u + (u.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(x) : u; };
+const verC = t => t.tienda ? `<a class="po-c" href="${h(urlOk(t.tienda))}" target="_blank" rel="noopener" data-ev="juego-cuadernillo" data-tema="${h(t.tema)}">Ver cuadernillo</a>` : '';
+const meta = (...a) => `<p class="po-d">${a.filter(Boolean).map(h).join(', ')}</p>`;
+const img1 = (u, w) => `<img src="${h(imgOpt(u,w))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=function(){this.remove()};this.src='${h(_imgAbs(urlOk(u)))}'">`;
 function tPasa(t){
-  const tapa = conV(t.img, '', t);
-  return `<div class="card-i"><a class="card-i-media pp" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}" aria-label="Jugar ${h(t.t)}">${etq(t, t.ppa)}${t.img ? `<img src="${h(imgOpt(tapa,600))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${h(_imgAbs(urlOk(tapa)))}'">` : '<div class="ic-g" aria-hidden="true">🔤</div>'}<div class="card-i-overlay"></div><div class="card-i-play" aria-hidden="true">▶</div></a>
-    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}${t.f ? `<span class="chip-meta">${h(t.f)}</span>` : ''}</div><h3 class="card-i-tt">${h(t.t)}</h3><p class="card-i-de">Definiciones de la A a la Z para jugar en equipos o en casa.</p>
-    <div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Jugar</a></div></div></div>`;
+  return `<article class="po-i"><a class="po-l" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}"><span class="po-m" style="${fondo(t)}">${t.img ? img1(conV(t.img, '', t),420) : '<i class="po-g">🔤</i>'}${etq(t, t.ppa)}</span><h3>${h(t.t)}</h3></a>${meta(t.f, niv(t.ciclo))}${verC(t)}</article>`;
 }
 function tJuego(t,j){
   const og = urlOk(j.img || conV(String(j.u).replace(/\/?$/,'/og.jpg'), j.v, t));
-  return `<div class="card-i jgo"><a class="card-i-media" style="background:linear-gradient(160deg,var(--c1),var(--c2));${fondo(t)}" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}" aria-label="Jugar ${h(j.n)} de ${h(t.tema)}">${etq(t, j.a)}<div class="ic-g" aria-hidden="true">${h(j.ic)}</div><img style="position:relative" src="${h(j.img ? og : imgOpt(og,600))}" alt="" loading="lazy" onerror="this.remove()"></a>
-    <div class="card-i-bd"><div class="card-i-meta">${cicTx(t.ciclo)}</div><h3 class="card-i-tt">${h(j.n)}</h3><p class="card-i-de">${h(t.tema)}</p><div class="card-i-foot">${compra(t)}<a class="btn-play" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}">Jugar</a></div></div></div>`;
+  return `<article class="po-i an"><a class="po-l" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><span class="po-m" style="${fondo(t)}"><i class="po-g">${h(j.ic)}</i>${img1(og,600)}${etq(t, j.a)}</span><h3>${h(t.t || t.tema)}</h3></a>${meta(t.f, niv(t.ciclo))}${verC(t)}</article>`;
 }
 function tTema(t){
-  const G = conV(t.gimg, t.gv, t), T = G || conV(t.img, '', t), ab = _v.abiertos[t.id] || _v.q, L = ab ? t.juegos : t.juegos.slice(0,8), mixto = t.juegos.some(j => accI(t, j.a) !== 'codigo'), p = t.prot && promoI(t);
-  return `<article class="tema-i" style="${fondo(t)}"><div class="tema-i-img${t.gimg ? ' ap' : ''}">${(t.gimg||t.img) ? `${t.gimg ? `<picture><source media="(max-width:700px)" srcset="${h(imgOpt(G.replace(/tapa\.jpg(?=$|\?)/,'og.jpg'),800))}">` : ''}<img src="${h(imgOpt(T,500))}" alt="" loading="lazy" onerror="this.onerror=function(){this.remove()};if(this.previousElementSibling)this.previousElementSibling.remove();this.src='${h(_imgAbs(urlOk(T)))}'">${t.gimg ? '</picture>' : ''}` : ''}</div><div class="tema-i-bd"><h4>${h(t.tema)}</h4><p>${[t.f, NIVELES[t.ciclo] ? NIVELES[t.ciclo].replace(/^\S+\s/,'') : '', t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'), p ? 'todo gratis hasta el ' + fechaI(p) : !t.prot ? 'todo gratis' : ''].filter(Boolean).map(h).join(', ')}</p>
-    <div class="jts">${L.map(j => `<a class="jt" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><i aria-hidden="true">${h(j.ic)}</i><span>${h(j.n)}${t.prot && !promoI(t) && mixto ? { libre:'<em>Gratis</em>', correo:'<em>Con tu correo</em>', codigo:'' }[accI(t, j.a)] : ''}</span></a>`).join('')}</div>
-    <div class="tema-i-pie">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">Jugar el recorrido</a>` : ''}${t.juegos.length > 8 && !_v.q ? `<button type="button" data-abre="${h(t.id)}">${ab ? 'Ver menos' : 'Ver los ' + t.juegos.length}</button>` : ''}${t.pp ? `<a href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? compra(t).replace('class="cua" ','') : ''}</div></div></article>`;
+  const T = conV(t.gimg, t.gv, t) || conV(t.img, '', t), mejor = t.juegos.map(j => accI(t, j.a)), a = mejor.includes('libre') ? 'libre' : mejor.includes('correo') ? 'correo' : 'codigo';
+  return `<article class="po-i"><button type="button" class="po-l" data-hoja="${h(t.id)}" aria-haspopup="dialog"><span class="po-m" style="${fondo(t)}">${T ? img1(T,420) : '<i class="po-g">🎲</i>'}${t.prot && !promoI(t) && a === 'libre' && mejor.some(x => x !== 'libre') ? '<em class="po-e gr">Algunos gratis</em>' : etq(t, a)}</span><h3>${h(t.t || t.tema)}</h3></button>${meta(t.f, t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos'))}</article>`;
 }
+// la ficha de una efeméride: el recorrido, el pasapalabra, el cuadernillo y cada juego
+function hojaAbre(id){
+  const t = _cat.temas.find(x => x.id === id), d = $('#hoja-i'); if (!t || !d.showModal) return;
+  const T = conV(t.gimg, t.gv, t) || conV(t.img, '', t), mixto = t.prot && !promoI(t) && t.juegos.some(j => accI(t, j.a) !== 'codigo');
+  d.innerHTML = `<div class="ho-c" style="${fondo(t)}">${T ? img1(T,300) : ''}<div><h2 id="hoja-t">${h(t.t || t.tema)}</h2><p>${[t.f, niv(t.ciclo), t.juegos.length + (t.juegos.length === 1 ? ' juego' : ' juegos')].filter(Boolean).map(h).join(', ')}</p></div><button type="button" class="ho-x" data-cierra aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ho-b"><div class="ho-a">${t.hub ? `<a class="btn-play" href="${h(urlOk(t.hub))}" data-ev="juegos-recorrido" data-tema="${h(t.tema)}">Jugar el recorrido</a>` : ''}${t.pp ? `<a class="ho-s" href="${h(urlOk(t.pp))}" data-ev="pasapalabra-abrir" data-tema="${h(t.tema)}">Pasapalabra</a>` : ''}${t.tienda ? verC(t).replace('po-c','ho-s') : ''}</div>${t.prot && !promoI(t) ? '<p class="ho-n">Los juegos que piden código se abren con el que está en la portada del cuadernillo.</p>' : ''}
+  <h3>Elegí un juego</h3><div class="jts">${t.juegos.map(j => `<a class="jt" href="${h(urlOk(j.u))}" data-ev="juego-abrir" data-juego="${h(j.k)}" data-tema="${h(t.tema)}"><i aria-hidden="true">${h(j.ic)}</i><span>${h(j.n)}${mixto ? { libre:'<em class="gr">Gratis</em>', correo:'<em>Con tu correo</em>', codigo:'<em>Con código</em>' }[accI(t, j.a)] : ''}</span></a>`).join('')}</div></div>`;
+  d.showModal(); d.scrollTop = 0; document.documentElement.style.overflow = 'hidden'; try { history.pushState({ hoja:1 }, ''); } catch(e){}
+  if (window.umami) umami.track('interactivos-ficha', { tema: t.tema });
+}
+{ const d = $('#hoja-i'); d.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (history.state && history.state.hoja) history.back(); }); d.addEventListener('click', e => { if (e.target === d) d.close(); }); addEventListener('popstate', () => { if (d.open) d.close(); }); }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ver],[data-tipo],[data-abre],[data-limpia],[data-ev]'); if (!b) return; const d = b.dataset;
+  const b = e.target.closest('[data-ver],[data-tipo],[data-hoja],[data-cierra],[data-fl],[data-saca],[data-mas],[data-limpia],[data-ev]'); if (!b) return; const d = b.dataset;
   if (d.ev) { if (window.umami) umami.track(d.ev, { juego: d.juego || '', tema: d.tema || '' }); return; }
-  if (d.ver) { _v.ver = d.ver; if (d.ver !== 'juegos') _v.tipo = ''; const deBloque = !b.classList.contains('tab-i'); catRender(); if (deBloque) $('#tabs-i').scrollIntoView({ block:'start', behavior:'smooth' }); else { const t = $(`.tab-i[data-ver="${d.ver}"]`); t.focus({ preventScroll:true }); t.scrollIntoView({ block:'nearest', inline:'center' }); } if (window.umami) umami.track('interactivos-pestana', { ver: d.ver }); }
-  else if ('tipo' in d) { _v.tipo = d.tipo; catRender(); }
-  else if (d.abre) { _v.abiertos[d.abre] = !_v.abiertos[d.abre]; catRender(); }
+  if (d.hoja) return hojaAbre(d.hoja);
+  if ('cierra' in d) return $('#hoja-i').close();
+  if (d.fl) { const f = $('[data-fila]', b.closest('.bloque-i')); return f.scrollBy({ left: +d.fl * f.clientWidth * .82, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  const arriba = () => { const y = $('#tabs-i').getBoundingClientRect().top + scrollY - 76; if (scrollY > y) scrollTo({ top:y, behavior:'smooth' }); };
+  if ('mas' in d) { _v.max = (_v.max || 24) + 24; return catRender(); }
+  _v.max = 0;
+  if (d.ver) { _v.ver = d.ver; if (d.ver !== 'juegos') _v.tipo = ''; catRender(); if (b.classList.contains('tab-i')) $(`.tab-i[data-ver="${d.ver}"]`).focus({ preventScroll:true }); arriba(); if (window.umami) umami.track('interactivos-pestana', { ver: d.ver }); }
+  else if ('tipo' in d) { _v.ver = 'juegos'; _v.tipo = d.tipo; catRender(); arriba(); }
+  else if (d.saca) { _v[d.saca] = ''; if (d.saca === 'q') $('#bus-i').value = ''; catRender(); }
   else { Object.assign(_v, { efe:'', cic:'', tipo:'', q:'' }); $('#bus-i').value = ''; catRender(); }
 });
 $('#tabs-i').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const L = $$('.tab-i'), i = L.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); L[(i + (e.key === 'ArrowRight' ? 1 : L.length - 1)) % L.length].click(); });
 $('#efe-i').addEventListener('change', e => { _v.efe = e.target.value; catRender(); });
 $('#cic-i').addEventListener('change', e => { _v.cic = e.target.value; catRender(); });
+$('#tip-i').addEventListener('change', e => { _v.tipo = e.target.value; if (_v.tipo) _v.ver = 'juegos'; catRender(); });
 { let t = null; $('#bus-i').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { _v.q = e.target.value; catRender(); }, 180); }); }
 
 function setF(k, v){
