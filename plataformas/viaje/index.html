@@ -2,7 +2,7 @@
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>El gran viaje de Cofre: juego de aventura para primaria | Cofre Didáctico</title>
 <meta name="description" content="Viajá en globo con Cofre por la Argentina. Cada efeméride es un destino con juegos, un pasapalabra y un tesoro para encontrar. Gratis, para jugar en el aula o en casa.">
-<meta name="version" content="10.1"><link rel="canonical" href="https://cofredidactico.com.ar/plataformas/viaje/"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1E5BB8">
+<meta name="version" content="10.2"><link rel="canonical" href="https://cofredidactico.com.ar/plataformas/viaje/"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1E5BB8">
 <link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="apple-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Viaje de Cofre"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website"><meta property="og:url" content="https://cofredidactico.com.ar/plataformas/viaje/"><meta property="og:title" content="El gran viaje de Cofre"><meta property="og:description" content="Un juego de aventura para recorrer la historia argentina en globo. Gratis, de Cofre Didáctico."><meta property="og:image" content="https://cofredidactico.com.ar/plataformas/viaje/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_AR"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Lexend:wght@500;700&display=swap">
@@ -333,6 +333,8 @@ body:has(.dato) .sig{display:none}
 .vma{position:absolute;inset:0;width:100%;height:100%}
 
 .cd9 i{font:600 14px Nunito,sans-serif;width:100%;color:var(--azul)}@media(max-width:959px){.ahi9:has(+.cd9) button,.cd9 button{padding:0 8px 0 5px;gap:4px;font-size:15px}.ahi9:has(+.cd9) img,.cd9 img{width:27px;height:27px}}@media(min-width:960px){.pro9:has(.cd9){max-width:620px;width:min(620px,calc(100% - 40px))}}
+/* portada completa: la imagen manda, los personajes se corren */
+.hoja.hoja .esc.comp{height:clamp(190px,31dvh,260px)!important}.esc.comp :is(.fi-h,.ftp,.ma){display:none}.esc.comp.conc .ma{display:block;height:44%!important}@media(max-height:560px){.hoja.hoja .esc.comp{height:clamp(130px,38dvh,190px)!important}}
 </style>
 <aside class="hoja" id="hoja"></aside></main>
 <button class="pau" id="bpau" data-pausa hidden><img src="img/i-pausa.webp" alt="">Pausa</button>
@@ -634,6 +636,7 @@ var FT=(PR&&PR.esc)||{}, FTU=LOC||PR?'esc/':WEB+'/plataformas/viaje/esc/';
 function ftU(x){ return /^(blob:|data:|https?:)/.test(x)?x:FTU+x; }
 function ftPon(z){ if(!z||!z.querySelectorAll) return; [].forEach.call(z.querySelectorAll('img.fo:not([data-ft])'),function(f){ if(!/img\/e-/.test(f.getAttribute('src')||'')) return; var c=f.parentNode, m=c.querySelector('.di,.mo'), r=/img\/[dv]-([a-z]+)\.webp/.exec(m?m.getAttribute('src'):''), id=r?r[1]:S.es&&S.es.id||S.en, e=FT[id]; f.dataset.ft=1; if(!e||!(e.f||e.p)) return;
   if(e.f){ c.classList.add('foto'); f.style.objectPosition=(e.x==null?50:e.x)+'% '+(e.y==null?64:Math.max(0,e.y-20))+'%'; f.src=ftU(e.f); if(m) m.style.visibility='hidden'; }
+  if(e.c&&e.f&&c.classList.contains('esc')){ c.classList.add('comp'); if(e.c===2) c.classList.add('conc'); }
   if(e.p){ var p=document.createElement('img'); p.className='ftp'; p.alt=e.n||''; p.src=ftU(e.p); c.classList.add('conp'); var a=c.querySelector('.ma,.gu,.gm,.gl'); if(a) c.insertBefore(p,a); else c.appendChild(p); if(e.n&&c.classList.contains('esc')) c.insertAdjacentHTML('beforeend','<span class="ftn">'+h(e.n)+'</span>'); } }); }
 (function(){ ['#hoja','#velo'].forEach(function(q){ var z=$(q); if(z) new MutationObserver(function(){ ftPon(z); }).observe(z,{childList:true,subtree:true}); }); var va=function(){ ftPon($('#hoja')); ftPon($('#velo')); }; va(); if(PR&&PR.esc) return;
   fetch(FTU+'escenas.json?v='+Math.floor(Date.now()/6e5)).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(!j||!j.d) return; FT=j.d; if(S.listo&&Object.keys(FT).some(function(k){ return FT[k]&&FT[k].m; })){ pinta(); ficha(por(S.en)); } [].forEach.call(document.querySelectorAll('img.fo[data-ft]'),function(f){ f.removeAttribute('data-ft'); }); va(); var e=FT[S.en]; if(e&&e.f){ var i=new Image(); i.src=ftU(e.f); } }).catch(function(){}); })();
